@@ -8,6 +8,7 @@ import { initReveal } from './modules/reveal.js';
 import { initNav } from './modules/nav.js';
 import { initTape } from './modules/tape.js';
 import { initProjects } from './modules/projects.js';
+import { initGithub } from './modules/github.js';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -17,3 +18,4 @@ initReveal(); // vor initProjects, damit dynamische Elemente den Observer nutzen
 initNav();
 initTape();
 initProjects();
+initGithub();
