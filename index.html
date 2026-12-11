@@ -3,259 +3,413 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio von Dario Martig – ICT Trainee mit Fokus auf Cybersecurity, Automatisierung und digitale Transformation. Studium Digital Business & AI an der BFH.">
-    <title>Dario Martig – Portfolio</title>
+    <meta name="description" content="Dario Martig: ICT Trainee, Student Digital Business & AI an der BFH und Speerwerfer bei der LV Thun. Projekte, Skills und ein Speerwurf-Spiel mit Live-Wind aus Thun.">
+    <meta name="theme-color" content="#1E3FAE">
+    <title>Dario Martig – Anzug und Startnummer</title>
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..800&display=swap">
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/games.css">
     <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-    <header class="site-header">
+    <header class="site-header" data-header>
         <div class="container site-header__inner">
-            <a class="site-header__brand" href="#top" aria-label="Dario Martig – zum Seitenanfang">
-                <span class="site-header__logo" aria-hidden="true">DM</span>
-                <span class="site-header__name">Dario Martig</span>
+            <a class="brand" href="#top" aria-label="Dario Martig – zum Seitenanfang">
+                <span class="brand__bib" aria-hidden="true">13</span>
+                <span class="brand__name">Dario Martig</span>
             </a>
 
-            <nav class="site-nav" aria-label="Hauptnavigation">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__label">Menü</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-nav>
                 <ul class="site-nav__list" role="list">
                     <li><a class="site-nav__link" href="#about">Über mich</a></li>
-                    <li><a class="site-nav__link" href="#hobbys">Hobbys</a></li>
-                    <li><a class="site-nav__link" href="#skills">Skills</a></li>
                     <li><a class="site-nav__link" href="#projects">Projekte</a></li>
+                    <li><a class="site-nav__link" href="#skills">Skills</a></li>
+                    <li><a class="site-nav__link" href="#sport">Sport</a></li>
+                    <li><a class="site-nav__link site-nav__link--play" href="#speer">Speer werfen</a></li>
+                    <li><a class="site-nav__link" href="#klavier">Klavier</a></li>
                     <li><a class="site-nav__link" href="#contact">Kontakt</a></li>
                 </ul>
             </nav>
+
+            <p class="tape-readout" aria-hidden="true"><span data-tape-readout>0,0</span> m</p>
         </div>
+        <div class="tape" aria-hidden="true"><div class="tape__fill" data-tape-fill></div></div>
     </header>
 
     <main id="main">
+        <!-- Hero: Porträt mit Startnummer -->
         <section class="hero" id="top" aria-labelledby="hero-title">
             <div class="container hero__inner">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">ICT Trainee · Studium Digital Business &amp; AI</p>
+                <div class="hero__text">
+                    <p class="hero__kicker">Bern, Startnummer 13</p>
                     <h1 class="hero__title" id="hero-title">
-                        Hallo, ich bin Dario. <span class="hero__wave" aria-hidden="true">👋</span>
-                        <span class="hero__title-accent">Ich automatisiere Abläufe und mache Systeme sicherer.</span>
+                        <span class="hero__first">Dario</span>
+                        <span class="hero__last">Martig</span>
                     </h1>
                     <p class="hero__lead">
-                        Ich arbeite als ICT Trainee in einer Schweizer Anwaltskanzlei und studiere
-                        Digital Business &amp; AI an der Berner Fachhochschule. Mein Hintergrund ist
-                        die Elektronik, mein Fokus heute: Cybersecurity, Automatisierung und digitale
-                        Transformation.
+                        Zwischen Anzug und Startnummer. Unter der Woche bin ich ICT Trainee in einer
+                        Schweizer Anwaltskanzlei und studiere Digital Business &amp; AI an der BFH.
+                        Dort automatisiere ich Abläufe und mache Systeme sicherer. Auf der Bahn werfe
+                        ich den Speer.
                     </p>
-                    <ul class="hero__tags" role="list" aria-label="Schwerpunkte">
-                        <li class="tag">Cybersecurity</li>
-                        <li class="tag">Power Automate</li>
-                        <li class="tag">Copilot Studio</li>
-                        <li class="tag">Digitale Transformation</li>
-                    </ul>
                     <div class="hero__actions">
-                        <a class="button button--primary" href="#projects">Projekte ansehen</a>
-                        <a class="button button--secondary" href="#contact">Kontakt aufnehmen</a>
+                        <a class="button button--tape" href="#speer">Speer werfen</a>
+                        <a class="button button--ghost" href="#projects">Projekte ansehen</a>
                     </div>
                 </div>
 
-                <figure class="hero__visual">
-                    <img class="hero__image" src="assets/img/hero.svg" alt="Illustration: Laptop mit einem automatisierten Ablauf, daneben ein Sicherheits-Schild und drehende Zahnräder" width="520" height="440">
+                <figure class="hero__portrait">
+                    <img class="hero__photo"
+                         src="assets/img/portrait/dario-900.webp"
+                         srcset="assets/img/portrait/dario-560.webp 560w, assets/img/portrait/dario-900.webp 900w"
+                         sizes="(min-width: 1024px) 40vw, 80vw"
+                         alt="Porträt von Dario Martig: lockige dunkle Haare, dunkler Anzug, weisses Hemd, lächelnd"
+                         width="900" height="1536" fetchpriority="high">
+                    <div class="bib" aria-hidden="true" data-bib>
+                        <span class="bib__pin bib__pin--tl"></span>
+                        <span class="bib__pin bib__pin--tr"></span>
+                        <span class="bib__pin bib__pin--bl"></span>
+                        <span class="bib__pin bib__pin--br"></span>
+                        <span class="bib__band">LV Thun</span>
+                        <span class="bib__number">13</span>
+                        <span class="bib__name">Martig</span>
+                    </div>
                 </figure>
+            </div>
+
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker__track">
+                    <p class="ticker__group">
+                        <span>Speerwurf</span><span>Power Automate</span><span>110 m Hürden</span><span>Copilot Studio</span><span>Cybersecurity</span><span>Klavier</span><span>Digital Business &amp; AI</span><span>Elektronik</span>
+                    </p>
+                    <p class="ticker__group">
+                        <span>Speerwurf</span><span>Power Automate</span><span>110 m Hürden</span><span>Copilot Studio</span><span>Cybersecurity</span><span>Klavier</span><span>Digital Business &amp; AI</span><span>Elektronik</span>
+                    </p>
+                </div>
             </div>
         </section>
 
-        <section class="section" id="about" aria-labelledby="about-title">
+        <!-- Über mich + Werdegang als Hürdenlauf -->
+        <section class="section section--chalk" id="about" aria-labelledby="about-title">
             <div class="container">
-                <p class="section__label">01</p>
                 <h2 class="section__title" id="about-title">Über mich</h2>
                 <div class="about">
                     <div class="about__text">
-                        <p>
-                            Ich bin ICT Trainee in einer Schweizer Anwaltskanzlei und studiere
-                            Digital Business &amp; AI an der Berner Fachhochschule (BFH).
+                        <p class="about__lead">
+                            Mein Hintergrund ist die Elektronik, mein Fokus heute die IT.
                         </p>
                         <p>
-                            Ursprünglich komme ich aus der Elektronik. Heute beschäftige ich mich vor
-                            allem mit Cybersecurity, mit der Automatisierung von Abläufen und mit der
-                            digitalen Transformation im Arbeitsalltag.
+                            Heute arbeite ich als ICT Trainee in einer Schweizer Anwaltskanzlei und
+                            studiere Digital Business &amp; AI an der Berner Fachhochschule. Mich
+                            interessiert, wie man Abläufe automatisiert, Systeme sicherer macht und
+                            neue Werkzeuge sinnvoll in den Arbeitsalltag bringt.
                         </p>
                         <p class="placeholder-note">
-                            TODO: Persönlicher Text von Dario – Werdegang, Motivation, was mich antreibt.
+                            TODO: Persönlicher Satz von Dario – was dich antreibt.
                         </p>
                     </div>
 
-                    <aside class="fact-card" aria-labelledby="facts-title">
-                        <h3 class="fact-card__title" id="facts-title">Kurzprofil</h3>
-                        <dl class="fact-card__list">
-                            <div class="fact-card__item">
-                                <dt class="fact-card__term">Aktuell</dt>
-                                <dd class="fact-card__value">ICT Trainee, Anwaltskanzlei (Schweiz)</dd>
+                    <aside class="profile-sheet" aria-labelledby="profile-title">
+                        <h3 class="profile-sheet__title" id="profile-title">Athletenprofil</h3>
+                        <dl class="profile-sheet__list">
+                            <div class="profile-sheet__row">
+                                <dt>Job</dt>
+                                <dd>ICT Trainee, Anwaltskanzlei</dd>
                             </div>
-                            <div class="fact-card__item">
-                                <dt class="fact-card__term">Studium</dt>
-                                <dd class="fact-card__value">Digital Business &amp; AI, BFH</dd>
+                            <div class="profile-sheet__row">
+                                <dt>Studium</dt>
+                                <dd>Digital Business &amp; AI, BFH</dd>
                             </div>
-                            <div class="fact-card__item">
-                                <dt class="fact-card__term">Hintergrund</dt>
-                                <dd class="fact-card__value">Elektroniker</dd>
+                            <div class="profile-sheet__row">
+                                <dt>Herkunft</dt>
+                                <dd>Elektroniker</dd>
                             </div>
-                            <div class="fact-card__item">
-                                <dt class="fact-card__term">Schwerpunkte</dt>
-                                <dd class="fact-card__value">Cybersecurity, Automatisierung, digitale Transformation</dd>
+                            <div class="profile-sheet__row">
+                                <dt>Verein</dt>
+                                <dd>LV Thun</dd>
+                            </div>
+                            <div class="profile-sheet__row">
+                                <dt>Disziplin</dt>
+                                <dd>Speerwurf</dd>
                             </div>
                         </dl>
                     </aside>
                 </div>
-            </div>
-        </section>
 
-        <section class="section section--alt" id="hobbys" aria-labelledby="hobbys-title">
-            <div class="container">
-                <p class="section__label">02</p>
-                <h2 class="section__title" id="hobbys-title">Hobbys</h2>
-                <div class="hobby">
-                    <div class="hobby__text">
-                        <h3 class="hobby__subtitle">Leichtathletik bei der LV Thun</h3>
-                        <p>
-                            Im Nachwuchs der Leichtathletikvereinigung Thun (LV Thun) war ich vielseitig
-                            unterwegs: Sprint, Staffel, Diskus, Mehrkampf und vor allem Speerwurf.
-                        </p>
-                        <ul class="hobby__tags" role="list" aria-label="Disziplinen">
-                            <li class="tag">Speerwurf</li>
-                            <li class="tag">Diskus</li>
-                            <li class="tag">Sprint</li>
-                            <li class="tag">Staffel</li>
-                            <li class="tag">Mehrkampf</li>
-                        </ul>
-
-                        <h3 class="hobby__subtitle hobby__subtitle--spaced">Ausserdem</h3>
-                        <p>
-                            Ich spiele Klavier und bin auch sonst gerne sportlich unterwegs.
-                        </p>
-                        <ul class="hobby__tags" role="list" aria-label="Weitere Hobbys">
-                            <li class="tag">Klavier</li>
-                            <li class="tag">Sport</li>
-                        </ul>
-                    </div>
-
-                    <figure class="hobby__media">
-                        <img class="hobby__image" src="assets/img/athletics.svg" alt="Illustration: Ein Speer fliegt im Bogen über die Leichtathletikbahn" width="480" height="360" loading="lazy">
-                        <figcaption class="hobby__caption">Speerwurf, meine Hauptdisziplin</figcaption>
-                    </figure>
+                <h3 class="subhead">Mein Weg, als Hürdenlauf</h3>
+                <div class="hurdles" data-hurdles>
+                    <ol class="hurdles__list" role="list">
+                        <li class="hurdle">
+                            <span class="hurdle__shape" aria-hidden="true"></span>
+                            <h4 class="hurdle__title">Elektroniker</h4>
+                            <p class="hurdle__text">Mein Fundament: Elektronik, gelernt in einem Hightech-Forschungsunternehmen.</p>
+                        </li>
+                        <li class="hurdle">
+                            <span class="hurdle__shape" aria-hidden="true"></span>
+                            <h4 class="hurdle__title">ICT Trainee</h4>
+                            <p class="hurdle__text">In einer Schweizer Anwaltskanzlei, 50 %. Automatisierung mit Power Automate und Copilot Studio, Security Awareness.</p>
+                        </li>
+                        <li class="hurdle">
+                            <span class="hurdle__shape" aria-hidden="true"></span>
+                            <h4 class="hurdle__title">Studium an der BFH</h4>
+                            <p class="hurdle__text">Digital Business &amp; AI, parallel zum Job.</p>
+                        </li>
+                        <li class="hurdle hurdle--next">
+                            <span class="hurdle__shape" aria-hidden="true"></span>
+                            <h4 class="hurdle__title">Nächste Hürde</h4>
+                            <p class="hurdle__text">Steht schon auf der Bahn. Was es wird, zeigt sich.</p>
+                        </li>
+                    </ol>
+                    <span class="hurdles__runner" aria-hidden="true"></span>
                 </div>
-
-                <h3 class="hobby__subtitle hobby__subtitle--spaced">Highlights</h3>
-                <ol class="result-list" role="list">
-                    <li class="result-list__item">
-                        <p class="result-list__year">2021</p>
-                        <p class="result-list__text">Schweizer Nachwuchs-Meisterschaften: 10. Rang im Speerwurf</p>
-                        <a class="result-list__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=186" target="_blank" rel="noopener">Bericht LV Thun</a>
-                    </li>
-                    <li class="result-list__item">
-                        <p class="result-list__year">2018</p>
-                        <p class="result-list__text">Internationales Abendmeeting Thun: 1. Rang im Speerwurf U18</p>
-                        <a class="result-list__source" href="https://www.plattformj.ch/artikel/165495/" target="_blank" rel="noopener">Artikel Plattform J</a>
-                    </li>
-                    <li class="result-list__item">
-                        <p class="result-list__year">2018</p>
-                        <p class="result-list__text">Kantonale Nachwuchs-Meisterschaften: 1. Rang mit der 4×100-m-Staffel U18 und eine Medaille im Speerwurf</p>
-                        <a class="result-list__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=87" target="_blank" rel="noopener">Bericht LV Thun</a>
-                    </li>
-                    <li class="result-list__item">
-                        <p class="result-list__year">2017</p>
-                        <p class="result-list__text">«Schnellster Thuner»: 2. Rang im Sprint</p>
-                        <a class="result-list__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=31" target="_blank" rel="noopener">Bericht LV Thun</a>
-                    </li>
-                </ol>
             </div>
         </section>
 
-        <section class="section" id="skills" aria-labelledby="skills-title">
+        <!-- Projekte: dynamisch aus data/projects.json -->
+        <section class="section section--white" id="projects" aria-labelledby="projects-title">
             <div class="container">
-                <p class="section__label">03</p>
-                <h2 class="section__title" id="skills-title">Skills</h2>
-                <ul class="skill-grid" role="list">
-                    <li>
-                        <article class="skill-group">
-                            <h3 class="skill-group__title">Automatisierung</h3>
-                            <ul class="skill-group__list" role="list">
-                                <li class="tag">Power Automate</li>
-                                <li class="tag">Office Scripts</li>
-                                <li class="tag">Copilot Studio</li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li>
-                        <article class="skill-group">
-                            <h3 class="skill-group__title">Cybersecurity</h3>
-                            <ul class="skill-group__list" role="list">
-                                <li class="tag">Security Awareness</li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li>
-                        <article class="skill-group">
-                            <h3 class="skill-group__title">Webentwicklung</h3>
-                            <ul class="skill-group__list" role="list">
-                                <li class="tag">HTML</li>
-                                <li class="tag">CSS</li>
-                                <li class="tag">JavaScript</li>
-                                <li class="tag">Vue 3</li>
-                                <li class="tag">Strapi</li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li>
-                        <article class="skill-group">
-                            <h3 class="skill-group__title">Hardware</h3>
-                            <ul class="skill-group__list" role="list">
-                                <li class="tag">Elektronik</li>
-                            </ul>
-                        </article>
-                    </li>
-                </ul>
-                <p class="placeholder-note skill-grid__note">
-                    TODO: Skill-Liste von Dario prüfen und ergänzen, inkl. Einschätzung pro Skill (für die Chart.js-Visualisierung in KW 48).
-                </p>
-            </div>
-        </section>
-
-        <section class="section section--alt" id="projects" aria-labelledby="projects-title">
-            <div class="container">
-                <p class="section__label">04</p>
                 <h2 class="section__title" id="projects-title">Projekte</h2>
-                <p class="section__intro">Ausgewählte Projekte aus meinem Studium an der BFH.</p>
+                <p class="section__intro">Was ich im Studium an der BFH gebaut, geplant und geschrieben habe.</p>
+
+                <form class="project-filter" data-project-filter role="search" aria-label="Projekte filtern">
+                    <label class="project-filter__search">
+                        <span class="visually-hidden">Projekte durchsuchen</span>
+                        <input class="input" type="search" name="query" placeholder="Suchen, z. B. Vue oder UML" autocomplete="off" data-project-search>
+                    </label>
+                    <fieldset class="project-filter__areas">
+                        <legend class="visually-hidden">Bereich</legend>
+                        <div class="chip-row" data-project-areas></div>
+                    </fieldset>
+                </form>
+
+                <p class="project-count" aria-live="polite" data-project-count></p>
+
                 <div class="projects" data-projects aria-live="polite">
                     <noscript>
-                        <p class="project-status">Für die Projektliste wird JavaScript benötigt.</p>
+                        <p class="status">Für die Projektliste wird JavaScript benötigt.</p>
                     </noscript>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="contact" aria-labelledby="contact-title">
+        <!-- Skills + GitHub-API -->
+        <section class="section section--navy" id="skills" aria-labelledby="skills-title">
             <div class="container">
-                <p class="section__label">05</p>
-                <h2 class="section__title" id="contact-title">Kontakt</h2>
-                <div class="contact">
-                    <p class="contact__lead">
-                        Ich freue mich über Nachrichten zu Stellen, Projekten oder Fragen zu meiner
-                        Arbeit. Am besten erreichen Sie mich über LinkedIn.
-                    </p>
+                <h2 class="section__title" id="skills-title">Skills</h2>
+                <ul class="skill-board" role="list">
+                    <li class="skill-board__group">
+                        <h3 class="skill-board__title">Automatisierung</h3>
+                        <ul class="tag-list" role="list">
+                            <li class="tag">Power Automate</li>
+                            <li class="tag">Office Scripts</li>
+                            <li class="tag">Copilot Studio</li>
+                        </ul>
+                    </li>
+                    <li class="skill-board__group">
+                        <h3 class="skill-board__title">Cybersecurity</h3>
+                        <ul class="tag-list" role="list">
+                            <li class="tag">Security Awareness</li>
+                        </ul>
+                    </li>
+                    <li class="skill-board__group">
+                        <h3 class="skill-board__title">Webentwicklung</h3>
+                        <ul class="tag-list" role="list">
+                            <li class="tag">HTML</li>
+                            <li class="tag">CSS</li>
+                            <li class="tag">JavaScript</li>
+                            <li class="tag">Vue 3</li>
+                            <li class="tag">Strapi</li>
+                        </ul>
+                    </li>
+                    <li class="skill-board__group">
+                        <h3 class="skill-board__title">Hardware</h3>
+                        <ul class="tag-list" role="list">
+                            <li class="tag">Elektronik</li>
+                        </ul>
+                    </li>
+                </ul>
 
-                    <article class="contact-card">
-                        <h3 class="contact-card__title">LinkedIn</h3>
-                        <p class="contact-card__text">Werdegang, Netzwerk und Updates.</p>
-                        <p class="placeholder-note">TODO: LinkedIn-URL von Dario</p>
-                    </article>
+                <div class="github" data-github>
+                    <div class="github__head">
+                        <h3 class="subhead subhead--light">Live von GitHub</h3>
+                        <p class="github__meta" data-github-meta>Repositories werden geladen …</p>
+                    </div>
+                    <div class="github__body">
+                        <ul class="repo-list" role="list" data-github-list aria-live="polite"></ul>
+                        <figure class="github__chart">
+                            <canvas data-github-chart role="img" aria-label="Diagramm: Programmiersprachen der geladenen Repositories"></canvas>
+                            <figcaption class="github__caption" data-github-caption>Sprachen der geladenen Repositories</figcaption>
+                        </figure>
+                    </div>
+                    <button class="button button--ghost github__more" type="button" data-github-more hidden>Weitere Repositories laden</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sport: Resultattafel -->
+        <section class="section section--tartan" id="sport" aria-labelledby="sport-title">
+            <div class="container">
+                <h2 class="section__title" id="sport-title">Auf der Bahn</h2>
+                <div class="sport">
+                    <div class="sport__text">
+                        <p class="sport__lead">
+                            Im Nachwuchs der LV Thun war ich vielseitig unterwegs: Sprint, Staffel,
+                            Hürden, Diskus, Mehrkampf und vor allem Speerwurf.
+                        </p>
+                        <ul class="tag-list" role="list" aria-label="Disziplinen">
+                            <li class="tag tag--light">Speerwurf</li>
+                            <li class="tag tag--light">110 m Hürden</li>
+                            <li class="tag tag--light">Diskus</li>
+                            <li class="tag tag--light">Sprint</li>
+                            <li class="tag tag--light">Staffel</li>
+                            <li class="tag tag--light">Mehrkampf</li>
+                        </ul>
+                        <p>Neben der Bahn: Klavier und viel Sport. Und weil Zuschauen langweilig ist, kannst du unten gleich selbst werfen.</p>
+                        <a class="button button--tape" href="#speer">Zur Wurfanlage</a>
+                    </div>
+
+                    <div class="scoreboard">
+                        <h3 class="scoreboard__title">Resultattafel</h3>
+                        <ol class="scoreboard__list" role="list">
+                            <li class="scoreboard__row">
+                                <span class="scoreboard__rank">10.</span>
+                                <p class="scoreboard__event"><span class="scoreboard__year">2021</span> Schweizer Nachwuchs-Meisterschaften, Speerwurf</p>
+                                <a class="scoreboard__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=186" target="_blank" rel="noopener">Bericht</a>
+                            </li>
+                            <li class="scoreboard__row">
+                                <span class="scoreboard__rank">1.</span>
+                                <p class="scoreboard__event"><span class="scoreboard__year">2018</span> Internationales Abendmeeting Thun, Speerwurf U18</p>
+                                <a class="scoreboard__source" href="https://www.plattformj.ch/artikel/165495/" target="_blank" rel="noopener">Artikel</a>
+                            </li>
+                            <li class="scoreboard__row">
+                                <span class="scoreboard__rank">1.</span>
+                                <p class="scoreboard__event"><span class="scoreboard__year">2018</span> Kantonale Nachwuchs-Meisterschaften, 4×100 m Staffel U18, dazu eine Medaille im Speerwurf</p>
+                                <a class="scoreboard__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=87" target="_blank" rel="noopener">Bericht</a>
+                            </li>
+                            <li class="scoreboard__row">
+                                <span class="scoreboard__rank">2.</span>
+                                <p class="scoreboard__event"><span class="scoreboard__year">2017</span> «Schnellster Thuner», Sprint</p>
+                                <a class="scoreboard__source" href="https://www.lvthun.ch/de/News/Newsmeldung?newsid=31" target="_blank" rel="noopener">Bericht</a>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Speerwurf-Spiel -->
+        <section class="section section--field" id="speer" aria-labelledby="speer-title">
+            <div class="container">
+                <h2 class="section__title" id="speer-title">Speer werfen</h2>
+                <p class="section__intro">
+                    Halte gedrückt, um anzulaufen. Lass vor der weissen Linie los, dann tippe noch einmal,
+                    wenn der Winkel stimmt. Der Wind ist echt: live gemessen in Thun.
+                </p>
+
+                <div class="arena" data-javelin>
+                    <div class="arena__stage">
+                        <canvas class="arena__canvas" data-javelin-canvas tabindex="0"
+                                role="application" aria-roledescription="Spiel"
+                                aria-label="Speerwurf-Spiel. Leertaste halten zum Anlaufen, loslassen, dann nochmals drücken zum Abwurf."></canvas>
+                        <p class="wind-chip" data-wind aria-live="polite">Wind wird gemessen …</p>
+                    </div>
+
+                    <div class="arena__controls">
+                        <button class="button button--tape arena__button" type="button" data-javelin-button>
+                            Gedrückt halten
+                        </button>
+                        <p class="arena__hint">Tastatur: Leertaste halten und loslassen, dann nochmals drücken.</p>
+                    </div>
+
+                    <div class="arena__stats">
+                        <dl class="led-board">
+                            <div class="led-board__cell">
+                                <dt>Letzter Wurf</dt>
+                                <dd data-stat-last>–</dd>
+                            </div>
+                            <div class="led-board__cell">
+                                <dt>Bestweite</dt>
+                                <dd data-stat-best>–</dd>
+                            </div>
+                            <div class="led-board__cell">
+                                <dt>Versuche</dt>
+                                <dd data-stat-count>0</dd>
+                            </div>
+                        </dl>
+                        <p class="arena__message" aria-live="assertive" data-javelin-message></p>
+                    </div>
+
+                    <div class="arena__extras">
+                        <figure class="arena__chart">
+                            <div class="arena__chart-box">
+                                <canvas data-attempt-chart role="img" aria-label="Liniendiagramm: Weiten deiner Versuche"></canvas>
+                            </div>
+                            <figcaption>Deine Versuche in Metern. Übertreten zählt als Lücke.</figcaption>
+                        </figure>
+
+                        <div class="leaderboard">
+                            <h3 class="leaderboard__title">Bestenliste</h3>
+                            <form class="leaderboard__form" data-leaderboard-form novalidate>
+                                <label class="field">
+                                    <span class="field__label">Dein Name für die Bestenliste</span>
+                                    <input class="input" type="text" name="name" maxlength="20" autocomplete="nickname" aria-describedby="leaderboard-error" data-leaderboard-name>
+                                </label>
+                                <p class="field__error" id="leaderboard-error" data-leaderboard-error></p>
+                                <button class="button button--navy" type="submit">Bestweite eintragen</button>
+                            </form>
+                            <ol class="leaderboard__list" data-leaderboard-list></ol>
+                            <p class="leaderboard__note">Wird nur in deinem Browser gespeichert.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Klavier -->
+        <section class="section section--chalk" id="klavier" aria-labelledby="klavier-title">
+            <div class="container">
+                <h2 class="section__title" id="klavier-title">Klavierpause</h2>
+                <p class="section__intro">
+                    Ich spiele Klavier. Hier eine Oktave zum Ausprobieren, mit Maus, Finger oder Tastatur.
+                    Oder du spielst «Nachspielen»: Ich spiele vor, du spielst nach, jede Runde ein Ton mehr.
+                </p>
+
+                <div class="piano-wrap" data-piano>
+                    <div class="piano" data-piano-keys tabindex="0" role="group" aria-label="Klaviatur, Tasten A bis K für weisse Tasten, W, E, T, Z, U für schwarze Tasten"></div>
+                    <div class="piano-game">
+                        <button class="button button--navy" type="button" data-simon-start>Nachspielen starten</button>
+                        <p class="piano-game__status" aria-live="polite" data-simon-status>Bereit, wenn du es bist.</p>
+                        <p class="piano-game__best">Beste Runde: <strong data-simon-best>0</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontakt -->
+        <section class="section section--tape" id="contact" aria-labelledby="contact-title">
+            <div class="container contact">
+                <h2 class="section__title contact__title" id="contact-title">Ziellinie</h2>
+                <div class="contact__body">
+                    <p class="contact__lead">
+                        Du hast es bis ans Ende der Bahn geschafft. Fragen zu Projekten, zur Arbeit oder
+                        zum Speerwurf? Am besten erreichst du mich über LinkedIn.
+                    </p>
+                    <p class="placeholder-note placeholder-note--dark">TODO: LinkedIn-URL von Dario</p>
                 </div>
             </div>
         </section>
@@ -263,11 +417,14 @@
 
     <footer class="site-footer">
         <div class="container site-footer__inner">
-            <p>&copy; <span data-current-year>2026</span> Dario Martig</p>
-            <p>Gebaut mit HTML, CSS und JavaScript · BFH Web Engineering</p>
+            <p>&copy; <span data-current-year>2026</span> Dario Martig. Von Hand gebaut mit HTML, CSS und JavaScript.</p>
+            <p class="site-footer__hint">Tipp: Tippe irgendwo auf der Seite «speer».</p>
         </div>
     </footer>
 
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
