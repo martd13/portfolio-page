@@ -63,11 +63,13 @@ function createImage(project) {
 }
 
 /**
- * Eingebetteter Figma-Prototyp. Das iframe lädt erst, wenn es in die Nähe
- * des Bildschirms kommt (loading="lazy"), sonst wäre die Seite träge.
+ * Klickbarer Figma-Prototyp im Handy-Rahmen. Das iframe lädt erst, wenn es
+ * in die Nähe des Bildschirms kommt (loading="lazy"), sonst wäre die Seite träge.
  */
 function createEmbed(project) {
     const wrap = el('div', 'project__embed');
+    wrap.id = 'prototyp';
+    const phone = el('div', 'phone-frame');
     const frame = document.createElement('iframe');
     frame.className = 'project__embed-frame';
     frame.src = project.embed.url;
@@ -76,14 +78,16 @@ function createEmbed(project) {
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'no-referrer-when-downgrade';
 
-    const note = el('p', 'project__embed-note', 'Direkt aus Figma: zoomen, verschieben, Screens anschauen. ');
+    phone.append(frame);
+
+    const note = el('p', 'project__embed-note', 'Klick dich durch die App: Buttons und Karten im Prototyp reagieren wie in der echten App. ');
     const link = el('a', '', 'In Figma öffnen');
     link.href = project.embed.link;
     link.target = '_blank';
     link.rel = 'noopener';
     note.append(link);
 
-    wrap.append(frame, note);
+    wrap.append(phone, note);
     return wrap;
 }
 
