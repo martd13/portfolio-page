@@ -11,7 +11,7 @@ Auf Rückmeldung von Dario: Das Stadion-Design (Gelb/Blau) ist ersetzt, nicht me
 - Vier Seiten statt einer langen: Start (`index.html`), Mein Weg (`weg.html`), Projekte (`projekte.html`), Hobbys (`hobbys.html`). Navigation markiert die aktuelle Seite mit `aria-current="page"`
 - Start: Porträt in einem Bogen, Kurzprofil, Teaser zu den drei Bereichen, Skills, GitHub-Repos, Kontakt
 - Mein Weg: Kurz-Lebenslauf als Zeitstrahl (Lehre, BMS, Tofwerk, RS, Studium, heutige Stelle), die Linie wächst beim Scrollen mit
-- Projekte: ChargeFit neu mit eingebettetem Figma-Prototyp; IT-Support-Prozess, Me and My Planet und «Diese Seite» entfernt. Echte Bilder: App-Screens aus Figma (ChargeFit), aus dem Pitch (PlantBuddy) und die Titelfolie (SkillSwap)
+- Projekte: ChargeFit neu mit dem klickbaren Figma-Handy-Prototyp (Startscreen, Ablauf durchklickbar, im Handy-Rahmen); IT-Support-Prozess, Me and My Planet und «Diese Seite» entfernt. Echte Bilder: App-Screens aus Figma (ChargeFit), aus dem Pitch (PlantBuddy) und die Titelfolie (SkillSwap)
 - Hobbys: zuerst kurz der Zusammenhang (LV Thun, Klavier), dann Resultate, Speerwurf-Spiel und Klavier. Spiel und Klavier funktionieren wie vorher, nur in den neuen Farben
 - Entfernt: Messband, Laufband, Startnummer, Hürden-Animation, Easter Egg
 
