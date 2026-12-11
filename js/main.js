@@ -9,6 +9,7 @@ import { initNav } from './modules/nav.js';
 import { initTape } from './modules/tape.js';
 import { initProjects } from './modules/projects.js';
 import { initGithub } from './modules/github.js';
+import { initJavelin } from './modules/javelin.js';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -19,3 +20,4 @@ initNav();
 initTape();
 initProjects();
 initGithub();
+initJavelin();
