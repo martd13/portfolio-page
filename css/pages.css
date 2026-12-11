@@ -701,10 +701,12 @@
 .phone-frame {
     position: relative;
     width: 100%;
-    max-width: 390px;
-    padding: 12px;
+    /* höchstens 300 px breit und nie höher als der sichtbare Bildschirm
+       (Höhe minus Header und Rand, umgerechnet über das Seitenverhältnis 390:844) */
+    max-width: min(300px, calc((100svh - var(--header-height) - 4rem) * 390 / 844));
+    padding: 10px;
     background: #111;
-    border-radius: 56px;
+    border-radius: 46px;
     box-shadow:
         inset 0 0 0 2px #3a3a3a,
         0 0 0 1px #000,
@@ -737,18 +739,18 @@
 .phone-frame__screen {
     position: relative;
     overflow: hidden;
-    border-radius: 44px;
+    border-radius: 36px;
     background: #fff;
 }
 
 /* Dynamic Island über der Statusleiste */
 .phone-frame__island {
     position: absolute;
-    top: 10px;
+    top: 8px;
     left: 50%;
     z-index: 2;
     width: 30%;
-    height: 26px;
+    height: 20px;
     transform: translateX(-50%);
     background: #000;
     border-radius: 20px;
