@@ -10,11 +10,11 @@
 
 .arena__stage {
     position: relative;
-    border: 4px solid var(--c-navy);
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.6);
-    background: var(--c-tartan-soft);
+    box-shadow: var(--shadow-soft);
+    background: var(--c-blue-soft);
 }
 
 .arena__canvas {
@@ -39,11 +39,11 @@
     top: var(--space-sm);
     max-width: calc(100% - 1.5rem);
     padding: 0.3rem 0.65rem;
-    background: var(--c-navy);
-    color: var(--c-white);
+    background: rgb(250 246 240 / 0.92);
+    color: var(--c-espresso);
     font-size: var(--fs-xs);
     font-weight: 700;
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-pill);
     pointer-events: none;
 }
 
@@ -52,7 +52,7 @@
 .wind-chip--head::after {
     display: inline-block;
     margin-left: 0.35rem;
-    color: var(--c-tape);
+    color: var(--c-taupe-ink);
 }
 
 .wind-chip--tail::after {
@@ -86,14 +86,14 @@
 
 .arena[data-phase="run"] .arena__button,
 .arena[data-phase="aim"] .arena__button {
-    background: var(--c-white);
-    box-shadow: 0 2px 0 var(--c-tape-deep);
-    transform: translateY(2px);
+    background: var(--c-espresso);
+    color: var(--c-cream);
+    transform: translateY(1px);
 }
 
 .arena__hint {
     font-size: var(--fs-sm);
-    color: #dfe6ff;
+    color: var(--c-taupe-ink);
 }
 
 .arena__stats {
@@ -104,21 +104,19 @@
 .arena__message {
     min-height: 1.6em;
     font-weight: 700;
-    color: var(--c-tape);
 }
 
 /* LED-Anzeige für Weiten */
 .led-board {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: #07102a;
-    border: 4px solid #2b3a66;
-    border-radius: var(--radius-sm);
+    background: var(--c-espresso);
+    border-radius: var(--radius-md);
 }
 
 .led-board__cell {
     padding: var(--space-sm) var(--space-md);
-    border-left: 1px dotted rgb(255 201 40 / 0.3);
+    border-left: 1px solid rgb(250 246 240 / 0.12);
 }
 
 .led-board__cell:first-child {
@@ -127,15 +125,14 @@
 
 .led-board dt {
     font-size: var(--fs-xs);
-    color: var(--c-muted-light);
+    color: #d9cdbf;
 }
 
 .led-board dd {
     font-size: clamp(1.25rem, 0.9rem + 2vw, 2.2rem);
-    font-weight: 900;
-    font-variation-settings: "wdth" var(--wdth-condensed);
-    color: var(--c-tape);
-    text-shadow: 0 0 10px rgb(255 201 40 / 0.5);
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--c-blue);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -148,8 +145,9 @@
 .arena__chart {
     position: relative;
     padding: var(--space-md);
-    background: rgb(0 0 0 / 0.18);
-    border-radius: var(--radius-sm);
+    background: var(--c-cream);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
 }
 
 /* Chart.js braucht einen Container mit fester Höhe, sonst wächst das Diagramm endlos */
@@ -161,7 +159,7 @@
 .arena__chart figcaption {
     margin-top: var(--space-xs);
     font-size: var(--fs-xs);
-    color: #dfe6ff;
+    color: var(--c-taupe-ink);
 }
 
 @media (min-width: 900px) {
@@ -182,15 +180,14 @@
 /* ---------- Bestenliste ---------- */
 .leaderboard {
     padding: var(--space-lg);
-    background: var(--c-white);
-    color: var(--c-navy);
-    border-radius: var(--radius-sm);
-    box-shadow: 8px 8px 0 var(--c-tape);
+    background: var(--c-cream);
+    color: var(--c-espresso);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
 }
 
 .leaderboard__title {
     font-size: var(--fs-lg);
-    font-variation-settings: "wdth" var(--wdth-condensed);
     margin-bottom: var(--space-md);
 }
 
@@ -213,8 +210,8 @@
 }
 
 .leaderboard__item::marker {
-    font-weight: 900;
-    color: var(--c-tartan);
+    font-weight: 800;
+    color: var(--c-taupe);
 }
 
 .leaderboard__item {
@@ -230,19 +227,19 @@
 .leaderboard__distance {
     float: none;
     margin-left: var(--space-sm);
-    color: var(--c-muted);
+    color: var(--c-taupe-ink);
 }
 
 .leaderboard__empty {
     list-style: none;
     margin-left: -1.6rem;
-    color: var(--c-muted);
+    color: var(--c-taupe-ink);
 }
 
 .leaderboard__note {
     margin-top: var(--space-sm);
     font-size: var(--fs-xs);
-    color: var(--c-muted);
+    color: var(--c-taupe-ink);
 }
 
 /* ---------- Klavier ---------- */
@@ -267,10 +264,9 @@
     grid-auto-flow: column;
     height: clamp(11rem, 30vw, 17rem);
     padding: 0.9rem 0.9rem 0.6rem;
-    background: linear-gradient(#131f45, var(--c-navy));
-    border-radius: var(--radius-sm) var(--radius-sm) var(--radius-xs) var(--radius-xs);
-    box-shadow: 0 24px 40px -24px rgb(14 27 61 / 0.8);
-    border-top: 0.55rem solid var(--c-hurdle);
+    background: linear-gradient(var(--c-espresso-2), var(--c-espresso));
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
 }
 
 .piano__key {
@@ -288,9 +284,9 @@
 
 .piano__key--white {
     grid-row: 1;
-    background: linear-gradient(#ffffff 75%, #e9edf6);
-    color: var(--c-muted);
-    border-right: 2px solid #b9c4e6;
+    background: linear-gradient(#fffdf9 75%, #efe7da);
+    color: var(--c-taupe-ink);
+    border-right: 2px solid var(--c-line);
     border-radius: 0 0 5px 5px;
 }
 
@@ -300,8 +296,8 @@
     z-index: 2;
     width: calc((100% - 1.8rem) / var(--white-count) * 0.6);
     height: 58%;
-    background: linear-gradient(#2b3550, #0a1230);
-    color: #c8d0e6;
+    background: linear-gradient(#4a372b, #1f150f);
+    color: #d9cdbf;
     border-radius: 0 0 4px 4px;
     font-size: var(--fs-xs);
 }
@@ -314,12 +310,12 @@
 .piano__key--black:nth-child(11) { left: calc(0.9rem + (100% - 1.8rem) / 8 * 6 - (100% - 1.8rem) / 8 * 0.3); }
 
 .piano__key--white.is-active {
-    background: var(--c-tape);
+    background: var(--c-blue);
     transform: translateY(2px);
 }
 
 .piano__key--black.is-active {
-    background: var(--c-tartan);
+    background: var(--c-blue-2);
     transform: translateY(2px);
 }
 
@@ -331,7 +327,7 @@
 
 .piano:focus-within,
 .piano:focus-visible {
-    outline: 3px solid var(--c-tape);
+    outline: 3px solid var(--c-espresso);
     outline-offset: 4px;
 }
 
@@ -348,5 +344,5 @@
 }
 
 .piano-game__best {
-    color: var(--c-muted);
+    color: var(--c-taupe-ink);
 }
