@@ -6,7 +6,7 @@
 - **Live:** https://martd13.github.io/portfolio-page/ (GitHub Pages, Deploy from branch `main`, root `/`)
 - **Zweck:** Kompetenznachweis (60 % der Modulnote) im Modul *Web Engineering* an der BFH. Die Seite ist meine öffentliche Visitenkarte: wer ich bin, realisierte Projekte, Erfahrung in Technologien.
 - **Owner:** Dario Martig – ICT Trainee bei einer Schweizer Anwaltskanzlei, Studium Digital Business & AI (BFH), Hintergrund als Elektroniker. Schwerpunkte: Cybersecurity, Automatisierung (Power Automate, Copilot Studio), digitale Transformation.
-- **Aktueller Stand:** Siehe `CHANGELOG.md` (KW 43 «Fundament» am 2026-10-16 umgesetzt).
+- **Aktueller Stand:** Siehe `CHANGELOG.md`. Am 2026-12-11 auf Wunsch von Dario komplett neu gestaltet («Anzug und Startnummer», Stadion-Thema mit Speerwurf-Spiel, Klavier, GitHub- und Wetter-API).
 
 ## Bewertungskriterien (immer im Blick behalten)
 
@@ -34,8 +34,9 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 ├── css/
 │   ├── base.css         # Reset, CSS-Variablen, Typografie
 │   ├── layout.css       # Grid/Flexbox, Header, Footer, Sections
-│   ├── components.css   # Buttons, Cards, Formulare, Nav
-│   └── responsive.css   # Media Queries (oder pro Datei mobile-first)
+│   ├── components.css   # Buttons, Cards, Formulare, Nav, Startnummer
+│   ├── games.css        # Speerwurf-Arena, Klavier
+│   └── animations.css   # Animationen (nur bei prefers-reduced-motion: no-preference)
 ├── js/
 │   ├── main.js          # Einstiegspunkt, importiert Module
 │   └── modules/         # je ein Feature pro Datei (ES Modules)
@@ -143,6 +144,8 @@ Jede Woche eine Session. Ablauf:
 | KW 48 | Third-Party & Theme | Skills-Visualisierung mit Chart.js (oder D3.js), Dark-Mode-Toggle mit `prefers-color-scheme` und gespeicherter Wahl |
 | KW 49 | Formular & Qualität | Kontaktformular mit Client-Validierung (ohne Backend, z. B. `mailto:`), Accessibility-Pass, Lighthouse-Audit, Fixes |
 | KW 50 | Feinschliff | SEO-Meta, Open-Graph-Tags, Favicon, Performance (Bildgrössen, `loading="lazy"`), Cross-Browser-Test, README finalisieren |
+
+**Stand 2026-12-11:** Das Redesign hat KW 46 (Filter, Suche, Burger-Menü, aktiver Link), KW 47 (GitHub-API mit Cache, ETag, Pagination, Rate Limit) und KW 48 (Chart.js) vorgezogen. Offen sind noch: Dark Mode («Flutlicht»-Modus) aus KW 48, KW 49 (Accessibility-Pass, Lighthouse) und KW 50 (Open-Graph-Tags, Cross-Browser-Test). Design-Sprache beibehalten: Tartan-Blau, Kreide, Messband-Gelb, Navy; Schrift Archivo mit variabler Breite.
 
 Danach: Pflege (Projekte ergänzen, kleine Verbesserungen), weiterhin regelmässige Commits bis zur Abgabe.
 

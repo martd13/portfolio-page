@@ -7,8 +7,10 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 ## Technologien
 
 - HTML5 (semantisch, barrierearm)
-- CSS3 (Custom Properties, Flexbox, Grid, mobile-first Media Queries)
-- JavaScript (ES Modules, ohne Framework)
+- CSS3 (Custom Properties, Flexbox, Grid, Container Query Units, mobile-first Media Queries)
+- JavaScript (ES Modules, ohne Framework): Canvas, Web Audio API, Fetch, localStorage
+- APIs: GitHub REST API, Open-Meteo (Wetter Thun)
+- Chart.js 4 (per CDN)
 - Hosting über GitHub Pages
 
 ## Struktur
@@ -17,10 +19,13 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 index.html          Einstiegsseite
 css/base.css        Design-Tokens, Reset, Typografie
 css/layout.css      Container, Header, Sections, Footer
-css/components.css  Navigation, Buttons, Tags
+css/components.css  Navigation, Buttons, Tags, Startnummer, Cards
+css/games.css       Speerwurf-Arena und Klavier
+css/animations.css  Hero-Auftritt, Laufband, Hürdenläufer, Reveal
 js/main.js          Einstiegspunkt, lädt die Module
-js/modules/         Ein Feature pro Datei
-assets/img/         Bilder und Favicon
+js/modules/         Ein Feature pro Datei (Spiel, GitHub, Wetter, Klavier …)
+data/projects.json  Projektdaten
+assets/img/         Porträt, Illustrationen, Bahnlinien, Favicon
 ```
 
 ## Lokal starten
