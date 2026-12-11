@@ -11,6 +11,7 @@ import { initProjects } from './modules/projects.js';
 import { initGithub } from './modules/github.js';
 import { initJavelin } from './modules/javelin.js';
 import { initPiano } from './modules/piano.js';
+import { initEasterEgg } from './modules/easter-egg.js';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -23,3 +24,4 @@ initProjects();
 initGithub();
 initJavelin();
 initPiano();
+initEasterEgg();
