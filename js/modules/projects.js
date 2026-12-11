@@ -78,14 +78,13 @@ function createEmbed(project) {
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'no-referrer-when-downgrade';
 
-    phone.append(frame);
+    const screen = el('div', 'phone-frame__screen');
+    const island = el('span', 'phone-frame__island');
+    island.setAttribute('aria-hidden', 'true');
+    screen.append(island, frame);
+    phone.append(screen);
 
-    const note = el('p', 'project__embed-note', 'Klick dich durch die App: Buttons und Karten im Prototyp reagieren wie in der echten App. ');
-    const link = el('a', '', 'In Figma öffnen');
-    link.href = project.embed.link;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    note.append(link);
+    const note = el('p', 'project__embed-note', 'Klick dich durch die App: Buttons und Karten im Prototyp reagieren wie in der echten App.');
 
     wrap.append(phone, note);
     return wrap;
