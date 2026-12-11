@@ -33,7 +33,7 @@ function el(tag, className, text) {
 
 /** Text, in dem gesucht wird: Titel, Modul, Zusammenfassung, Tags und Ergebnisse. */
 function searchableText(project) {
-    return [project.title, project.module, project.summary, ...project.tags, ...project.deliverables]
+    return [project.title, project.module, project.role || '', project.summary, ...project.tags, ...project.deliverables]
         .join(' ')
         .toLowerCase();
 }
@@ -54,12 +54,37 @@ function createImage(project) {
     image.className = 'project__image';
     image.src = project.image;
     image.alt = project.imageAlt || '';
-    image.width = 480;
-    image.height = 300;
+    image.width = 1600;
+    image.height = 1000;
     image.loading = 'lazy';
     image.decoding = 'async';
     figure.append(image);
     return figure;
+}
+
+/**
+ * Eingebetteter Figma-Prototyp. Das iframe lädt erst, wenn es in die Nähe
+ * des Bildschirms kommt (loading="lazy"), sonst wäre die Seite träge.
+ */
+function createEmbed(project) {
+    const wrap = el('div', 'project__embed');
+    const frame = document.createElement('iframe');
+    frame.className = 'project__embed-frame';
+    frame.src = project.embed.url;
+    frame.title = project.embed.title;
+    frame.loading = 'lazy';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'no-referrer-when-downgrade';
+
+    const note = el('p', 'project__embed-note', 'Direkt aus Figma: zoomen, verschieben, Screens anschauen. ');
+    const link = el('a', '', 'In Figma öffnen');
+    link.href = project.embed.link;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    note.append(link);
+
+    wrap.append(frame, note);
+    return wrap;
 }
 
 function createProject(project) {
@@ -79,17 +104,13 @@ function createProject(project) {
     project.deliverables.forEach((item) => list.append(el('li', '', item)));
     details.append(list);
 
-    body.append(
-        el('p', 'project__module', project.module),
-        el('h3', 'project__title', project.title),
-        el('p', 'project__type', project.type),
-        el('p', 'project__summary', project.summary),
-        details,
-        tags,
-    );
+    body.append(el('p', 'project__module', project.module), el('h2', 'project__title', project.title));
+    if (project.role) body.append(el('p', 'project__role', project.role));
+    body.append(el('p', 'project__summary', project.summary), details, tags);
 
     if (project.image) article.append(createImage(project));
     article.append(body);
+    if (project.embed) article.append(createEmbed(project));
     return article;
 }
 
@@ -123,6 +144,7 @@ function renderList(container, counter) {
         const list = el('div', 'project-list');
         visible.forEach((project) => list.append(createProject(project)));
         container.replaceChildren(list);
+        list.querySelectorAll('.project').forEach(observeReveal);
     }
 
     counter.textContent = visible.length === state.projects.length
@@ -190,11 +212,6 @@ export async function initProjects() {
         renderList(container, counter);
         bindFilter(form, chips, search, container, counter);
 
-        if (data.work && data.work.text) {
-            const work = el('p', 'project-work', data.work.text);
-            container.after(work);
-            observeReveal(work);
-        }
     } catch (error) {
         console.error('Projekte konnten nicht geladen werden:', error);
         form.hidden = true;
