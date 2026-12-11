@@ -24,18 +24,19 @@ const AIM_TIMEOUT = 3.2;      // danach wird automatisch geworfen
 const WORLD_RECORD = 98.48;   // Jan Železný, 1996
 
 const COLORS = {
-    skyTop: '#9db8f2',
-    skyBottom: '#e9efff',
-    mountainFar: '#a9b9de',
-    mountainNear: '#8199cf',
-    grass: '#2f8f57',
-    grassAlt: '#2a8250',
-    tartan: '#1e3fae',
+    skyTop: '#a2cffe',
+    skyBottom: '#faf6f0',
+    mountainFar: '#d9cfc1',
+    mountainNear: '#bfae9c',
+    snow: '#faf6f0',
+    grass: '#8fa876',
+    grassAlt: '#86a06d',
+    tartan: '#a65e44',      // klassische rotbraune Tartanbahn
     line: '#ffffff',
-    navy: '#0e1b3d',
-    tape: '#ffc928',
-    foul: '#e2483a',
-    steel: '#c9d1e3',
+    navy: '#2c1e16',        // Espresso für Athlet und Schrift
+    tape: '#89cff0',        // Babyblau für Bestweite und Griff
+    foul: '#a4342a',
+    steel: '#ece6dc',
 };
 
 const metersFormat = new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -250,7 +251,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         ctx.fill();
 
         // Schneekappe
-        ctx.fillStyle = '#f4f6fb';
+        ctx.fillStyle = COLORS.snow;
         ctx.beginPath();
         ctx.moveTo(peakX, base - height * 0.46);
         ctx.lineTo(peakX - width * 0.06, base - height * 0.405);
@@ -305,7 +306,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
 
     function drawMarkers(top, bottom) {
         const fontSize = Math.max(11, Math.round(height * 0.045));
-        ctx.font = `700 ${fontSize}px Archivo, sans-serif`;
+        ctx.font = `700 ${fontSize}px Manrope, sans-serif`;
         ctx.textAlign = 'center';
 
         for (let meter = 10; meter <= 100; meter += 10) {
@@ -335,7 +336,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         ctx.closePath();
         ctx.fill();
         ctx.fillStyle = COLORS.navy;
-        ctx.font = `800 ${Math.max(10, Math.round(height * 0.035))}px Archivo, sans-serif`;
+        ctx.font = `800 ${Math.max(10, Math.round(height * 0.035))}px Manrope, sans-serif`;
         ctx.textAlign = 'left';
         ctx.fillText(label, x + 5, top - poleHeight - 4);
     }
@@ -446,7 +447,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         const radius = Math.max(46, height * 0.2);
 
         ctx.lineWidth = 6;
-        ctx.strokeStyle = 'rgba(14,27,61,0.25)';
+        ctx.strokeStyle = 'rgba(44,30,22,0.25)';
         ctx.beginPath();
         ctx.arc(centerX, centerY, radius, -Math.PI / 2, 0);
         ctx.stroke();
@@ -465,7 +466,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         ctx.stroke();
 
         ctx.fillStyle = COLORS.navy;
-        ctx.font = `800 ${Math.max(13, Math.round(height * 0.05))}px Archivo, sans-serif`;
+        ctx.font = `800 ${Math.max(13, Math.round(height * 0.05))}px Manrope, sans-serif`;
         ctx.textAlign = 'left';
         ctx.fillText(`${Math.round(state.angle)}°`, centerX + radius * 0.75, centerY - radius * 0.95);
     }
@@ -488,12 +489,12 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         const barWidth = Math.min(width * 0.35, 220);
         const x = 16;
         const y = 16;
-        ctx.fillStyle = 'rgba(14,27,61,0.55)';
+        ctx.fillStyle = 'rgba(44,30,22,0.55)';
         ctx.fillRect(x, y, barWidth, 12);
         ctx.fillStyle = COLORS.tape;
         ctx.fillRect(x, y, barWidth * state.power, 12);
         ctx.fillStyle = COLORS.navy;
-        ctx.font = `700 ${Math.max(11, Math.round(height * 0.04))}px Archivo, sans-serif`;
+        ctx.font = `700 ${Math.max(11, Math.round(height * 0.04))}px Manrope, sans-serif`;
         ctx.textAlign = 'left';
         ctx.fillText('Tempo', x, y + 32);
     }
@@ -513,7 +514,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
             }
         }
         if (!text) return;
-        ctx.font = `900 ${Math.round(height * 0.13)}px Archivo, sans-serif`;
+        ctx.font = `500 ${Math.round(height * 0.13)}px "Bodoni Moda", serif`;
         ctx.textAlign = 'center';
         ctx.fillStyle = 'rgba(255,255,255,0.65)';
         ctx.fillText(text, width / 2 + 2, height * 0.2 + 2);

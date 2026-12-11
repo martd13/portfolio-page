@@ -2,7 +2,7 @@
  * Donut-Diagramm der Programmiersprachen mit Chart.js (Third-Party-Bibliothek, per CDN).
  * update() wird nach jeder geladenen Seite aufgerufen: Das Diagramm wächst mit.
  */
-const COLORS = ['#ffc928', '#4e6fd8', '#ffffff', '#e2483a', '#9fb3f2', '#2f8f57', '#b9c4e6'];
+const COLORS = ['#2c1e16', '#a2cffe', '#8c7a6b', '#e9e1d3', '#89cff0', '#5b4636', '#c9bbab'];
 
 /** Zählt, wie viele Repositories welche Sprache haben. */
 export function countLanguages(repos) {
@@ -31,14 +31,14 @@ export function createLanguageChart(canvas, caption) {
 
     const chart = new window.Chart(canvas, {
         type: 'doughnut',
-        data: { labels: [], datasets: [{ data: [], backgroundColor: COLORS, borderColor: '#0e1b3d', borderWidth: 3 }] },
+        data: { labels: [], datasets: [{ data: [], backgroundColor: COLORS, borderColor: '#faf6f0', borderWidth: 3 }] },
         options: {
             cutout: '58%',
             animation: { animateRotate: true, duration: 900 },
             plugins: {
                 legend: {
                     position: 'bottom',
-                    labels: { color: '#ffffff', font: { family: 'Archivo', weight: '600' }, boxWidth: 14, padding: 14 },
+                    labels: { color: '#2c1e16', font: { family: 'Manrope', weight: '600' }, boxWidth: 14, padding: 14 },
                 },
                 tooltip: {
                     callbacks: { label: (item) => ` ${item.label}: ${item.raw} Repo${item.raw === 1 ? '' : 's'}` },
