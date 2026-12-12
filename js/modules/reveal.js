@@ -13,7 +13,8 @@ const REVEAL_SELECTOR = [
     '.github',
     '.contact__body',
     '.station',
-    '.hobby-card',
+    '.chapter__head',
+    '.golf',
     '.arena',
     '.piano-wrap',
 ].join(', ');
