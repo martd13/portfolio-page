@@ -401,3 +401,8 @@
         order: 2;
     }
 }
+
+/* hidden-Attribut gewinnt gegen display aus .button (gleiche Spezifität, darum explizit) */
+.button[hidden] {
+    display: none;
+}
