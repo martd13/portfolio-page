@@ -20,6 +20,13 @@
     --c-blue-soft: #e3f0fd;    /* sehr helle Akzentfläche */
     --c-error: #a4342a;
 
+    /* Flächen, die in beiden Modi dunkel bleiben (Footer, Kontakt, Anzeigen) */
+    --c-deep: #2c1e16;
+    --c-on-deep: #faf6f0;
+    --c-on-deep-muted: #d9cdbf;
+    --c-on-blue: #2c1e16;      /* Schrift auf Babyblau, immer Espresso */
+    --c-header: rgb(250 246 240 / 0.82);
+
     /* Typografie: Bodoni Moda für Anzeigen, Manrope für Text und Bedienung */
     --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
     --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -63,6 +70,26 @@
     --t-base: 320ms var(--ease-out);
 
     --shadow-soft: 0 1px 2px rgb(44 30 22 / 0.06), 0 18px 40px -22px rgb(44 30 22 / 0.35);
+}
+
+/* ---------- Dark Mode ----------
+   Gleiche Variablennamen, andere Werte: Komponenten müssen nichts wissen.
+   Gesetzt über data-theme auf <html> (Schalter oben rechts, js/modules/theme.js). */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --c-cream: #1b1410;        /* Seitenhintergrund */
+    --c-sand: #251b15;
+    --c-sand-2: #33261e;
+    --c-espresso: #f3ece2;     /* Text (15.6:1 auf dem Hintergrund) */
+    --c-espresso-2: #e2d6c6;
+    --c-taupe: #9d8b7b;
+    --c-taupe-ink: #c4b4a3;    /* Zweittext (9.1:1) */
+    --c-line: #3d2f26;
+    --c-blue-soft: #22313f;
+    --c-error: #f2a397;
+    --c-deep: #120d0a;
+    --c-header: rgb(27 20 16 / 0.82);
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -22px rgb(0 0 0 / 0.8);
 }
 
 @media (min-width: 768px) {
@@ -180,7 +207,7 @@ a:hover {
 
 ::selection {
     background: var(--c-blue);
-    color: var(--c-espresso);
+    color: var(--c-on-blue);
 }
 
 /* ---------- Fokus & Barrierefreiheit ---------- */
@@ -197,7 +224,7 @@ a:hover {
     z-index: 100;
     padding: var(--space-xs) var(--space-md);
     background: var(--c-blue);
-    color: var(--c-espresso);
+    color: var(--c-on-blue);
     font-weight: 700;
     border-radius: var(--radius-sm);
     transition: top var(--t-fast);

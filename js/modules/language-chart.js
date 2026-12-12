@@ -2,7 +2,20 @@
  * Donut-Diagramm der Programmiersprachen mit Chart.js (Third-Party-Bibliothek, per CDN).
  * update() wird nach jeder geladenen Seite aufgerufen: Das Diagramm wächst mit.
  */
-const COLORS = ['#2c1e16', '#a2cffe', '#8c7a6b', '#e9e1d3', '#89cff0', '#5b4636', '#c9bbab'];
+import { themeColor } from './theme.js';
+
+/** Segmentfarben aus den Design-Variablen, damit sie auch im Dark Mode passen. */
+function palette() {
+    return [
+        themeColor('--c-espresso'),
+        themeColor('--c-blue'),
+        themeColor('--c-taupe'),
+        themeColor('--c-sand-2'),
+        themeColor('--c-blue-2'),
+        '#5b4636',
+        '#c9bbab',
+    ];
+}
 
 /** Zählt, wie viele Repositories welche Sprache haben. */
 export function countLanguages(repos) {
@@ -31,20 +44,29 @@ export function createLanguageChart(canvas, caption) {
 
     const chart = new window.Chart(canvas, {
         type: 'doughnut',
-        data: { labels: [], datasets: [{ data: [], backgroundColor: COLORS, borderColor: '#faf6f0', borderWidth: 3 }] },
+        data: { labels: [], datasets: [{ data: [], backgroundColor: palette(), borderColor: themeColor('--c-cream'), borderWidth: 3 }] },
         options: {
             cutout: '58%',
             animation: { animateRotate: true, duration: 900 },
             plugins: {
                 legend: {
                     position: 'bottom',
-                    labels: { color: '#2c1e16', font: { family: 'Manrope', weight: '600' }, boxWidth: 14, padding: 14 },
+                    labels: { color: themeColor('--c-espresso'), font: { family: 'Manrope', weight: '600' }, boxWidth: 14, padding: 14 },
                 },
                 tooltip: {
                     callbacks: { label: (item) => ` ${item.label}: ${item.raw} Repo${item.raw === 1 ? '' : 's'}` },
                 },
             },
         },
+    });
+
+    // Farben neu setzen, wenn der Dark Mode umgeschaltet wird
+    document.addEventListener('themechange', () => {
+        const dataset = chart.data.datasets[0];
+        dataset.backgroundColor = palette();
+        dataset.borderColor = themeColor('--c-cream');
+        chart.options.plugins.legend.labels.color = themeColor('--c-espresso');
+        chart.update();
     });
 
     return {

@@ -15,27 +15,7 @@
     align-items: center;
 }
 
-.hero__meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--c-taupe-ink);
-}
-
-/* kleiner «Live»-Punkt: verfügbar, aktiv */
-.hero__meta::before {
-    content: "";
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--c-blue-2);
-    box-shadow: 0 0 0 4px var(--c-blue-soft);
-}
-
 .hero__title {
-    margin-top: var(--space-md);
     font-size: var(--fs-hero);
     font-weight: 400;
     line-height: 0.95;
@@ -109,29 +89,6 @@
     transform: translateX(-50%);
 }
 
-.arch__note {
-    position: absolute;
-    left: -0.5rem;
-    bottom: 8%;
-    display: grid;
-    gap: 0.1rem;
-    padding: 0.8rem 1.1rem;
-    background: var(--c-cream);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-    font-size: var(--fs-sm);
-}
-
-.arch__note-label {
-    color: var(--c-taupe-ink);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-}
-
-.arch__note-value {
-    font-weight: 800;
-}
-
 @media (min-width: 900px) {
     .hero {
         padding-block: var(--space-3xl) var(--space-2xl);
@@ -144,10 +101,6 @@
 
     .arch {
         margin: 3rem 0 0 auto;
-    }
-
-    .arch__note {
-        left: -3rem;
     }
 }
 
@@ -215,8 +168,9 @@
     background: var(--c-blue);
 }
 
+.teaser--projects,
 .teaser--projects .teaser__text {
-    color: var(--c-espresso);
+    color: var(--c-on-blue);
 }
 
 .teaser__image {
@@ -259,12 +213,12 @@
 }
 
 .teaser--hobbies {
-    background: var(--c-espresso);
-    color: var(--c-cream);
+    background: var(--c-deep);
+    color: var(--c-on-deep);
 }
 
 .teaser--hobbies .teaser__text {
-    color: #d9cdbf;
+    color: var(--c-on-deep-muted);
 }
 
 /* angedeutete Klaviatur als Bildelement */
@@ -272,8 +226,8 @@
     height: 4.5rem;
     border-radius: var(--radius-sm);
     background:
-        linear-gradient(90deg, transparent 0 62%, var(--c-espresso) 62% 100%) 0 0 / calc(100% / 7) 60% repeat-x,
-        repeating-linear-gradient(90deg, var(--c-cream) 0 calc(100% / 14 - 2px), var(--c-taupe) calc(100% / 14 - 2px) calc(100% / 14));
+        linear-gradient(90deg, transparent 0 62%, #2c1e16 62% 100%) 0 0 / calc(100% / 7) 60% repeat-x,
+        repeating-linear-gradient(90deg, #faf6f0 0 calc(100% / 14 - 2px), #8c7a6b calc(100% / 14 - 2px) calc(100% / 14));
 }
 
 @media (min-width: 900px) {
@@ -291,32 +245,26 @@
 /* ==================== Start: Skills ==================== */
 .skill-grid {
     display: grid;
-    gap: var(--space-md);
+    border-top: 1px solid var(--c-line);
 }
 
+/* Zeilen statt Karten: Thema links, Werkzeuge rechts */
 .skill-group {
-    padding: var(--space-lg);
-    background: var(--c-cream);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-md);
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    border-bottom: 1px solid var(--c-line);
 }
 
 .skill-group__title {
-    margin-bottom: var(--space-sm);
-    font-size: var(--fs-md);
-    font-family: var(--font-text);
-    font-weight: 800;
+    font-size: var(--fs-lg);
+    font-weight: 400;
 }
 
 @media (min-width: 768px) {
-    .skill-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1100px) {
-    .skill-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    .skill-group {
+        grid-template-columns: 16rem 1fr;
+        align-items: baseline;
     }
 }
 
@@ -542,6 +490,7 @@
     font-size: var(--fs-xs);
     font-weight: 700;
     background: var(--c-blue);
+    color: var(--c-on-blue);
     border-radius: var(--radius-pill);
 }
 
@@ -661,7 +610,7 @@
     bottom: var(--space-sm);
     padding: 0.3rem 0.8rem;
     background: rgb(44 30 22 / 0.82);
-    color: var(--c-cream);
+    color: #faf6f0;
     font-size: var(--fs-xs);
     font-weight: 700;
     border-radius: var(--radius-pill);
@@ -698,6 +647,7 @@
     font-size: var(--fs-xs);
     font-weight: 700;
     background: var(--c-blue);
+    color: var(--c-on-blue);
     border-radius: var(--radius-pill);
 }
 

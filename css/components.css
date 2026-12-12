@@ -94,6 +94,7 @@
 /* aktuelle Seite: babyblaue Pille mit Espresso-Schrift */
 .site-nav__link[aria-current="page"] {
     background: var(--c-blue);
+    color: var(--c-on-blue);
 }
 
 @media (min-width: 860px) {
@@ -114,7 +115,7 @@
         display: flex;
         gap: 0.25rem;
         padding: 0.3rem;
-        background: rgb(242 235 224 / 0.8);
+        background: color-mix(in srgb, var(--c-sand) 80%, transparent);
         border: 1px solid var(--c-line);
         border-radius: var(--radius-pill);
     }
@@ -157,7 +158,7 @@
 /* Babyblau immer mit Espresso-Schrift, nie mit Weiss */
 .button--blue {
     background: var(--c-blue);
-    color: var(--c-espresso);
+    color: var(--c-on-blue);
     box-shadow: 0 8px 20px -10px rgb(44 30 22 / 0.45);
 }
 
@@ -194,27 +195,19 @@
     transform: none;
 }
 
-/* Textlink mit gezeichnetem Pfeil (Teil der Gestaltung, nicht des Textes) */
+/* Textlink: dicke babyblaue Unterstreichung, die beim Hover die Farbe wechselt */
 .link-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    width: fit-content;
     font-weight: 700;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--c-blue-2);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--t-fast);
 }
 
-.link-more::after {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform var(--t-fast);
-}
-
-.link-more:hover::after {
-    transform: translateX(3px) rotate(45deg);
+.link-more:hover {
+    text-decoration-color: currentColor;
 }
 
 /* ---------- Tags & Chips ---------- */
@@ -240,7 +233,7 @@
 }
 
 .section--dark .tag {
-    color: var(--c-cream);
+    color: var(--c-on-deep);
     background: rgb(250 246 240 / 0.1);
 }
 
@@ -268,6 +261,11 @@
 .chip[aria-pressed="true"] {
     background: var(--c-blue);
     border-color: var(--c-blue);
+    color: var(--c-on-blue);
+}
+
+.chip[aria-pressed="true"] .chip__count {
+    color: var(--c-on-blue);
 }
 
 .chip__count {
@@ -293,7 +291,7 @@
 
 .input[aria-invalid="true"] {
     border-color: var(--c-error);
-    background: #fbf0ed;
+    background: color-mix(in srgb, var(--c-error) 10%, var(--c-cream));
 }
 
 .field {
@@ -357,4 +355,49 @@
     visibility: visible;
     transform: translate(-50%, 0);
     transition: transform var(--t-base), visibility 0s;
+}
+
+/* ---------- Dark-Mode-Schalter ---------- */
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    color: var(--c-espresso);
+    border: 1px solid var(--c-taupe);
+    border-radius: 50%;
+    transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.theme-toggle:hover {
+    background: var(--c-sand);
+    border-color: var(--c-espresso);
+}
+
+.theme-toggle__icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* hell: Mond zeigen (wechselt zu dunkel), dunkel: Sonne zeigen */
+.theme-toggle__icon--sun,
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+    display: block;
+}
+
+/* Ab Desktop sitzt der Schalter ganz rechts, nach der Navigation */
+@media (min-width: 860px) {
+    .theme-toggle {
+        order: 3;
+    }
+
+    .site-nav {
+        order: 2;
+    }
 }

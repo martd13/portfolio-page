@@ -37,7 +37,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero__meta,
     .hero__title span,
     .hero__role,
     .hero__lead,
@@ -59,10 +58,6 @@
 
     .arch__photo {
         animation: photo-up 1000ms var(--ease-out) 450ms both;
-    }
-
-    .arch__note {
-        animation: rise-in 700ms var(--ease-out) 1000ms both;
     }
 
     /* Scroll-Reveal: nur verstecken, wenn JavaScript läuft (.has-reveal) */

@@ -2,6 +2,22 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-12 – Dark Mode, Open Graph, Accessibility-Pass
+
+**Was**
+- Dark Mode mit Schalter oben rechts. Ohne eigene Wahl folgt die Seite der Systemeinstellung, die Wahl wird gespeichert und gilt auf allen Seiten. Diagramme passen ihre Farben beim Umschalten an
+- Open-Graph- und Twitter-Tags, `canonical`-Link und ein eigenes Vorschaubild (`assets/img/og-image.jpg`, 1200 × 630) für LinkedIn, WhatsApp und Teams
+- Accessibility-Pass mit axe-core (WCAG 2.1 AA und Best Practices) auf allen vier Seiten, hell und dunkel: 0 Verstösse. Behoben: zu wenig Kontrast der Navigation im Dark Mode, fehlender Absende-Button im Suchformular
+- Design entschlackt: Punkte bei Name und Ort entfernt, Pfeile an Textlinks durch Unterstreichung ersetzt, «Aktuell»-Karte am Porträt entfernt, Skills als ruhige Zeilen statt Karten
+
+**Konzepte für die Prüfung**
+- **Design-Tokens mit Themes:** Dieselben CSS-Variablen bekommen unter `:root[data-theme="dark"]` andere Werte. Komponenten bleiben unverändert
+- **Kein Aufblitzen beim Laden (FOUC):** `js/theme-init.js` läuft blockierend im `<head>` und setzt `data-theme`, bevor die Seite gezeichnet wird
+- **`prefers-color-scheme` und `matchMedia`:** Systemeinstellung lesen und auf Änderungen reagieren
+- **Custom Events:** `themechange` informiert andere Module (Chart.js) über den Wechsel, ohne dass sie sich kennen müssen
+- **`aria-pressed`:** macht aus einem Button einen Umschalter, den Screenreader als «gedrückt / nicht gedrückt» vorlesen
+- **Open Graph:** Metadaten, die soziale Netzwerke für die Linkvorschau lesen. Hier sind absolute URLs nötig, sonst findet der Crawler das Bild nicht
+
 ## 2026-12-12 – Feinschliff nach Rückmeldung
 
 **Was**
