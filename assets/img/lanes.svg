@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Kurve einer 400-m-Bahn: Bahnlinien als konzentrische Bögen -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3">
+    <path d="M-200 900 A 1500 1500 0 0 1 1300 -600"/>
+    <path d="M-80 900 A 1380 1380 0 0 1 1300 -480"/>
+    <path d="M40 900 A 1260 1260 0 0 1 1300 -360"/>
+    <path d="M160 900 A 1140 1140 0 0 1 1300 -240"/>
+    <path d="M280 900 A 1020 1020 0 0 1 1300 -120"/>
+    <path d="M400 900 A 900 900 0 0 1 1300 0"/>
+    <path d="M520 900 A 780 780 0 0 1 1300 120"/>
+  </g>
+  <!-- aufgemalte Bahnnummern -->
+  <g fill="#ffffff" fill-opacity="0.14" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="54" text-anchor="middle">
+    <text x="460" y="880">1</text>
+    <text x="340" y="880">2</text>
+    <text x="220" y="880">3</text>
+    <text x="100" y="880">4</text>
+    <text x="-20" y="880">5</text>
+  </g>
+</svg>

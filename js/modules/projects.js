@@ -1,46 +1,57 @@
 /**
- * Lädt die Projekte aus data/projects.json und rendert sie als Cards.
- * Zeigt dabei einen Loading-, Fehler- und Leer-Zustand an.
+ * Projekte: lädt data/projects.json, rendert die Liste und filtert sie
+ * nach Bereich (Chips) und Suchbegriff (Volltext).
+ *
+ * Datenfluss: state (Bereich + Suche) → filterProjects() → renderList().
+ * Jede Eingabe ändert nur den state und rendert neu (einfache Datenbindung).
  */
-
 import { observeReveal } from './reveal.js';
 
 const DATA_URL = 'data/projects.json';
+const ALL = 'Alle';
 
-/** Holt die Projektdaten. Wirft einen Fehler, wenn die Antwort nicht ok ist. */
+const state = {
+    projects: [],
+    area: ALL,
+    query: '',
+};
+
+/** Holt die Projektdaten. fetch wirft bei HTTP 404 keinen Fehler, darum response.ok prüfen. */
 async function fetchProjects() {
     const response = await fetch(DATA_URL);
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
 }
 
-/** Erstellt ein Element mit Klasse und optionalem Text. */
-function createElement(tag, className, text) {
+/** Hilfsfunktion: Element mit Klasse und Text (textContent statt innerHTML, Schutz vor XSS). */
+function el(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
-    if (text) element.textContent = text;
+    if (text !== undefined) element.textContent = text;
     return element;
 }
 
-/**
- * Baut eine Liste aus Strings, z. B. für Tags oder Deliverables.
- * role="list" nur bei Listen ohne Aufzählungszeichen (Safari entfernt sonst die Listen-Semantik).
- */
-function createList(items, listClass, itemClass, label, unstyled = true) {
-    const list = createElement('ul', listClass);
-    if (unstyled) list.setAttribute('role', 'list');
-    if (label) list.setAttribute('aria-label', label);
-    items.forEach((item) => list.append(createElement('li', itemClass, item)));
-    return list;
+/** Text, in dem gesucht wird: Titel, Modul, Zusammenfassung, Tags und Ergebnisse. */
+function searchableText(project) {
+    return [project.title, project.module, project.summary, ...project.tags, ...project.deliverables]
+        .join(' ')
+        .toLowerCase();
 }
 
-/** Baut das Projektbild. Lazy Loading, weil die Cards weiter unten auf der Seite sind. */
-function createProjectImage(project) {
-    const figure = createElement('figure', 'project-card__media');
+/** Reine Funktion: gibt die passenden Projekte zurück, ändert nichts. */
+export function filterProjects(projects, area, query) {
+    const needle = query.trim().toLowerCase();
+    return projects.filter((project) => {
+        const areaMatches = area === ALL || project.area === area;
+        const queryMatches = needle === '' || searchableText(project).includes(needle);
+        return areaMatches && queryMatches;
+    });
+}
+
+function createImage(project) {
+    const figure = el('figure', 'project__media');
     const image = document.createElement('img');
-    image.className = 'project-card__image';
+    image.className = 'project__image';
     image.src = project.image;
     image.alt = project.imageAlt || '';
     image.width = 480;
@@ -51,73 +62,143 @@ function createProjectImage(project) {
     return figure;
 }
 
-/** Baut eine einzelne Projekt-Card. */
-function createProjectCard(project, index) {
-    const item = createElement('li', 'project-grid__item');
-    if (project.featured) item.classList.add('project-grid__item--featured');
-    // Leicht versetztes Einblenden: jede Card in einer Reihe startet etwas später
-    item.classList.add('reveal', `reveal--delay-${index % 3}`);
+function createProject(project) {
+    const article = el('article', 'project');
+    if (project.featured) article.classList.add('project--featured');
 
-    const card = createElement('article', 'project-card');
-    if (project.featured) card.classList.add('project-card--featured');
+    const body = el('div', 'project__body');
+    const tags = el('ul', 'tag-list');
+    tags.setAttribute('role', 'list');
+    tags.setAttribute('aria-label', 'Themen und Technologien');
+    project.tags.forEach((tag) => tags.append(el('li', 'tag', tag)));
 
-    const meta = createElement('p', 'project-card__meta', `${project.module} · ${project.type}`);
-    const title = createElement('h3', 'project-card__title', project.title);
-    const summary = createElement('p', 'project-card__summary', project.summary);
-    const deliverables = createList(project.deliverables, 'project-card__list', 'project-card__list-item', 'Ergebnisse', false);
-    const tags = createList(project.tags, 'project-card__tags', 'tag', 'Technologien und Themen');
+    // <details> braucht kein JavaScript zum Auf- und Zuklappen
+    const details = el('details', 'project__details');
+    details.append(el('summary', '', 'Was dabei herauskam'));
+    const list = el('ul', 'project__deliverables');
+    project.deliverables.forEach((item) => list.append(el('li', '', item)));
+    details.append(list);
 
-    const body = createElement('div', 'project-card__body');
-    body.append(meta, title, summary, deliverables, tags);
+    body.append(
+        el('p', 'project__module', project.module),
+        el('h3', 'project__title', project.title),
+        el('p', 'project__type', project.type),
+        el('p', 'project__summary', project.summary),
+        details,
+        tags,
+    );
 
-    if (project.image) card.append(createProjectImage(project));
-    card.append(body);
-    item.append(card);
-    return item;
+    if (project.image) article.append(createImage(project));
+    article.append(body);
+    return article;
 }
 
-/** Ersetzt den Inhalt des Containers durch eine Statusmeldung. */
+/** Bereiche mit Anzahl, z. B. «Entwicklung 2». Reihenfolge wie in der JSON-Datei. */
+function getAreas(projects) {
+    const counts = new Map([[ALL, projects.length]]);
+    projects.forEach((project) => counts.set(project.area, (counts.get(project.area) || 0) + 1));
+    return counts;
+}
+
+function renderChips(container) {
+    const fragment = document.createDocumentFragment();
+    getAreas(state.projects).forEach((count, area) => {
+        const chip = el('button', 'chip', area);
+        chip.type = 'button';
+        chip.dataset.area = area;
+        chip.setAttribute('aria-pressed', String(area === state.area));
+        chip.append(el('span', 'chip__count', String(count)));
+        fragment.append(chip);
+    });
+    container.replaceChildren(fragment);
+}
+
+function renderList(container, counter) {
+    const visible = filterProjects(state.projects, state.area, state.query);
+
+    if (visible.length === 0) {
+        const label = state.query ? `«${state.query.trim()}»` : 'diesen Bereich';
+        container.replaceChildren(el('p', 'status', `Kein Projekt passt zu ${label}. Versuch es mit einem anderen Begriff.`));
+    } else {
+        const list = el('div', 'project-list');
+        visible.forEach((project) => list.append(createProject(project)));
+        container.replaceChildren(list);
+    }
+
+    counter.textContent = visible.length === state.projects.length
+        ? `${visible.length} Projekte`
+        : `${visible.length} von ${state.projects.length} Projekten`;
+}
+
 function showStatus(container, message, modifier) {
-    const status = createElement('p', 'project-status', message);
-    if (modifier) status.classList.add(`project-status--${modifier}`);
+    const status = el('p', 'status', message);
+    if (modifier) status.classList.add(`status--${modifier}`);
     container.replaceChildren(status);
 }
 
-/** Rendert alle Projekte und den Satz zur beruflichen Tätigkeit. */
-function renderProjects(container, data) {
-    const projects = Array.isArray(data.projects) ? data.projects : [];
-
-    if (projects.length === 0) {
-        showStatus(container, 'Noch keine Projekte erfasst.');
-        return;
-    }
-
-    const grid = createElement('ul', 'project-grid');
-    grid.setAttribute('role', 'list');
-    projects.forEach((project, index) => grid.append(createProjectCard(project, index)));
-
-    container.replaceChildren(grid);
-    grid.querySelectorAll('.reveal').forEach(observeReveal);
-
-    if (data.work && data.work.text) {
-        container.append(createElement('p', 'project-work', data.work.text));
-    }
+/** Verzögert eine Funktion, bis eine Weile keine Eingabe mehr kam (Debounce). */
+function debounce(fn, wait = 180) {
+    let timer;
+    return (...args) => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => fn(...args), wait);
+    };
 }
 
-/** Einstieg: sucht den Container, lädt die Daten und rendert sie. */
-export async function initProjects(root = document) {
-    const container = root.querySelector('[data-projects]');
-    if (!container) return;
+function bindFilter(form, chips, search, container, counter) {
+    // Event Delegation: ein Listener für alle Chips
+    chips.addEventListener('click', (event) => {
+        const chip = event.target.closest('[data-area]');
+        if (!chip) return;
+        state.area = chip.dataset.area;
+        chips.querySelectorAll('[data-area]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(button === chip));
+        });
+        renderList(container, counter);
+    });
+
+    search.addEventListener('input', debounce(() => {
+        state.query = search.value;
+        renderList(container, counter);
+    }));
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+}
+
+export async function initProjects() {
+    const container = document.querySelector('[data-projects]');
+    const form = document.querySelector('[data-project-filter]');
+    const chips = document.querySelector('[data-project-areas]');
+    const search = document.querySelector('[data-project-search]');
+    const counter = document.querySelector('[data-project-count]');
+    if (!container || !form || !chips || !search || !counter) return;
 
     container.setAttribute('aria-busy', 'true');
     showStatus(container, 'Projekte werden geladen …');
 
     try {
         const data = await fetchProjects();
-        renderProjects(container, data);
+        state.projects = Array.isArray(data.projects) ? data.projects : [];
+
+        if (state.projects.length === 0) {
+            showStatus(container, 'Noch keine Projekte erfasst.');
+            form.hidden = true;
+            return;
+        }
+
+        renderChips(chips);
+        renderList(container, counter);
+        bindFilter(form, chips, search, container, counter);
+
+        if (data.work && data.work.text) {
+            const work = el('p', 'project-work', data.work.text);
+            container.after(work);
+            observeReveal(work);
+        }
     } catch (error) {
         console.error('Projekte konnten nicht geladen werden:', error);
-        showStatus(container, 'Die Projekte konnten nicht geladen werden. Bitte Seite neu laden.', 'error');
+        form.hidden = true;
+        showStatus(container, 'Die Projekte konnten nicht geladen werden. Bitte lade die Seite neu.', 'error');
     } finally {
         container.removeAttribute('aria-busy');
     }

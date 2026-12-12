@@ -2,6 +2,46 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-11 – Redesign «Anzug und Startnummer» mit Spielen und Live-Daten
+
+**Was**
+- Komplett neues Design im Stil eines Leichtathletik-Stadions: Tartanbahn (Blau), Kreide, gelbes Messband, Navy wie der Anzug. Eine Schriftfamilie (Archivo) mit variabler Breite: «DARIO» schmal und schwer, «MARTIG» breit und leicht
+- Hero mit freigestelltem Porträt und einer Startnummer 13, die beim Laden «angeheftet» wird
+- LED-Laufband unter dem Hero, Scroll-Fortschritt als Messband im Header (0 bis 100 m)
+- Werdegang als Hürdenlauf: ein Läufer springt beim Einblenden über die Hürden
+- Projekte mit Filter nach Bereich und Volltextsuche (neues Feld `area` in `projects.json`)
+- GitHub REST API: öffentliche Repositories mit Pagination («Weitere laden»), Cache mit TTL und ETag, Rate-Limit-Meldung; Sprachen als Donut-Diagramm (Chart.js)
+- Speerwurf-Spiel auf `<canvas>`: Anlauf, Winkel, Physik mit Luftwiderstand und echtem Wind aus Thun (Open-Meteo API), Verlaufsdiagramm (Chart.js), lokale Bestenliste mit Formularvalidierung
+- Klavier mit der Web Audio API (Maus, Touch, Tastatur) und das Gedächtnisspiel «Nachspielen»
+- Burger-Menü mit `aria-expanded`, aktiver Nav-Link, Easter Egg: «speer» tippen
+- Animationen nur, wenn `prefers-reduced-motion` nichts dagegen hat
+
+**Warum**
+Die Seite soll auffallen und Spass machen, statt wie eine Vorlage auszusehen. Gleichzeitig deckt sie die Kriterien für die volle Punktzahl ab: kombinierte APIs (Wetter fliesst in die Spielphysik), Caching, Pagination, Third-Party-Bibliothek, Formularvalidierung.
+
+**Getestet**
+Playwright/Chromium bei 360, 390, 768, 1024, 1280, 1440 und 1920 px: keine horizontale Scrollleiste, keine JS-Fehler. Spiel mehrfach durchgespielt (gültiger Wurf, Übertreten), Bestenliste mit ungültigem und gültigem Namen, Projektsuche und Filter, Burger-Menü inkl. Escape. Fehlerfälle: GitHub-Rate-Limit, Wetter-API offline, Chart.js-CDN blockiert. Mit `prefers-reduced-motion: reduce` sind alle Inhalte sofort sichtbar.
+
+**Konzepte für die Prüfung**
+- **Zustandsautomat (State Machine):** Das Spiel kennt nur die Zustände `ready → run → aim → fly → done`. Jede Eingabe macht je nach Zustand etwas anderes
+- **Game Loop mit `requestAnimationFrame`:** pro Bild `update(dt)` und `draw()`. Feste Physik-Schritte (1/240 s), damit die Flugbahn nicht von der Bildrate abhängt
+- **Weltkoordinaten vs. Pixel:** Physik rechnet in Metern, erst beim Zeichnen wird umgerechnet (Kamera mit Zoom)
+- **Pointer Events + `setPointerCapture`:** ein Code für Maus, Touch und Stift
+- **Cache mit TTL und ETag:** frische Daten aus `localStorage`; abgelaufene werden mit `If-None-Match` geprüft, eine 304-Antwort zählt nicht gegen das GitHub-Limit
+- **Pagination über den `Link`-Header:** `rel="next"` zeigt, ob es weitere Seiten gibt
+- **Datenkombination:** Windrichtung und -stärke aus Open-Meteo werden in Rücken-/Gegenwind umgerechnet und beeinflussen die Weite
+- **Web Audio API:** Oszillator → Gain (Hüllkurve) → Lautsprecher
+- **Event Delegation:** ein Listener für alle Chips, Nav-Links und Klaviertasten
+- **Reine Funktion `filterProjects()`:** gleiche Eingabe, gleiche Ausgabe, ändert nichts, leicht testbar
+- **Debounce:** Die Suche wartet, bis 180 ms nichts getippt wurde
+- **CSS Container Query Units (`cqi`):** Die Schrift auf der Startnummer skaliert mit der Startnummer, nicht mit dem Fenster
+- **`@media (prefers-reduced-motion: no-preference)`:** Animationen werden nur eingeschaltet, statt sie mit `!important` wieder abzuschalten
+
+**Offene TODOs für Dario**
+- LinkedIn-URL
+- Persönlicher Satz bei «Über mich»
+- Porträt prüfen (automatisch freigestellt)
+
 ## 2026-11-27 – Illustrationen und Animationen
 
 **Was**
