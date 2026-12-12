@@ -4,8 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dario Martig aus Bern: ICT Cybersecurity & Simplicity, Student Digital Business & AI an der BFH. Projekte, Werdegang und Hobbys.">
-    <meta name="theme-color" content="#faf6f0">
+    <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
     <title>Dario Martig – Portfolio</title>
+    <link rel="canonical" href="https://martd13.github.io/portfolio-page/">
+
+    <!-- Open Graph: Vorschau beim Teilen (LinkedIn, WhatsApp, Teams). Hier sind absolute URLs nötig. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:site_name" content="Dario Martig">
+    <meta property="og:title" content="Dario Martig – Portfolio">
+    <meta property="og:description" content="Dario Martig aus Bern: ICT Cybersecurity & Simplicity, Student Digital Business & AI an der BFH. Projekte, Werdegang und Hobbys.">
+    <meta property="og:url" content="https://martd13.github.io/portfolio-page/">
+    <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dario Martig: Porträt im Bogen und Name in grosser Schrift">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="js/theme-init.js"></script>
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -25,6 +42,11 @@
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="brand" href="index.html">Dario Martig</a>
+
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design" data-theme-toggle>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
 
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
                 <span class="nav-toggle__bars" aria-hidden="true"></span>
@@ -46,14 +68,13 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="container hero__inner">
                 <div class="hero__text">
-                    <p class="hero__meta">Bern, Schweiz</p>
                     <h1 class="hero__title" id="hero-title">
                         <span>Dario</span>
                         <span>Martig</span>
                     </h1>
                     <p class="hero__role">ICT Cybersecurity &amp; Simplicity, Student Digital Business &amp; AI</p>
                     <p class="hero__lead">
-                        Ich komme aus der Elektronik und arbeite heute in der IT. Mich interessiert,
+                        Ich komme aus der Elektronik, lebe in Bern und arbeite heute in der IT. Mich interessiert,
                         wie man Abläufe automatisiert, Systeme sicherer macht und Technik einfacher
                         nutzbar.
                     </p>
@@ -74,10 +95,6 @@
                              alt="Porträt von Dario Martig im dunklen Anzug mit weissem Hemd, lächelnd"
                              width="900" height="1536" fetchpriority="high">
                     </span>
-                    <figcaption class="arch__note">
-                        <span class="arch__note-label">Aktuell</span>
-                        <span class="arch__note-value">ICT Cybersecurity &amp; Simplicity</span>
-                    </figcaption>
                 </figure>
             </div>
 
