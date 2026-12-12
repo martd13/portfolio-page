@@ -2,6 +2,20 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-12 – Hobbys als Geschichte in drei Kapiteln, neu mit Minigolf
+
+**Was**
+- Hobby-Seite neu aufgebaut als Geschichte: 01 Leichtathletik, 02 Klavier, 03 Golf. Oben ein Inhaltsverzeichnis, jedes Kapitel mit grosser Nummer, eigenem Text von Dario und darunter dem passenden Spiel
+- Neues Spiel: Minigolf auf Canvas mit drei Löchern, Bunkern und Hindernissen. Steuerung per Ziehen (Schleuder) oder Tastatur, Score mit Par-Bezeichnung (Birdie, Bogey …), beste Runde in localStorage
+- Fix: Buttons mit `hidden`-Attribut wurden wegen `display: inline-flex` trotzdem angezeigt
+
+**Konzepte für die Prüfung**
+- **Kollisionserkennung Kreis gegen Rechteck:** nächsten Punkt im Rechteck suchen (`clamp`), Abstand zum Ballmittelpunkt mit dem Radius vergleichen, dann die passende Geschwindigkeitskomponente umkehren
+- **Rollreibung:** Die Geschwindigkeit sinkt pro Sekunde um einen festen Betrag, im Sand stärker
+- **Mehrere kleine Physik-Schritte pro Bild:** verhindert, dass ein schneller Ball durch eine dünne Wand «tunnelt»
+- **Feste Spielwelt, skaliert gezeichnet:** Die Physik rechnet in 800 × 480 Einheiten, `setTransform` skaliert auf die echte Canvas-Grösse. Zeiger-Koordinaten werden zurückgerechnet
+- **Spezifität:** `[hidden]` und `.button` haben die gleiche Spezifität, darum gewinnt die spätere Regel. Lösung: `.button[hidden]`
+
 ## 2026-12-12 – Dark Mode, Open Graph, Accessibility-Pass
 
 **Was**
