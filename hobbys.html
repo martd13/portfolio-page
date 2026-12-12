@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und Minigolf.">
+    <meta name="description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und einer Runde Golf über sechs Löcher.">
     <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
     <title>Hobbys – Dario Martig</title>
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="de_CH">
     <meta property="og:site_name" content="Dario Martig">
     <meta property="og:title" content="Hobbys – Dario Martig">
-    <meta property="og:description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und Minigolf.">
+    <meta property="og:description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und einer Runde Golf über sechs Löcher.">
     <meta property="og:url" content="https://martd13.github.io/portfolio-page/hobbys.html">
     <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -211,17 +211,22 @@
                 </div>
 
                 <div class="chapter__play">
-                    <h3 class="chapter__play-title">Jetzt du: Minigolf</h3>
+                    <h3 class="chapter__play-title">Jetzt du: sechs Löcher Golf</h3>
                     <p class="chapter__play-intro">
-                        Sechs Löcher. Vom Ball wegziehen und loslassen, je weiter, desto stärker.
-                        Tastatur: Pfeiltasten zum Zielen und für die Stärke, Leertaste zum Schlagen.
+                        Tippe aufs Ziel oder ziehe dorthin, loslassen ist der Schlag. Den passenden
+                        Schläger schlägt das Spiel vor, du kannst ihn ändern. Aus dem Rough und dem Bunker
+                        geht es weniger weit, Bäume, Wasser und Out of Bounds kosten Schläge. Die Greens sind geneigt, die kleinen Pfeile zeigen bergab.
+                        Tastatur: Pfeiltasten zum Zielen und für die Stärke, 1 bis 6 für den Schläger, Leertaste zum Schlagen.
                     </p>
 
                     <div class="golf" data-golf>
-                        <div class="golf__stage">
-                            <canvas class="golf__canvas" data-golf-canvas tabindex="0"
-                                    role="application" aria-roledescription="Spiel"
-                                    aria-label="Minigolf. Pfeiltasten links und rechts zum Zielen, hoch und runter für die Stärke, Leertaste zum Schlagen."></canvas>
+                        <div class="golf__main">
+                            <div class="golf__stage">
+                                <canvas class="golf__canvas" data-golf-canvas tabindex="0"
+                                        role="application" aria-roledescription="Spiel"
+                                        aria-label="Golf von oben. Pfeiltasten zum Zielen und für die Stärke, Zahlen 1 bis 6 für den Schläger, Leertaste zum Schlagen."></canvas>
+                            </div>
+                            <div class="club-bar" role="group" aria-label="Schläger" data-golf-clubs></div>
                         </div>
                         <div class="golf__side">
                             <dl class="led-board led-board--golf">
@@ -234,12 +239,12 @@
                                     <dd data-golf-strokes>0</dd>
                                 </div>
                                 <div class="led-board__cell">
-                                    <dt>Total</dt>
-                                    <dd data-golf-total>0</dd>
+                                    <dt>Zur Fahne</dt>
+                                    <dd data-golf-distance>–</dd>
                                 </div>
                                 <div class="led-board__cell">
-                                    <dt>Beste Runde</dt>
-                                    <dd data-golf-best>–</dd>
+                                    <dt>Lage</dt>
+                                    <dd data-golf-lie>–</dd>
                                 </div>
                             </dl>
                             <p class="golf__status" aria-live="polite" data-golf-status></p>
@@ -247,6 +252,7 @@
                                 <button class="button button--blue" type="button" data-golf-next hidden>Nächstes Loch</button>
                                 <button class="button button--outline" type="button" data-golf-reset>Runde neu starten</button>
                             </div>
+                            <div class="golf__card" data-golf-card></div>
                         </div>
                     </div>
                 </div>
