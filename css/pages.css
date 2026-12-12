@@ -868,7 +868,12 @@
 }
 
 
-/* Projekt mit grosser Vorschau: Fenster über die ganze Breite, Text darunter */
+/* Projekt mit grosser Vorschau: zuerst die Beschreibung, dann das Fenster */
+.project--wide .project__media {
+    order: 2;
+}
+
+/* ab Desktop: Fenster über die ganze Breite unter dem zweispaltigen Text */
 @media (min-width: 900px) {
     .project--wide {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -878,7 +883,7 @@
     .project--wide .project__media,
     .project:nth-child(even).project--wide .project__media {
         grid-column: 1 / -1;
-        order: 0;
+        order: 2;
     }
 
     .project--wide .project__scroller {
