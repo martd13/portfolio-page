@@ -705,6 +705,11 @@
     font-size: var(--fs-md);
 }
 
+.project__link {
+    width: fit-content;
+    margin-top: var(--space-xs);
+}
+
 .project__details summary {
     width: fit-content;
     font-weight: 700;

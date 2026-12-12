@@ -129,6 +129,15 @@ function createProject(project) {
     if (project.role) body.append(el('p', 'project__role', project.role));
     body.append(el('p', 'project__summary', project.summary), details, tags);
 
+    // optionaler Link auf eine externe Projektseite
+    if (project.link) {
+        const link = el('a', 'link-more project__link', project.link.label);
+        link.href = project.link.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        body.append(link);
+    }
+
     if (project.image) article.append(createImage(project));
     article.append(body);
     if (project.embed) article.append(createEmbed(project));
