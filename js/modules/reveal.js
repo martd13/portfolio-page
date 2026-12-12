@@ -14,7 +14,6 @@ const REVEAL_SELECTOR = [
     '.contact__body',
     '.station',
     '.hobby-card',
-    '.highlight',
     '.arena',
     '.piano-wrap',
 ].join(', ');
