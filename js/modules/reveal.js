@@ -6,18 +6,16 @@
 
 // Diese Elemente werden automatisch animiert (statischer Inhalt im HTML)
 const REVEAL_SELECTOR = [
-    '.section__title',
-    '.section__intro',
-    '.about__text',
-    '.profile-sheet',
-    '.hurdles',
-    '.skill-board__group',
+    '.facts',
+    '.section__head',
+    '.teaser',
+    '.skill-group',
     '.github',
-    '.sport__text',
-    '.scoreboard__row',
+    '.contact__body',
+    '.station',
+    '.hobby-card',
     '.arena',
     '.piano-wrap',
-    '.contact__body',
 ].join(', ');
 
 let observer = null;

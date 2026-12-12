@@ -2,6 +2,44 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-12 – Feinschliff nach Rückmeldung
+
+**Was**
+- LinkedIn-Link im Kontaktbereich und im Footer
+- Fallstudie Uber entfernt, jetzt drei Projekte: ChargeFit, SkillSwap, PlantBuddy
+- Modulnamen: ChargeFit «Business Case Studies», SkillSwap «Software Engineering»
+- SkillSwap mit echtem Screenshot der Webapp statt der Titelfolie
+- Hobbys: keine Resultate mehr bei Speerwurf, Klavier «seit ich klein bin»
+- Gedächtnisspiel nutzt jetzt auch die schwarzen Tasten
+
+## 2026-12-11 – Neues Design «Editorial» und Aufteilung in vier Seiten
+
+Auf Rückmeldung von Dario: Das Stadion-Design (Gelb/Blau) ist ersetzt, nicht mehr alles dreht sich um Speerwurf.
+
+**Was**
+- Neue Palette: Creme als Fläche, Espresso-Braun für Text, Taupe für Linien, Babyblau als sparsamer Akzent. Schriften: Bodoni Moda (Titel) und Manrope (Text)
+- Vier Seiten statt einer langen: Start (`index.html`), Mein Weg (`weg.html`), Projekte (`projekte.html`), Hobbys (`hobbys.html`). Navigation markiert die aktuelle Seite mit `aria-current="page"`
+- Start: Porträt in einem Bogen, Kurzprofil, Teaser zu den drei Bereichen, Skills, GitHub-Repos, Kontakt
+- Mein Weg: Kurz-Lebenslauf als Zeitstrahl (Lehre, BMS, Tofwerk, RS, Studium, heutige Stelle), die Linie wächst beim Scrollen mit
+- Projekte: ChargeFit neu mit dem klickbaren Figma-Handy-Prototyp (Startscreen, Ablauf durchklickbar, im Handy-Rahmen); IT-Support-Prozess, Me and My Planet und «Diese Seite» entfernt. Echte Bilder: App-Screens aus Figma (ChargeFit), aus dem Pitch (PlantBuddy) und die Titelfolie (SkillSwap)
+- Hobbys: zuerst kurz der Zusammenhang (LV Thun, Klavier), dann Resultate, Speerwurf-Spiel und Klavier. Spiel und Klavier funktionieren wie vorher, nur in den neuen Farben
+- Entfernt: Messband, Laufband, Startnummer, Hürden-Animation, Easter Egg
+
+**Getestet**
+Playwright/Chromium bei 390, 768 und 1440 px auf allen vier Seiten: keine horizontale Scrollleiste, keine JS-Fehler.
+
+**Konzepte für die Prüfung**
+- **Mehrseitige Website ohne Build-Step:** Jede Seite lädt dieselben CSS-Dateien und dasselbe `main.js`. Jedes Modul prüft, ob seine Elemente auf der Seite existieren, und macht sonst nichts
+- **`aria-current="page"`:** markiert den aktiven Menüpunkt für Screenreader und CSS zugleich
+- **Scroll-Fortschritt mit `getBoundingClientRect()`:** Position des Zeitstrahls relativ zur Bildschirmmitte, als CSS-Variable `--progress` an `transform: scaleY()` übergeben
+- **`<iframe loading="lazy">`:** Der Figma-Prototyp lädt erst, wenn er in die Nähe kommt
+- **`clip-path` mit `inset(... round ...)`:** Der Bogen schneidet das Foto nur unten ab, der Kopf darf oben herausragen
+- **Cross-Document View Transitions (`@view-transition`):** weicher Übergang zwischen den Seiten in modernen Browsern, ohne JavaScript
+- **Kontrast:** Babyblau nur mit Espresso-Schrift (9.9:1), kleine Zweittexte in dunklerem Taupe #6B5A4D (6.1:1), helles Taupe nur für Linien
+
+**Offene TODOs für Dario**
+- Deine Rolle bei ChargeFit (Gruppen- oder Einzelarbeit, was hast du gemacht?)
+
 ## 2026-12-11 – Redesign «Anzug und Startnummer» mit Spielen und Live-Daten
 
 **Was**

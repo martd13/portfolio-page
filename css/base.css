@@ -1,45 +1,40 @@
 /* ==========================================================================
    base.css – Design-Tokens, Reset, Typografie
-   Thema: Leichtathletik-Stadion. Tartanbahn (Blau), Kreide (Weiss),
-   Messband (Gelb), Nachthimmel/Anzug (Navy).
+   Palette «Editorial Chic»: Creme als Fläche (60 %), Espresso für Text,
+   Taupe für Linien, Babyblau sparsam als Akzent (ca. 10 %).
    ========================================================================== */
 
 /* ---------- Design-Tokens ---------- */
 :root {
     /* Farben */
-    --c-tartan: #1e3fae;
-    --c-tartan-deep: #142e85;
-    --c-tartan-soft: #dce4fa;
-    --c-navy: #0e1b3d;
-    --c-navy-2: #18295a;
-    --c-chalk: #f4f6fb;
-    --c-white: #ffffff;
-    --c-tape: #ffc928;
-    --c-tape-deep: #e5a900;
-    --c-line: #cdd5e6;
-    --c-muted: #4a5573;
-    --c-muted-light: #b9c4e6;
-    --c-grass: #2f8f57;
-    --c-hurdle: #e2483a;
-    --c-error: #b3261e;
+    --c-cream: #faf6f0;        /* Haupt-Hintergrund */
+    --c-sand: #f2ebe0;         /* abgesetzte Flächen */
+    --c-sand-2: #e9e1d3;       /* Bildhintergründe, Chips */
+    --c-espresso: #2c1e16;     /* Text, dunkle Flächen (14.9:1 auf Creme) */
+    --c-espresso-2: #3d2c22;   /* Hover auf dunklen Flächen */
+    --c-taupe: #8c7a6b;        /* Linien, Rahmen, grosse Schrift (3.8:1) */
+    --c-taupe-ink: #6b5a4d;    /* kleine Zweittexte (6.1:1 auf Creme) */
+    --c-line: #ddd2c3;         /* feine Trennlinien */
+    --c-blue: #a2cffe;         /* Akzent: Buttons, aktive Links, Tags */
+    --c-blue-2: #89cff0;       /* Hover-Variante */
+    --c-blue-soft: #e3f0fd;    /* sehr helle Akzentfläche */
+    --c-error: #a4342a;
 
-    /* Typografie: eine Familie (Archivo), Breite als Gestaltungsmittel */
-    --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --wdth-condensed: 62;
-    --wdth-normal: 100;
-    --wdth-wide: 118;
+    /* Typografie: Bodoni Moda für Anzeigen, Manrope für Text und Bedienung */
+    --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+    --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --fs-xs: 0.8125rem;
     --fs-sm: 0.9375rem;
     --fs-base: 1.0625rem;
-    --fs-md: 1.25rem;
-    --fs-lg: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
-    --fs-xl: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
-    --fs-hero: clamp(4.5rem, 2rem + 13vw, 11.5rem);
+    --fs-md: 1.1875rem;
+    --fs-lg: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
+    --fs-xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+    --fs-hero: clamp(3.4rem, 1.8rem + 7vw, 7.5rem);
 
-    --lh-tight: 0.92;
+    --lh-tight: 1.02;
     --lh-snug: 1.2;
-    --lh-base: 1.6;
+    --lh-base: 1.65;
 
     /* Abstände */
     --space-2xs: 0.25rem;
@@ -52,29 +47,28 @@
     --space-3xl: 6.5rem;
 
     /* Layout */
-    --container-max: 76rem;
-    --container-pad: 1.125rem;
-    --header-height: 4rem;
+    --container-max: 74rem;
+    --container-pad: 1.25rem;
+    --header-height: 4.25rem;
 
-    /* Formen: Startnummern haben kleine Radien, Bahnen gar keine */
-    --radius-xs: 3px;
-    --radius-sm: 6px;
+    /* Formen */
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
     --radius-pill: 999px;
 
     /* Bewegung */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --t-fast: 150ms ease;
-    --t-base: 250ms var(--ease-out);
+    --t-fast: 160ms ease;
+    --t-base: 320ms var(--ease-out);
 
-    /* Schatten wie Papier auf Stoff */
-    --shadow-paper: 0 1px 0 rgb(14 27 61 / 0.08), 0 14px 28px -14px rgb(14 27 61 / 0.45);
+    --shadow-soft: 0 1px 2px rgb(44 30 22 / 0.06), 0 18px 40px -22px rgb(44 30 22 / 0.35);
 }
 
 @media (min-width: 768px) {
     :root {
         --container-pad: 2rem;
-        --header-height: 4.5rem;
+        --header-height: 4.75rem;
     }
 }
 
@@ -103,19 +97,25 @@ html {
 
 body {
     min-height: 100vh;
-    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-text);
     font-size: var(--fs-base);
-    font-variation-settings: "wdth" var(--wdth-normal);
     line-height: var(--lh-base);
-    color: var(--c-navy);
-    background-color: var(--c-chalk);
+    color: var(--c-espresso);
+    background-color: var(--c-cream);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
 
+main {
+    flex: 1;
+}
+
 img,
 svg,
-canvas {
+canvas,
+iframe {
     display: block;
     max-width: 100%;
 }
@@ -149,34 +149,45 @@ ol[role="list"] {
 /* ---------- Typografie ---------- */
 h1,
 h2,
-h3,
-h4 {
+h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
     line-height: var(--lh-snug);
-    font-weight: 800;
+    letter-spacing: -0.01em;
     text-wrap: balance;
 }
 
+h4 {
+    font-weight: 700;
+    line-height: var(--lh-snug);
+}
+
 p {
-    max-width: 66ch;
+    max-width: 64ch;
     text-wrap: pretty;
 }
 
 a {
     color: inherit;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.18em;
+    text-decoration-color: var(--c-blue-2);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
 }
 
-strong {
-    font-weight: 700;
+a:hover {
+    text-decoration-color: var(--c-espresso);
+}
+
+::selection {
+    background: var(--c-blue);
+    color: var(--c-espresso);
 }
 
 /* ---------- Fokus & Barrierefreiheit ---------- */
 :focus-visible {
-    outline: 3px solid var(--c-tape);
+    outline: 3px solid var(--c-espresso);
     outline-offset: 3px;
-    box-shadow: 0 0 0 6px var(--c-navy);
-    border-radius: var(--radius-xs);
+    border-radius: 6px;
 }
 
 .skip-link {
@@ -185,8 +196,8 @@ strong {
     top: -4rem;
     z-index: 100;
     padding: var(--space-xs) var(--space-md);
-    background: var(--c-tape);
-    color: var(--c-navy);
+    background: var(--c-blue);
+    color: var(--c-espresso);
     font-weight: 700;
     border-radius: var(--radius-sm);
     transition: top var(--t-fast);
@@ -206,4 +217,9 @@ strong {
     clip: rect(0 0 0 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* Sanfte Übergänge zwischen den Seiten (View Transitions API, wo unterstützt) */
+@view-transition {
+    navigation: auto;
 }

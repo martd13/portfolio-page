@@ -75,8 +75,9 @@ function createAttemptChart(canvas) {
             datasets: [{
                 label: 'Weite',
                 data: [],
-                borderColor: '#ffc928',
-                backgroundColor: '#ffc928',
+                borderColor: '#2c1e16',
+                backgroundColor: '#a2cffe',
+                pointBorderColor: '#2c1e16',
                 pointRadius: 5,
                 pointHoverRadius: 7,
                 tension: 0.25,
@@ -86,8 +87,8 @@ function createAttemptChart(canvas) {
         options: {
             maintainAspectRatio: false,
             scales: {
-                x: { ticks: { color: '#dfe6ff' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Versuch', color: '#dfe6ff' } },
-                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: '#dfe6ff' }, grid: { color: 'rgba(255,255,255,0.12)' }, title: { display: true, text: 'Meter', color: '#dfe6ff' } },
+                x: { ticks: { color: '#6b5a4d' }, grid: { color: 'rgba(140,122,107,0.15)' }, title: { display: true, text: 'Versuch', color: '#6b5a4d' } },
+                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: '#6b5a4d' }, grid: { color: 'rgba(140,122,107,0.2)' }, title: { display: true, text: 'Meter', color: '#6b5a4d' } },
             },
             plugins: {
                 legend: { display: false },

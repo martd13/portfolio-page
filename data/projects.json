@@ -1,41 +1,46 @@
 {
   "projects": [
     {
-      "id": "plantbuddy",
-      "title": "PlantBuddy",
-      "module": "Requirements Engineering",
-      "type": "Gruppenprojekt",
+      "id": "chargefit",
+      "title": "ChargeFit",
+      "module": "Business Case Studies",
+      "area": "App-Konzept",
       "featured": true,
-      "area": "Konzept & UX",
-      "image": "assets/img/projects/plantbuddy.svg",
-      "imageAlt": "Illustration: Pflanze im Topf, Giesskanne und Kalender mit erledigten Giess-Terminen",
-      "summary": "App-Konzept, das die Pflanzenbewässerung in gemeinsam genutzten Räumen organisiert: wer giesst wann welche Pflanze.",
+      "image": "assets/img/projects/chargefit.webp",
+      "imageAlt": "Drei Screens der ChargeFit-App: Karte mit den drei günstigsten Ladepunkten am Ziel, Startbildschirm und Kostendetail mit Gesamtkosten",
+      "summary": "App für E-Auto-Fahrende in der Schweiz, die zeigt, wo sich Laden lohnt: Ladepunkte mit Gesamtkosten inklusive Parkieren am Ziel, die drei besten Optionen und Routen mit Ladestopp.",
       "deliverables": [
-        "Requirements-Liste mit funktionalen und nicht funktionalen Anforderungen",
-        "UML: Use-Case-, Klassen-, Sequenz-, Aktivitäts- und Zustandsdiagramm",
-        "Service Blueprint, E3-Value-Modell, Value Proposition Canvas",
-        "PRFAQ",
-        "Klickbarer Figma-Prototyp",
-        "10-minütiger Produkt-Pitch vor einem Board"
+        "Klickbarer App-Prototyp in Figma (Version 3) mit 17 Screens und einem durchgehenden Demo-Pfad",
+        "Ablauf: Fahrzeug wählen, Ziel und Ladeart, Top 3 beim Parkieren, Kosten im Detail, Navigation",
+        "Freemium-Modell mit Gratis-Konto und Premium",
+        "Datengrundlage: Ladepunkte vom BFE, Tarife von Swiss eMobility"
       ],
       "tags": [
-        "Requirements Engineering",
-        "UML",
         "Figma",
-        "Business Model",
-        "Pitching"
-      ]
+        "Prototyping",
+        "UX/UI",
+        "E-Mobilität",
+        "Freemium"
+      ],
+      "embed": {
+        "url": "https://embed.figma.com/proto/oI0nNfzBZXzA9a5FbRQNYC/ChargeFit-%E2%80%93-App-Mockup?node-id=85-1200&starting-point-node-id=85%3A1200&page-id=61%3A158&scaling=scale-down-width&content-scaling=fixed&embed-host=share&hide-ui=1&footer=false&show-proto-sidebar=0",
+        "title": "ChargeFit Klick-Prototyp"
+      },
+      "link": {
+        "url": "https://showroom-bcs.digisus-lab.ch/chargefit-laden-wo-es-sich-wirklich-lohnt/",
+        "label": "Projektseite im BCS-Showroom"
+      }
     },
     {
       "id": "skillswap",
       "title": "SkillSwap",
-      "module": "WSEG – Software Engineering",
-      "type": "Gruppenprojekt",
-      "featured": true,
+      "module": "Software Engineering",
       "area": "Entwicklung",
-      "image": "assets/img/projects/skillswap.svg",
-      "imageAlt": "Illustration: Zwei Personen tauschen Skills über eine API aus",
-      "summary": "Plattform zum Tauschen von Fähigkeiten. Ich habe Frontend und Backend entwickelt.",
+      "featured": false,
+      "role": "Frontend und Backend",
+      "image": "assets/img/projects/skillswap-home.webp",
+      "imageAlt": "Startseite der SkillSwap-Webapp: «Tausche Fähigkeiten, nicht Geld», Live-Vorschau des Skill-Boards und Abschnitt «Ohne Geld, ohne Mittelsmänner»",
+      "summary": "Plattform zum Tauschen von Fähigkeiten, ohne Geld und ohne Mittelsleute: Skills anbieten, ein passendes Gegenüber finden und direkt tauschen.",
       "deliverables": [
         "REST-API mit Strapi: Skills, Kategorien, Skill-Anfragen, Verknüpfung von Usern und Skills",
         "Endpunkte /api/skills und /api/requests",
@@ -51,100 +56,34 @@
         "SQLite",
         "REST",
         "Fullstack"
-      ]
+      ],
+      "scrollable": true
     },
     {
-      "id": "wpro",
-      "title": "IT-Support-Prozess",
-      "module": "WPRO",
-      "type": "Semesterarbeit",
+      "id": "plantbuddy",
+      "title": "PlantBuddy",
+      "module": "Requirements Engineering",
+      "area": "App-Konzept",
       "featured": false,
-      "area": "Prozesse & Governance",
-      "image": "assets/img/projects/wpro.svg",
-      "imageAlt": "Illustration: Support-Ticket durchläuft Anfrage, Bearbeitung und Lösung",
-      "summary": "Semesterarbeit zum IT-Support-Prozess eines Schweizer Unternehmens.",
+      "role": "Meine Rolle: Marketing",
+      "image": "assets/img/projects/plantbuddy.webp",
+      "imageAlt": "Drei Screens der PlantBuddy-App: Startseite, Giesskalender einer WG und Erinnerung zum Giessen einer Rose",
+      "summary": "App-Konzept für organisierte Pflanzenpflege in WGs und Büros: Pflanzen erfassen, Gruppen bilden, Giess-Intervalle festlegen und Erinnerungen abhaken.",
       "deliverables": [
-        "Schriftliche Semesterarbeit",
-        "Abschlusspräsentation",
-        "Persönliche Reflexion"
+        "Requirements-Liste mit funktionalen und nicht funktionalen Anforderungen",
+        "UML: Use-Case-, Klassen-, Sequenz-, Aktivitäts- und Zustandsdiagramm",
+        "Service Blueprint, E3-Value-Modell, Value Proposition Canvas",
+        "PRFAQ",
+        "Klickbarer Figma-Prototyp",
+        "10-minütiger Produkt-Pitch vor einem Board"
       ],
       "tags": [
-        "Prozessmanagement",
-        "IT Service Management"
-      ]
-    },
-    {
-      "id": "egit-uber",
-      "title": "Fallstudie Uber",
-      "module": "EGIT – Enterprise Governance of IT",
-      "type": "Gruppenarbeit mit eigenem Kapitel",
-      "featured": false,
-      "area": "Prozesse & Governance",
-      "image": "assets/img/projects/egit-uber.svg",
-      "imageAlt": "Illustration: Schutzschild mit Haken, Organigramme, Waage und Checkliste",
-      "summary": "IT-Governance am Beispiel Uber. Mein Kapitel: Governance, Risk Management & Compliance.",
-      "deliverables": [
-        "Analyse des Fallbeispiels Uber",
-        "Einordnung mit dem COBIT-Framework",
-        "Eigenes Kapitel zu Governance, Risk & Compliance"
-      ],
-      "tags": [
-        "IT Governance",
-        "COBIT",
-        "Risk Management",
-        "Compliance"
-      ]
-    },
-    {
-      "id": "me-and-my-planet",
-      "title": "Me and My Planet",
-      "module": "Sustainable Business",
-      "type": "Einzelarbeit",
-      "featured": false,
-      "area": "Nachhaltigkeit",
-      "image": "assets/img/projects/me-and-my-planet.svg",
-      "imageAlt": "Illustration: Erde mit Blatt, umgeben von Kreislauf-Pfeilen",
-      "summary": "Reflexionstagebuch über das eigene Verhalten und seine Wirkung auf Umwelt und Gesellschaft.",
-      "deliverables": [
-        "Persönliches Reflexionstagebuch",
-        "Auseinandersetzung mit Circular Economy, Externalitäten und Pigou-Steuern"
-      ],
-      "tags": [
-        "Nachhaltigkeit",
-        "Circular Economy",
-        "Reflexion"
-      ]
-    },
-    {
-      "id": "portfolio-page",
-      "title": "Diese Seite",
-      "module": "EWEB – Web Engineering",
-      "type": "Einzelprojekt",
-      "featured": false,
-      "area": "Entwicklung",
-      "image": "assets/img/projects/portfolio-page.svg",
-      "imageAlt": "Illustration: Browserfenster mit Projekt-Cards und Code-Symbol",
-      "summary": "Mein Portfolio, von Hand gebaut mit HTML, CSS und JavaScript ohne Framework, gehostet auf GitHub Pages. Mit Speerwurf-Spiel, Klavier und Live-Daten.",
-      "deliverables": [
-        "Responsives Layout mit CSS Grid, Flexbox und Media Queries",
-        "Projekte aus JSON mit Filter und Suche",
-        "GitHub REST API mit Cache (TTL, ETag) und Pagination",
-        "Speerwurf-Spiel auf Canvas mit Live-Wind von Open-Meteo",
-        "Klavier mit der Web Audio API",
-        "Diagramme mit Chart.js"
-      ],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Canvas",
-        "Web Audio",
-        "Chart.js",
-        "GitHub Pages"
+        "Requirements Engineering",
+        "UML",
+        "Figma",
+        "Business Model",
+        "Pitching"
       ]
     }
-  ],
-  "work": {
-    "text": "Neben dem Studium arbeite ich 50 % als ICT Trainee und automatisiere Abläufe wie Fristenverwaltung und Reporting mit Power Automate und Copilot Studio."
-  }
+  ]
 }

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Speerwurf bei der LV Thun und Klavier: ein Speerwurf-Spiel mit Live-Wind aus Thun und eine spielbare Oktave.">
+    <meta name="theme-color" content="#faf6f0">
+    <title>Hobbys – Dario Martig</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">Dario Martig</a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__label">Menü</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-nav>
+                <ul class="site-nav__list" role="list">
+                    <li><a class="site-nav__link" href="index.html">Start</a></li>
+                    <li><a class="site-nav__link" href="weg.html">Mein Weg</a></li>
+                    <li><a class="site-nav__link" href="projekte.html">Projekte</a></li>
+                    <li><a class="site-nav__link" href="hobbys.html" aria-current="page">Hobbys</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head container">
+            <h1 class="page-head__title">Hobbys</h1>
+            <p class="page-head__lead">Neben Job und Studium mache ich Leichtathletik und spiele Klavier. Beides kannst du hier selbst ausprobieren.</p>
+        </header>
+
+        <section class="section" aria-label="Überblick">
+            <div class="container">
+                <div class="hobby-intro">
+                    <article class="hobby-card">
+                        <h2 class="hobby-card__title">Leichtathletik</h2>
+                        <p>Im Nachwuchs der LV Thun war ich vielseitig unterwegs: Sprint, Staffel, Hürden, Diskus und Mehrkampf. Meine Hauptdisziplin ist der Speerwurf.</p>
+                        <ul class="tag-list" role="list" aria-label="Disziplinen">
+                            <li class="tag">Speerwurf</li>
+                            <li class="tag">110 m Hürden</li>
+                            <li class="tag">Sprint</li>
+                            <li class="tag">Staffel</li>
+                            <li class="tag">Diskus</li>
+                        </ul>
+                        <a class="link-more" href="#speer">Zum Speerwurf-Spiel</a>
+                    </article>
+                    <article class="hobby-card">
+                        <h2 class="hobby-card__title">Klavier</h2>
+                        <p>Ich spiele Klavier, seit ich klein bin. Unten gibt es eine spielbare Oktave und ein kleines Gedächtnisspiel.</p>
+                        <a class="link-more" href="#klavier">Zum Klavier</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--sand" id="speer" aria-labelledby="speer-title">
+            <div class="container">
+                <div class="section__head section__head--split">
+                    <h2 class="section__title" id="speer-title">Speerwurf</h2>
+                    <p class="section__intro">
+                        Jetzt bist du dran: gedrückt halten zum Anlaufen, vor der weissen Linie
+                        loslassen und nochmals tippen, wenn der Winkel stimmt. Der Wind ist echt,
+                        live gemessen in Thun.
+                    </p>
+                </div>
+
+                <div class="arena" data-javelin>
+                    <div class="arena__stage">
+                        <canvas class="arena__canvas" data-javelin-canvas tabindex="0"
+                                role="application" aria-roledescription="Spiel"
+                                aria-label="Speerwurf-Spiel. Leertaste halten zum Anlaufen, loslassen, dann nochmals drücken zum Abwurf."></canvas>
+                        <p class="wind-chip" data-wind aria-live="polite">Wind wird gemessen …</p>
+                    </div>
+
+                    <div class="arena__controls">
+                        <button class="button button--dark arena__button" type="button" data-javelin-button>Gedrückt halten</button>
+                        <p class="arena__hint">Tastatur: Leertaste halten und loslassen, dann nochmals drücken.</p>
+                    </div>
+
+                    <div class="arena__stats">
+                        <dl class="led-board">
+                            <div class="led-board__cell">
+                                <dt>Letzter Wurf</dt>
+                                <dd data-stat-last>–</dd>
+                            </div>
+                            <div class="led-board__cell">
+                                <dt>Bestweite</dt>
+                                <dd data-stat-best>–</dd>
+                            </div>
+                            <div class="led-board__cell">
+                                <dt>Versuche</dt>
+                                <dd data-stat-count>0</dd>
+                            </div>
+                        </dl>
+                        <p class="arena__message" aria-live="assertive" data-javelin-message></p>
+                    </div>
+
+                    <div class="arena__extras">
+                        <figure class="arena__chart">
+                            <div class="arena__chart-box">
+                                <canvas data-attempt-chart role="img" aria-label="Liniendiagramm: Weiten deiner Versuche"></canvas>
+                            </div>
+                            <figcaption>Deine Versuche in Metern. Übertreten zählt als Lücke.</figcaption>
+                        </figure>
+
+                        <div class="leaderboard">
+                            <h3 class="leaderboard__title">Bestenliste</h3>
+                            <form class="leaderboard__form" data-leaderboard-form novalidate>
+                                <label class="field">
+                                    <span class="field__label">Dein Name für die Bestenliste</span>
+                                    <input class="input" type="text" name="name" maxlength="20" autocomplete="nickname" aria-describedby="leaderboard-error" data-leaderboard-name>
+                                </label>
+                                <p class="field__error" id="leaderboard-error" data-leaderboard-error></p>
+                                <button class="button button--blue" type="submit">Bestweite eintragen</button>
+                            </form>
+                            <ol class="leaderboard__list" data-leaderboard-list></ol>
+                            <p class="leaderboard__note">Wird nur in deinem Browser gespeichert.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="klavier" aria-labelledby="klavier-title">
+            <div class="container">
+                <div class="section__head section__head--split">
+                    <h2 class="section__title" id="klavier-title">Klavier</h2>
+                    <p class="section__intro">
+                        Eine Oktave zum Ausprobieren, mit Maus, Finger oder Tastatur. Oder du spielst
+                        «Nachspielen»: Ich spiele vor, du spielst nach, jede Runde ein Ton mehr, auf weissen und schwarzen Tasten.
+                    </p>
+                </div>
+
+                <div class="piano-wrap" data-piano>
+                    <div class="piano" data-piano-keys tabindex="0" role="group" aria-label="Klaviatur, Tasten A bis K für weisse Tasten, W, E, T, Z, U für schwarze Tasten"></div>
+                    <div class="piano-game">
+                        <button class="button button--dark" type="button" data-simon-start>Nachspielen starten</button>
+                        <p class="piano-game__status" aria-live="polite" data-simon-status>Bereit, wenn du es bist.</p>
+                        <p class="piano-game__best">Beste Runde: <strong data-simon-best>0</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__brand">Dario Martig</p>
+            <nav class="site-footer__nav" aria-label="Fussnavigation">
+                <a href="index.html">Start</a>
+                <a href="weg.html">Mein Weg</a>
+                <a href="projekte.html">Projekte</a>
+                <a href="hobbys.html">Hobbys</a>
+                <a href="index.html#kontakt">Kontakt</a>
+                <a href="https://www.linkedin.com/in/dariomartig" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+            <p class="site-footer__meta">&copy; <span data-current-year>2026</span> Dario Martig. Von Hand gebaut mit HTML, CSS und JavaScript, gehostet auf GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

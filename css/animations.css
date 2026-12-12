@@ -1,14 +1,13 @@
 /* ==========================================================================
    animations.css – Bewegung
-   Ein orchestrierter Auftritt im Hero, sonst nur Bewegung mit Bedeutung.
-   Bei prefers-reduced-motion steht alles still (siehe unten).
+   Ein ruhiger Auftritt im Hero, sonst nur Einblenden beim Scrollen.
+   Alles nur, wenn prefers-reduced-motion nichts dagegen hat.
    ========================================================================== */
 
-/* ---------- Hero-Auftritt ---------- */
 @keyframes rise-in {
     from {
         opacity: 0;
-        transform: translateY(1.5rem);
+        transform: translateY(1.25rem);
     }
     to {
         opacity: 1;
@@ -16,127 +15,61 @@
     }
 }
 
-@keyframes photo-in {
+/* Der Bogen wächst von unten nach oben auf */
+@keyframes arch-grow {
+    from {
+        clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px);
+    }
+    to {
+        clip-path: inset(0 0 0 0 round 999px 999px 28px 28px);
+    }
+}
+
+@keyframes photo-up {
     from {
         opacity: 0;
-        transform: translateY(3rem) scale(0.97);
+        transform: translate(-50%, 2.5rem);
     }
     to {
         opacity: 1;
-        transform: none;
+        transform: translate(-50%, 0);
     }
 }
 
-/* Die Startnummer wird «angeheftet»: fällt von oben und pendelt aus */
-@keyframes bib-pin {
-    0% {
-        opacity: 0;
-        transform: translateY(-140%) rotate(-28deg);
-    }
-    55% {
-        opacity: 1;
-        transform: translateY(4%) rotate(6deg);
-    }
-    75% {
-        transform: rotate(-8deg);
-    }
-    90% {
-        transform: rotate(-3.5deg);
-    }
-    100% {
-        transform: rotate(-5deg);
-    }
-}
-
-/* ---------- LED-Laufband ---------- */
-@keyframes ticker-scroll {
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* ---------- Scroll-Reveal ---------- */
-/* ---------- Hürdenläufer ---------- */
-@keyframes hurdle-run {
-    0%      { left: 0;                          transform: translateY(0); }
-    10%     { left: calc(0% + 1.2rem);           transform: translateY(0); }
-    16%     { left: calc(0% + 2.8rem);           transform: translateY(-3.4rem); }
-    22%     { left: calc(0% + 4.4rem);           transform: translateY(0); }
-    32%     { left: calc(25.4% + 1.2rem);        transform: translateY(0); }
-    38%     { left: calc(25.4% + 2.8rem);        transform: translateY(-3.4rem); }
-    44%     { left: calc(25.4% + 4.4rem);        transform: translateY(0); }
-    54%     { left: calc(50.8% + 1.2rem);        transform: translateY(0); }
-    60%     { left: calc(50.8% + 2.8rem);        transform: translateY(-3.4rem); }
-    66%     { left: calc(50.8% + 4.4rem);        transform: translateY(0); }
-    76%     { left: calc(76.2% + 1.2rem);        transform: translateY(0); }
-    82%     { left: calc(76.2% + 2.8rem);        transform: translateY(-3.4rem); }
-    88%     { left: calc(76.2% + 4.4rem);        transform: translateY(0); }
-    100%    { left: calc(100% - 1.6rem);         transform: translateY(0); }
-}
-
-/* ---------- Easter Egg: fliegender Speer ---------- */
-@keyframes javelin-fly {
-    0% {
-        transform: translate(-20vw, 70vh) rotate(-32deg);
-    }
-    50% {
-        transform: translate(45vw, 12vh) rotate(0deg);
-    }
-    100% {
-        transform: translate(115vw, 72vh) rotate(30deg);
-    }
-}
-
-.flying-javelin {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 80;
-    width: 16rem;
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #8d96ad 0 40%, var(--c-tape) 40% 52%, #c9d1e3 52% 96%, var(--c-navy) 96%);
-    clip-path: polygon(0 30%, 94% 0, 100% 50%, 94% 100%, 0 70%);
-    pointer-events: none;
-    animation: javelin-fly 1.8s cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
-}
-
-/* ---------- Anwendung nur ohne Wunsch nach reduzierter Bewegung ----------
-   Statt alles nachträglich mit !important abzuschalten, werden Animationen
-   nur aktiviert, wenn die Person nichts dagegen eingestellt hat. */
 @media (prefers-reduced-motion: no-preference) {
-    .hero__kicker,
-    .hero__title > span,
+    .hero__meta,
+    .hero__title span,
+    .hero__role,
     .hero__lead,
-    .hero__actions {
-        animation: rise-in 700ms var(--ease-out) both;
+    .hero__actions,
+    .page-head__title,
+    .page-head__lead {
+        animation: rise-in 800ms var(--ease-out) both;
     }
 
-    .hero__title > span:nth-child(1) { animation-delay: 80ms; }
-    .hero__title > span:nth-child(2) { animation-delay: 180ms; }
-    .hero__lead { animation-delay: 300ms; }
-    .hero__actions { animation-delay: 420ms; }
+    .hero__title span:nth-child(2) { animation-delay: 90ms; }
+    .hero__role { animation-delay: 180ms; }
+    .hero__lead,
+    .page-head__lead { animation-delay: 260ms; }
+    .hero__actions { animation-delay: 340ms; }
 
-    .hero__photo {
-        animation: photo-in 900ms var(--ease-out) 150ms both;
+    .arch__bg {
+        animation: arch-grow 1000ms var(--ease-out) 150ms both;
     }
 
-    .bib {
-        animation: bib-pin 1100ms var(--ease-out) 900ms both;
+    .arch__photo {
+        animation: photo-up 1000ms var(--ease-out) 450ms both;
     }
 
-    .ticker__track {
-        animation: ticker-scroll 38s linear infinite;
+    .arch__note {
+        animation: rise-in 700ms var(--ease-out) 1000ms both;
     }
 
-    .ticker:hover .ticker__track {
-        animation-play-state: paused;
-    }
-
+    /* Scroll-Reveal: nur verstecken, wenn JavaScript läuft (.has-reveal) */
     .has-reveal .reveal {
         opacity: 0;
-        transform: translateY(1.75rem);
-        transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+        transform: translateY(1.5rem);
+        transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
     }
 
     .has-reveal .reveal.is-visible {
@@ -146,8 +79,4 @@
 
     .reveal--delay-1 { transition-delay: 90ms; }
     .reveal--delay-2 { transition-delay: 180ms; }
-
-    .hurdles.is-visible .hurdles__runner {
-        animation: hurdle-run 5.5s cubic-bezier(0.45, 0, 0.55, 1) 300ms both;
-    }
 }

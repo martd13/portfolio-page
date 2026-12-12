@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kurz-Lebenslauf von Dario Martig: Elektroniker EFZ, Berufsmaturität, Tofwerk, RS, Studium Digital Business & AI, ICT Cybersecurity & Simplicity.">
+    <meta name="theme-color" content="#faf6f0">
+    <title>Mein Weg – Dario Martig</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">Dario Martig</a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__label">Menü</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-nav>
+                <ul class="site-nav__list" role="list">
+                    <li><a class="site-nav__link" href="index.html">Start</a></li>
+                    <li><a class="site-nav__link" href="weg.html" aria-current="page">Mein Weg</a></li>
+                    <li><a class="site-nav__link" href="projekte.html">Projekte</a></li>
+                    <li><a class="site-nav__link" href="hobbys.html">Hobbys</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head container">
+            <h1 class="page-head__title">Mein Weg</h1>
+            <p class="page-head__lead">Von der Elektronik-Werkbank bis in die IT. Kurz und in der richtigen Reihenfolge.</p>
+        </header>
+
+        <section class="section" aria-label="Lebenslauf">
+            <div class="container">
+                <div class="timeline" data-timeline>
+                    <span class="timeline__progress" aria-hidden="true"></span>
+                    <ol class="timeline__list" role="list">
+                    <li class="station">
+                        <p class="station__kind">Ausbildung</p>
+                        <h2 class="station__title">Lehre als Elektroniker EFZ</h2>
+                        <p class="station__text">Berufslehre mit eidgenössischem Fähigkeitszeugnis.</p>
+                    </li>
+                    <li class="station">
+                        <p class="station__kind">Ausbildung</p>
+                        <h2 class="station__title">Berufsmaturität</h2>
+                        <p class="station__text">Ausrichtung Technik, Architektur, Life Sciences.</p>
+                    </li>
+                    <li class="station">
+                        <p class="station__kind">Beruf</p>
+                        <h2 class="station__title">Elektroniker bei Tofwerk</h2>
+                        <p class="station__text">Arbeit als Elektroniker in der Praxis.</p>
+                    </li>
+                    <li class="station">
+                        <p class="station__kind">Militär</p>
+                        <h2 class="station__title">RS als Panzergrenadier</h2>
+                        <p class="station__text">Rekrutenschule in der Schweizer Armee.</p>
+                    </li>
+                    <li class="station">
+                        <p class="station__kind">Studium</p>
+                        <h2 class="station__title">Digital Business &amp; AI</h2>
+                        <p class="station__text">Bachelorstudium an der Berner Fachhochschule (BFH), parallel zum Job.</p>
+                    </li>
+                    <li class="station station--now">
+                        <p class="station__kind">Beruf</p>
+                        <h2 class="station__title">ICT Cybersecurity &amp; Simplicity</h2>
+                        <p class="station__text">Automatisierung von Abläufen, Security Awareness und einfache, sichere IT im Alltag.</p>
+                    </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--sand" aria-labelledby="next-title">
+            <div class="container contact">
+                <h2 class="section__title" id="next-title">Was ich daraus mache</h2>
+                <div class="contact__body">
+                    <p class="section__intro">Im Studium sind daraus Projekte entstanden, von App-Prototypen bis zu einer eigenen Plattform.</p>
+                    <a class="button button--blue" href="projekte.html">Zu den Projekten</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__brand">Dario Martig</p>
+            <nav class="site-footer__nav" aria-label="Fussnavigation">
+                <a href="index.html">Start</a>
+                <a href="weg.html">Mein Weg</a>
+                <a href="projekte.html">Projekte</a>
+                <a href="hobbys.html">Hobbys</a>
+                <a href="index.html#kontakt">Kontakt</a>
+                <a href="https://www.linkedin.com/in/dariomartig" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+            <p class="site-footer__meta">&copy; <span data-current-year>2026</span> Dario Martig. Von Hand gebaut mit HTML, CSS und JavaScript, gehostet auf GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

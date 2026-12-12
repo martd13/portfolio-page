@@ -6,7 +6,7 @@
 - **Live:** https://martd13.github.io/portfolio-page/ (GitHub Pages, Deploy from branch `main`, root `/`)
 - **Zweck:** Kompetenznachweis (60 % der Modulnote) im Modul *Web Engineering* an der BFH. Die Seite ist meine öffentliche Visitenkarte: wer ich bin, realisierte Projekte, Erfahrung in Technologien.
 - **Owner:** Dario Martig – ICT Trainee bei einer Schweizer Anwaltskanzlei, Studium Digital Business & AI (BFH), Hintergrund als Elektroniker. Schwerpunkte: Cybersecurity, Automatisierung (Power Automate, Copilot Studio), digitale Transformation.
-- **Aktueller Stand:** Siehe `CHANGELOG.md`. Am 2026-12-11 auf Wunsch von Dario komplett neu gestaltet («Anzug und Startnummer», Stadion-Thema mit Speerwurf-Spiel, Klavier, GitHub- und Wetter-API).
+- **Aktueller Stand:** Siehe `CHANGELOG.md`. Seit 2026-12-11 vier Seiten (Start, Mein Weg, Projekte, Hobbys) im Design «Editorial»: Creme #FAF6F0, Espresso #2C1E16, Taupe #8C7A6B, Babyblau #A2CFFE als sparsamer Akzent (auf Babyblau nie weisse Schrift). Schriften Bodoni Moda + Manrope. Kein Stadion-/Speerwurf-Thema mehr ausser auf der Hobby-Seite.
 
 ## Bewertungskriterien (immer im Blick behalten)
 
@@ -30,11 +30,15 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 ### Struktur
 ```
 /
-├── index.html
+├── index.html           # Start
+├── weg.html             # Kurz-Lebenslauf
+├── projekte.html        # Projekte (aus projects.json)
+├── hobbys.html          # Speerwurf-Spiel, Klavier
 ├── css/
 │   ├── base.css         # Reset, CSS-Variablen, Typografie
 │   ├── layout.css       # Grid/Flexbox, Header, Footer, Sections
-│   ├── components.css   # Buttons, Cards, Formulare, Nav, Startnummer
+│   ├── components.css   # Buttons, Tags, Formulare, Nav
+│   ├── pages.css        # Bausteine der einzelnen Seiten
 │   ├── games.css        # Speerwurf-Arena, Klavier
 │   └── animations.css   # Animationen (nur bei prefers-reduced-motion: no-preference)
 ├── js/
@@ -145,7 +149,7 @@ Jede Woche eine Session. Ablauf:
 | KW 49 | Formular & Qualität | Kontaktformular mit Client-Validierung (ohne Backend, z. B. `mailto:`), Accessibility-Pass, Lighthouse-Audit, Fixes |
 | KW 50 | Feinschliff | SEO-Meta, Open-Graph-Tags, Favicon, Performance (Bildgrössen, `loading="lazy"`), Cross-Browser-Test, README finalisieren |
 
-**Stand 2026-12-11:** Das Redesign hat KW 46 (Filter, Suche, Burger-Menü, aktiver Link), KW 47 (GitHub-API mit Cache, ETag, Pagination, Rate Limit) und KW 48 (Chart.js) vorgezogen. Offen sind noch: Dark Mode («Flutlicht»-Modus) aus KW 48, KW 49 (Accessibility-Pass, Lighthouse) und KW 50 (Open-Graph-Tags, Cross-Browser-Test). Design-Sprache beibehalten: Tartan-Blau, Kreide, Messband-Gelb, Navy; Schrift Archivo mit variabler Breite.
+**Stand 2026-12-11:** Das Redesign hat KW 46 (Filter, Suche, Burger-Menü, aktiver Link), KW 47 (GitHub-API mit Cache, ETag, Pagination, Rate Limit) und KW 48 (Chart.js) vorgezogen. Offen sind noch: Dark Mode aus KW 48 (Espresso als Fläche, Creme als Text), KW 49 (Accessibility-Pass, Lighthouse) und KW 50 (Open-Graph-Tags, Cross-Browser-Test). Design-Sprache: siehe «Aktueller Stand» oben. Kopf und Fuss sind auf allen vier HTML-Seiten identisch, Änderungen dort immer in allen Seiten nachziehen.
 
 Danach: Pflege (Projekte ergänzen, kleine Verbesserungen), weiterhin regelmässige Commits bis zur Abgabe.
 

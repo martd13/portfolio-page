@@ -118,10 +118,9 @@ export function initPiano() {
         status.textContent = `Runde ${game.sequence.length}: jetzt du.`;
     }
 
-    /** Nur weisse Tasten im Spiel, das macht es fairer auf dem Handy. */
+    /** Zufälliger nächster Ton, weisse und schwarze Tasten. */
     function addRandomNote() {
-        const whiteIndexes = NOTES.map((note, index) => (note.black ? null : index)).filter((i) => i !== null);
-        game.sequence.push(whiteIndexes[Math.floor(Math.random() * whiteIndexes.length)]);
+        game.sequence.push(Math.floor(Math.random() * NOTES.length));
     }
 
     function startGame() {

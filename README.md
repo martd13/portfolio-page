@@ -7,7 +7,7 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 ## Technologien
 
 - HTML5 (semantisch, barrierearm)
-- CSS3 (Custom Properties, Flexbox, Grid, Container Query Units, mobile-first Media Queries)
+- CSS3 (Custom Properties, Flexbox, Grid, clip-path, View Transitions, mobile-first Media Queries)
 - JavaScript (ES Modules, ohne Framework): Canvas, Web Audio API, Fetch, localStorage
 - APIs: GitHub REST API, Open-Meteo (Wetter Thun)
 - Chart.js 4 (per CDN)
@@ -16,16 +16,20 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 ## Struktur
 
 ```
-index.html          Einstiegsseite
+index.html          Start: Porträt, Kurzprofil, Skills, GitHub, Kontakt
+weg.html            Kurz-Lebenslauf als Zeitstrahl
+projekte.html       Projekte mit Filter, Suche und Figma-Einbettung
+hobbys.html         Speerwurf-Spiel und Klavier
 css/base.css        Design-Tokens, Reset, Typografie
-css/layout.css      Container, Header, Sections, Footer
-css/components.css  Navigation, Buttons, Tags, Startnummer, Cards
+css/layout.css      Container, Header, Seitenkopf, Sections, Footer
+css/components.css  Navigation, Buttons, Tags, Formulare
+css/pages.css       Bausteine der einzelnen Seiten
 css/games.css       Speerwurf-Arena und Klavier
-css/animations.css  Hero-Auftritt, Laufband, Hürdenläufer, Reveal
-js/main.js          Einstiegspunkt, lädt die Module
-js/modules/         Ein Feature pro Datei (Spiel, GitHub, Wetter, Klavier …)
+css/animations.css  Hero-Auftritt und Einblenden beim Scrollen
+js/main.js          Ein Einstiegspunkt für alle Seiten
+js/modules/         Ein Feature pro Datei
 data/projects.json  Projektdaten
-assets/img/         Porträt, Illustrationen, Bahnlinien, Favicon
+assets/img/         Porträt, Projektbilder, Favicon
 ```
 
 ## Lokal starten
