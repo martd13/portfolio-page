@@ -2,6 +2,16 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-12 – Feinschliff nach Rückmeldung
+
+**Was**
+- LinkedIn-Link im Kontaktbereich und im Footer
+- Fallstudie Uber entfernt, jetzt drei Projekte: ChargeFit, SkillSwap, PlantBuddy
+- Modulnamen: ChargeFit «Business Case Studies», SkillSwap «Software Engineering»
+- SkillSwap mit echtem Screenshot der Webapp statt der Titelfolie
+- Hobbys: keine Resultate mehr bei Speerwurf, Klavier «seit ich klein bin»
+- Gedächtnisspiel nutzt jetzt auch die schwarzen Tasten
+
 ## 2026-12-11 – Neues Design «Editorial» und Aufteilung in vier Seiten
 
 Auf Rückmeldung von Dario: Das Stadion-Design (Gelb/Blau) ist ersetzt, nicht mehr alles dreht sich um Speerwurf.
@@ -28,7 +38,6 @@ Playwright/Chromium bei 390, 768 und 1440 px auf allen vier Seiten: keine horizo
 - **Kontrast:** Babyblau nur mit Espresso-Schrift (9.9:1), kleine Zweittexte in dunklerem Taupe #6B5A4D (6.1:1), helles Taupe nur für Linien
 
 **Offene TODOs für Dario**
-- LinkedIn-URL
 - Deine Rolle bei ChargeFit (Gruppen- oder Einzelarbeit, was hast du gemacht?)
 
 ## 2026-12-11 – Redesign «Anzug und Startnummer» mit Spielen und Live-Daten
