@@ -40,7 +40,7 @@
     max-width: calc(100% - 1.5rem);
     padding: 0.3rem 0.65rem;
     background: rgb(250 246 240 / 0.92);
-    color: var(--c-espresso);
+    color: #2c1e16; /* liegt auf dem hellen Himmel des Spiels, darum fix */
     font-size: var(--fs-xs);
     font-weight: 700;
     border-radius: var(--radius-pill);
@@ -110,7 +110,7 @@
 .led-board {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: var(--c-espresso);
+    background: var(--c-deep);
     border-radius: var(--radius-md);
 }
 
@@ -125,7 +125,7 @@
 
 .led-board dt {
     font-size: var(--fs-xs);
-    color: #d9cdbf;
+    color: var(--c-on-deep-muted);
 }
 
 .led-board dd {
@@ -264,7 +264,7 @@
     grid-auto-flow: column;
     height: clamp(11rem, 30vw, 17rem);
     padding: 0.9rem 0.9rem 0.6rem;
-    background: linear-gradient(var(--c-espresso-2), var(--c-espresso));
+    background: linear-gradient(#3d2c22, #2c1e16);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
 }

@@ -7,6 +7,7 @@ import { createJavelinGame } from './javelin-game.js';
 import { fetchThunWeather, windAlongThrow, describeWind } from './weather.js';
 import { readJSON, writeJSON } from './storage.js';
 import { showToast } from './toast.js';
+import { themeColor } from './theme.js';
 
 const KEYS = {
     attempts: 'javelin:attempts',
@@ -75,9 +76,9 @@ function createAttemptChart(canvas) {
             datasets: [{
                 label: 'Weite',
                 data: [],
-                borderColor: '#2c1e16',
-                backgroundColor: '#a2cffe',
-                pointBorderColor: '#2c1e16',
+                borderColor: themeColor('--c-espresso'),
+                backgroundColor: themeColor('--c-blue'),
+                pointBorderColor: themeColor('--c-espresso'),
                 pointRadius: 5,
                 pointHoverRadius: 7,
                 tension: 0.25,
@@ -87,14 +88,29 @@ function createAttemptChart(canvas) {
         options: {
             maintainAspectRatio: false,
             scales: {
-                x: { ticks: { color: '#6b5a4d' }, grid: { color: 'rgba(140,122,107,0.15)' }, title: { display: true, text: 'Versuch', color: '#6b5a4d' } },
-                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: '#6b5a4d' }, grid: { color: 'rgba(140,122,107,0.2)' }, title: { display: true, text: 'Meter', color: '#6b5a4d' } },
+                x: { ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: 'Versuch', color: themeColor('--c-taupe-ink') } },
+                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: 'Meter', color: themeColor('--c-taupe-ink') } },
             },
             plugins: {
                 legend: { display: false },
                 tooltip: { callbacks: { label: (item) => (item.raw === null ? ' übergetreten' : ` ${formatMeters(item.raw)}`) } },
             },
         },
+    });
+
+    // Achsen und Linie an den Dark Mode anpassen
+    document.addEventListener('themechange', () => {
+        const dataset = chart.data.datasets[0];
+        dataset.borderColor = themeColor('--c-espresso');
+        dataset.pointBorderColor = themeColor('--c-espresso');
+        dataset.backgroundColor = themeColor('--c-blue');
+        ['x', 'y'].forEach((axis) => {
+            const scale = chart.options.scales[axis];
+            scale.ticks.color = themeColor('--c-taupe-ink');
+            scale.title.color = themeColor('--c-taupe-ink');
+            scale.grid.color = themeColor('--c-line');
+        });
+        chart.update();
     });
 
     return {

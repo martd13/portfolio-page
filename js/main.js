@@ -6,6 +6,7 @@
 import { setCurrentYear } from './modules/current-year.js';
 import { initReveal } from './modules/reveal.js';
 import { initNav } from './modules/nav.js';
+import { initTheme } from './modules/theme.js';
 import { initTimeline } from './modules/timeline.js';
 import { initProjects } from './modules/projects.js';
 import { initGithub } from './modules/github.js';
@@ -18,6 +19,7 @@ document.documentElement.classList.add('js');
 setCurrentYear();
 initReveal(); // vor initProjects, damit dynamische Elemente den Observer nutzen können
 initNav();
+initTheme();
 initTimeline();
 initProjects();
 initGithub();
