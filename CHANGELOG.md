@@ -6,7 +6,7 @@ Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
 **Was**
 - Hobby-Seite neu aufgebaut als Geschichte: 01 Leichtathletik, 02 Klavier, 03 Golf. Oben ein Inhaltsverzeichnis, jedes Kapitel mit grosser Nummer, eigenem Text von Dario und darunter dem passenden Spiel
-- Neues Spiel: Minigolf auf Canvas mit drei Löchern, Bunkern und Hindernissen. Steuerung per Ziehen (Schleuder) oder Tastatur, Score mit Par-Bezeichnung (Birdie, Bogey …), beste Runde in localStorage
+- Neues Spiel: Minigolf auf Canvas mit sechs Löchern (Par 19), Bunkern und Hindernissen. Steuerung per Ziehen (Schleuder) oder Tastatur, Score mit Par-Bezeichnung (Birdie, Bogey …), beste Runde in localStorage
 - Fix: Buttons mit `hidden`-Attribut wurden wegen `display: inline-flex` trotzdem angezeigt
 
 **Konzepte für die Prüfung**

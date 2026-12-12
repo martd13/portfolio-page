@@ -1,5 +1,5 @@
 /**
- * Minigolf auf einem <canvas>: drei Löcher, von oben gesehen.
+ * Minigolf auf einem <canvas>: sechs Löcher, von oben gesehen.
  *
  * Bedienung
  *   Maus/Touch: vom Ball wegziehen (wie eine Steinschleuder) und loslassen.
@@ -36,7 +36,7 @@ const COLORS = {
     aim: '#2c1e16',
 };
 
-/* Die drei Löcher: Start, Loch, Par, Hindernisse (Rechtecke) und Bunker (Ellipsen) */
+/* Die sechs Löcher: Start, Loch, Par, Hindernisse (Rechtecke) und Bunker (Ellipsen) */
 const COURSES = [
     {
         name: 'Loch 1',
@@ -66,6 +66,44 @@ const COURSES = [
         sand: [
             { x: 380, y: 400, rx: 70, ry: 32 },
             { x: 640, y: 150, rx: 60, ry: 30 },
+        ],
+    },
+    {
+        name: 'Loch 4',
+        par: 3,
+        start: { x: 110, y: 240 },
+        hole: { x: 690, y: 240 },
+        walls: [
+            { x: 290, y: 16, w: 28, h: 190 },   // zwei Wände mit schmaler Lücke in der Mitte
+            { x: 290, y: 274, w: 28, h: 190 },
+            { x: 520, y: 140, w: 28, h: 324 },  // Durchgang nur oben
+        ],
+        sand: [{ x: 660, y: 390, rx: 70, ry: 36 }],
+    },
+    {
+        name: 'Loch 5',
+        par: 4,
+        start: { x: 110, y: 400 },
+        hole: { x: 690, y: 90 },
+        walls: [
+            { x: 16, y: 300, w: 500, h: 24 },   // Zickzack: erst rechts herum ...
+            { x: 290, y: 160, w: 494, h: 24 },  // ... dann links herum nach oben
+        ],
+        sand: [{ x: 640, y: 240, rx: 60, ry: 30 }],
+    },
+    {
+        name: 'Loch 6',
+        par: 3,
+        start: { x: 120, y: 240 },
+        hole: { x: 620, y: 240 },
+        walls: [
+            { x: 540, y: 150, w: 170, h: 22 },  // Kasten um das Loch, offen nach links
+            { x: 540, y: 308, w: 170, h: 22 },
+            { x: 688, y: 150, w: 22, h: 180 },
+        ],
+        sand: [
+            { x: 400, y: 150, rx: 60, ry: 34 },
+            { x: 400, y: 330, rx: 60, ry: 34 },
         ],
     },
 ];
