@@ -346,3 +346,58 @@
 .piano-game__best {
     color: var(--c-taupe-ink);
 }
+
+/* ---------- Minigolf ---------- */
+.golf {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.golf__stage {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.golf__canvas {
+    width: 100%;
+    aspect-ratio: 800 / 480;
+    touch-action: none; /* Ziehen soll nicht scrollen */
+    cursor: crosshair;
+}
+
+.golf__side {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+}
+
+.led-board--golf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.led-board--golf .led-board__cell:nth-child(3) {
+    border-left: 0;
+}
+
+.led-board--golf .led-board__cell:nth-child(n + 3) {
+    border-top: 1px solid rgb(250 246 240 / 0.12);
+}
+
+.golf__status {
+    min-height: 3.2em;
+    font-weight: 700;
+}
+
+.golf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+@media (min-width: 1024px) {
+    .golf {
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
