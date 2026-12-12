@@ -784,80 +784,118 @@
     }
 }
 
-/* ==================== Hobbys ==================== */
-.hobby-intro {
+/* ==================== Hobbys: drei Kapitel ==================== */
+/* Inhaltsverzeichnis: echte Reihenfolge, darum mit Nummern */
+.chapter-index {
+    margin-top: var(--space-xl);
+}
+
+.chapter-index__list {
     display: grid;
+    border-top: 1px solid var(--c-line);
+}
+
+.chapter-index__link {
+    display: flex;
+    align-items: baseline;
     gap: var(--space-md);
-}
-
-.hobby-card {
-    display: grid;
-    gap: var(--space-sm);
-    align-content: start;
-    padding: var(--space-lg);
-    background: var(--c-sand);
-    border-radius: var(--radius-lg);
-}
-
-.hobby-card__title {
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--c-line);
+    font-family: var(--font-display);
     font-size: var(--fs-lg);
+    text-decoration: none;
+    transition: padding-left var(--t-base);
 }
 
-.hobby-card .link-more {
-    margin-top: var(--space-xs);
+.chapter-index__link:hover {
+    padding-left: var(--space-sm);
+}
+
+.chapter-index__number {
+    font-size: var(--fs-sm);
+    font-family: var(--font-text);
+    font-weight: 700;
+    color: var(--c-taupe-ink);
+    font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) {
-    .hobby-intro {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .chapter-index__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 0;
+        gap: var(--space-lg);
     }
 
-    .hobby-card {
-        padding: var(--space-xl);
+    .chapter-index__link {
+        border-top: 1px solid var(--c-espresso);
+        border-bottom: 0;
+        padding-top: var(--space-md);
+    }
+
+    .chapter-index__link:hover {
+        padding-left: 0;
+        border-top-color: var(--c-blue-2);
     }
 }
 
-
-/* Projekt mit grosser Vorschau: zuerst die Beschreibung, dann das Fenster */
-.project--wide .project__media {
-    order: 2;
+/* Kapitel: grosse Nummer, Titel, Erzähltext, darunter das Spiel */
+.chapter__head {
+    display: grid;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-2xl);
 }
 
-/* ab Desktop: Fenster über die ganze Breite unter dem zweispaltigen Text */
+.chapter__number {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 2.5rem + 6vw, 8rem);
+    line-height: 0.8;
+    color: var(--c-taupe);
+    font-variant-numeric: tabular-nums;
+}
+
+.chapter__title {
+    font-size: var(--fs-xl);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.chapter__text {
+    display: grid;
+    gap: var(--space-md);
+    font-size: var(--fs-md);
+}
+
+.chapter__text p:last-child {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-lg);
+    line-height: 1.35;
+}
+
+.chapter__play {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.chapter__play-title {
+    font-family: var(--font-text);
+    font-size: var(--fs-md);
+    font-weight: 800;
+}
+
+.chapter__play-intro {
+    margin-bottom: var(--space-md);
+    color: var(--c-taupe-ink);
+}
+
 @media (min-width: 900px) {
-    .project--wide {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        row-gap: var(--space-xl);
-    }
-
-    .project--wide .project__media,
-    .project:nth-child(even).project--wide .project__media {
-        grid-column: 1 / -1;
-        order: 2;
-    }
-
-    .project--wide .project__scroller {
-        max-height: min(78svh, 46rem);
-    }
-
-    .project--wide .project__body {
-        grid-column: 1 / -1;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: var(--space-2xl);
+    .chapter__head {
+        grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1.3fr);
+        column-gap: var(--space-xl);
         align-items: start;
     }
 
-    .project--wide .project__body > * {
-        grid-column: 1;
-    }
-
-    .project--wide .project__summary,
-    .project--wide .project__details,
-    .project--wide .tag-list {
-        grid-column: 2;
-    }
-
-    .project--wide .project__summary {
-        grid-row: 1 / span 2;
+    .chapter__title {
+        padding-top: 0.6rem;
     }
 }

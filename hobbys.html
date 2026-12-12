@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Speerwurf bei der LV Thun und Klavier: ein Speerwurf-Spiel mit Live-Wind aus Thun und eine spielbare Oktave.">
+    <meta name="description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und einer Runde Golf über sechs Löcher.">
     <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
     <title>Hobbys – Dario Martig</title>
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="de_CH">
     <meta property="og:site_name" content="Dario Martig">
     <meta property="og:title" content="Hobbys – Dario Martig">
-    <meta property="og:description" content="Speerwurf bei der LV Thun und Klavier: ein Speerwurf-Spiel mit Live-Wind aus Thun und eine spielbare Oktave.">
+    <meta property="og:description" content="Leichtathletik, Klavier und Golf: drei Kapitel mit Speerwurf-Spiel (Live-Wind aus Thun), spielbarem Klavier und einer Runde Golf über sechs Löcher.">
     <meta property="og:url" content="https://martd13.github.io/portfolio-page/hobbys.html">
     <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -68,117 +68,192 @@
     <main id="main">
         <header class="page-head container">
             <h1 class="page-head__title">Hobbys</h1>
-            <p class="page-head__lead">Neben Job und Studium mache ich Leichtathletik und spiele Klavier. Beides kannst du hier selbst ausprobieren.</p>
+            <p class="page-head__lead">Meine Hobbys erzählen eine kleine Geschichte: von der Leichtathletik-Bahn ans Klavier und auf den Golfplatz. Jedes Kapitel kannst du selbst ausprobieren.</p>
+            <nav class="chapter-index" aria-label="Kapitel">
+                <ol class="chapter-index__list" role="list">
+                    <li><a class="chapter-index__link" href="#leichtathletik"><span class="chapter-index__number">01</span> Leichtathletik</a></li>
+                    <li><a class="chapter-index__link" href="#klavier"><span class="chapter-index__number">02</span> Klavier</a></li>
+                    <li><a class="chapter-index__link" href="#golf"><span class="chapter-index__number">03</span> Golf</a></li>
+                </ol>
+            </nav>
         </header>
 
-        <section class="section" aria-label="Überblick">
+        <section class="section section--sand chapter" id="leichtathletik" aria-labelledby="leichtathletik-title">
             <div class="container">
-                <div class="hobby-intro">
-                    <article class="hobby-card">
-                        <h2 class="hobby-card__title">Leichtathletik</h2>
-                        <p>Im Nachwuchs der LV Thun war ich vielseitig unterwegs: Sprint, Staffel, Hürden, Diskus und Mehrkampf. Meine Hauptdisziplin ist der Speerwurf.</p>
-                        <ul class="tag-list" role="list" aria-label="Disziplinen">
-                            <li class="tag">Speerwurf</li>
-                            <li class="tag">110 m Hürden</li>
-                            <li class="tag">Sprint</li>
-                            <li class="tag">Staffel</li>
-                            <li class="tag">Diskus</li>
-                        </ul>
-                        <a class="link-more" href="#speer">Zum Speerwurf-Spiel</a>
-                    </article>
-                    <article class="hobby-card">
-                        <h2 class="hobby-card__title">Klavier</h2>
-                        <p>Ich spiele Klavier, seit ich klein bin. Unten gibt es eine spielbare Oktave und ein kleines Gedächtnisspiel.</p>
-                        <a class="link-more" href="#klavier">Zum Klavier</a>
-                    </article>
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">01</p>
+                    <h2 class="chapter__title" id="leichtathletik-title">Leichtathletik</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Im Nachwuchs der LV Thun war ich vielseitig unterwegs: Sprint, Staffel,
+                            Hochsprung, Diskus, eigentlich jede Disziplin im Mehrkampf. Dabei konnte ich
+                            einige Erfolge feiern: Schweizer Meister im UBS Kids Cup, Dritter an den
+                            Schweizer Staffelmeisterschaften, Kantonal- und Regionalmeister und ein Platz
+                            im Regionalkader Speerwurf.
+                        </p>
+                        <p>Mit der Zeit kristallisierte sich der Speer als meine Paradedisziplin heraus.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <section class="section section--sand" id="speer" aria-labelledby="speer-title">
-            <div class="container">
-                <div class="section__head section__head--split">
-                    <h2 class="section__title" id="speer-title">Speerwurf</h2>
-                    <p class="section__intro">
-                        Jetzt bist du dran: gedrückt halten zum Anlaufen, vor der weissen Linie
-                        loslassen und nochmals tippen, wenn der Winkel stimmt. Der Wind ist echt,
-                        live gemessen in Thun.
+                <div class="chapter__play">
+                    <h3 class="chapter__play-title">Jetzt du: Speerwurf</h3>
+                    <p class="chapter__play-intro">
+                        Gedrückt halten zum Anlaufen, vor der weissen Linie loslassen und nochmals
+                        tippen, wenn der Winkel stimmt. Der Wind ist echt, live gemessen in Thun.
                     </p>
-                </div>
+                    <div class="arena" data-javelin>
+                        <div class="arena__stage">
+                            <canvas class="arena__canvas" data-javelin-canvas tabindex="0"
+                                    role="application" aria-roledescription="Spiel"
+                                    aria-label="Speerwurf-Spiel. Leertaste halten zum Anlaufen, loslassen, dann nochmals drücken zum Abwurf."></canvas>
+                            <p class="wind-chip" data-wind aria-live="polite">Wind wird gemessen …</p>
+                        </div>
 
-                <div class="arena" data-javelin>
-                    <div class="arena__stage">
-                        <canvas class="arena__canvas" data-javelin-canvas tabindex="0"
-                                role="application" aria-roledescription="Spiel"
-                                aria-label="Speerwurf-Spiel. Leertaste halten zum Anlaufen, loslassen, dann nochmals drücken zum Abwurf."></canvas>
-                        <p class="wind-chip" data-wind aria-live="polite">Wind wird gemessen …</p>
-                    </div>
+                        <div class="arena__controls">
+                            <button class="button button--dark arena__button" type="button" data-javelin-button>Gedrückt halten</button>
+                            <p class="arena__hint">Tastatur: Leertaste halten und loslassen, dann nochmals drücken.</p>
+                        </div>
 
-                    <div class="arena__controls">
-                        <button class="button button--dark arena__button" type="button" data-javelin-button>Gedrückt halten</button>
-                        <p class="arena__hint">Tastatur: Leertaste halten und loslassen, dann nochmals drücken.</p>
-                    </div>
+                        <div class="arena__stats">
+                            <dl class="led-board">
+                                <div class="led-board__cell">
+                                    <dt>Letzter Wurf</dt>
+                                    <dd data-stat-last>–</dd>
+                                </div>
+                                <div class="led-board__cell">
+                                    <dt>Bestweite</dt>
+                                    <dd data-stat-best>–</dd>
+                                </div>
+                                <div class="led-board__cell">
+                                    <dt>Versuche</dt>
+                                    <dd data-stat-count>0</dd>
+                                </div>
+                            </dl>
+                            <p class="arena__message" aria-live="assertive" data-javelin-message></p>
+                        </div>
 
-                    <div class="arena__stats">
-                        <dl class="led-board">
-                            <div class="led-board__cell">
-                                <dt>Letzter Wurf</dt>
-                                <dd data-stat-last>–</dd>
+                        <div class="arena__extras">
+                            <figure class="arena__chart">
+                                <div class="arena__chart-box">
+                                    <canvas data-attempt-chart role="img" aria-label="Liniendiagramm: Weiten deiner Versuche"></canvas>
+                                </div>
+                                <figcaption>Deine Versuche in Metern. Übertreten zählt als Lücke.</figcaption>
+                            </figure>
+
+                            <div class="leaderboard">
+                                <h4 class="leaderboard__title">Bestenliste</h4>
+                                <form class="leaderboard__form" data-leaderboard-form novalidate>
+                                    <label class="field">
+                                        <span class="field__label">Dein Name für die Bestenliste</span>
+                                        <input class="input" type="text" name="name" maxlength="20" autocomplete="nickname" aria-describedby="leaderboard-error" data-leaderboard-name>
+                                    </label>
+                                    <p class="field__error" id="leaderboard-error" data-leaderboard-error></p>
+                                    <button class="button button--blue" type="submit">Bestweite eintragen</button>
+                                </form>
+                                <ol class="leaderboard__list" data-leaderboard-list></ol>
+                                <p class="leaderboard__note">Wird nur in deinem Browser gespeichert.</p>
                             </div>
-                            <div class="led-board__cell">
-                                <dt>Bestweite</dt>
-                                <dd data-stat-best>–</dd>
-                            </div>
-                            <div class="led-board__cell">
-                                <dt>Versuche</dt>
-                                <dd data-stat-count>0</dd>
-                            </div>
-                        </dl>
-                        <p class="arena__message" aria-live="assertive" data-javelin-message></p>
-                    </div>
-
-                    <div class="arena__extras">
-                        <figure class="arena__chart">
-                            <div class="arena__chart-box">
-                                <canvas data-attempt-chart role="img" aria-label="Liniendiagramm: Weiten deiner Versuche"></canvas>
-                            </div>
-                            <figcaption>Deine Versuche in Metern. Übertreten zählt als Lücke.</figcaption>
-                        </figure>
-
-                        <div class="leaderboard">
-                            <h3 class="leaderboard__title">Bestenliste</h3>
-                            <form class="leaderboard__form" data-leaderboard-form novalidate>
-                                <label class="field">
-                                    <span class="field__label">Dein Name für die Bestenliste</span>
-                                    <input class="input" type="text" name="name" maxlength="20" autocomplete="nickname" aria-describedby="leaderboard-error" data-leaderboard-name>
-                                </label>
-                                <p class="field__error" id="leaderboard-error" data-leaderboard-error></p>
-                                <button class="button button--blue" type="submit">Bestweite eintragen</button>
-                            </form>
-                            <ol class="leaderboard__list" data-leaderboard-list></ol>
-                            <p class="leaderboard__note">Wird nur in deinem Browser gespeichert.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="klavier" aria-labelledby="klavier-title">
+        <section class="section chapter" id="klavier" aria-labelledby="klavier-title">
             <div class="container">
-                <div class="section__head section__head--split">
-                    <h2 class="section__title" id="klavier-title">Klavier</h2>
-                    <p class="section__intro">
-                        Eine Oktave zum Ausprobieren, mit Maus, Finger oder Tastatur. Oder du spielst
-                        «Nachspielen»: Ich spiele vor, du spielst nach, jede Runde ein Ton mehr, auf weissen und schwarzen Tasten.
-                    </p>
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">02</p>
+                    <h2 class="chapter__title" id="klavier-title">Klavier</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Musik hat mich schon früh begeistert. Ich habe Trompete und Schlagzeug
+                            gespielt und dann mit dem Klavier angefangen. Daneben war ich Sänger in der
+                            Schülerband, die wir danach noch drei Jahre weitergeführt haben.
+                        </p>
+                        <p>Geblieben ist das Klavier: Es macht mir Freude und gibt mir Raum zum Herunterfahren.</p>
+                    </div>
                 </div>
 
-                <div class="piano-wrap" data-piano>
-                    <div class="piano" data-piano-keys tabindex="0" role="group" aria-label="Klaviatur, Tasten A bis K für weisse Tasten, W, E, T, Z, U für schwarze Tasten"></div>
-                    <div class="piano-game">
-                        <button class="button button--dark" type="button" data-simon-start>Nachspielen starten</button>
-                        <p class="piano-game__status" aria-live="polite" data-simon-status>Bereit, wenn du es bist.</p>
-                        <p class="piano-game__best">Beste Runde: <strong data-simon-best>0</strong></p>
+                <div class="chapter__play">
+                    <h3 class="chapter__play-title">Jetzt du: Klavier</h3>
+                    <p class="chapter__play-intro">
+                        Eine Oktave mit Maus, Finger oder Tastatur. Oder «Nachspielen»: Ich spiele vor,
+                        du spielst nach, jede Runde ein Ton mehr, auf weissen und schwarzen Tasten.
+                    </p>
+                    <div class="piano-wrap" data-piano>
+                        <div class="piano" data-piano-keys tabindex="0" role="group" aria-label="Klaviatur, Tasten A bis K für weisse Tasten, W, E, T, Z, U für schwarze Tasten"></div>
+                        <div class="piano-game">
+                            <button class="button button--dark" type="button" data-simon-start>Nachspielen starten</button>
+                            <p class="piano-game__status" aria-live="polite" data-simon-status>Bereit, wenn du es bist.</p>
+                            <p class="piano-game__best">Beste Runde: <strong data-simon-best>0</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--sand chapter" id="golf" aria-labelledby="golf-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">03</p>
+                    <h2 class="chapter__title" id="golf-title">Golf</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Wegen einer Verletzung musste ich mit der Leichtathletik aufhören. Fit gehalten
+                            habe ich mich mit verschiedenen anderen Sportarten und im Gym, aber es war nie
+                            dasselbe.
+                        </p>
+                        <p>
+                            Seit diesem Jahr spiele ich Golf. Dort finde ich die Freude wieder, die ich
+                            früher auf der Bahn gespürt habe.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chapter__play">
+                    <h3 class="chapter__play-title">Jetzt du: sechs Löcher Golf</h3>
+                    <p class="chapter__play-intro">
+                        Tippe aufs Ziel oder ziehe dorthin, loslassen ist der Schlag. Den passenden
+                        Schläger schlägt das Spiel vor, du kannst ihn ändern. Aus dem Rough und dem Bunker
+                        geht es weniger weit, Bäume, Wasser und Out of Bounds kosten Schläge. Die Greens sind geneigt, die kleinen Pfeile zeigen bergab.
+                        Tastatur: Pfeiltasten zum Zielen und für die Stärke, 1 bis 6 für den Schläger, Leertaste zum Schlagen.
+                    </p>
+
+                    <div class="golf" data-golf>
+                        <div class="golf__main">
+                            <div class="golf__stage">
+                                <canvas class="golf__canvas" data-golf-canvas tabindex="0"
+                                        role="application" aria-roledescription="Spiel"
+                                        aria-label="Golf von oben. Pfeiltasten zum Zielen und für die Stärke, Zahlen 1 bis 6 für den Schläger, Leertaste zum Schlagen."></canvas>
+                            </div>
+                            <div class="club-bar" role="group" aria-label="Schläger" data-golf-clubs></div>
+                        </div>
+                        <div class="golf__side">
+                            <dl class="led-board led-board--golf">
+                                <div class="led-board__cell">
+                                    <dt>Loch</dt>
+                                    <dd data-golf-hole>1 / 6</dd>
+                                </div>
+                                <div class="led-board__cell">
+                                    <dt>Schläge</dt>
+                                    <dd data-golf-strokes>0</dd>
+                                </div>
+                                <div class="led-board__cell">
+                                    <dt>Zur Fahne</dt>
+                                    <dd data-golf-distance>–</dd>
+                                </div>
+                                <div class="led-board__cell">
+                                    <dt>Lage</dt>
+                                    <dd data-golf-lie>–</dd>
+                                </div>
+                            </dl>
+                            <p class="golf__status" aria-live="polite" data-golf-status></p>
+                            <div class="golf__actions">
+                                <button class="button button--blue" type="button" data-golf-next hidden>Nächstes Loch</button>
+                                <button class="button button--outline" type="button" data-golf-reset>Runde neu starten</button>
+                            </div>
+                            <div class="golf__card" data-golf-card></div>
+                        </div>
                     </div>
                 </div>
             </div>

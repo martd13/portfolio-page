@@ -2,6 +2,22 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-12 – Hobbys als Geschichte in drei Kapiteln, neu mit Golf
+
+**Was**
+- Hobby-Seite neu aufgebaut als Geschichte: 01 Leichtathletik, 02 Klavier, 03 Golf. Oben ein Inhaltsverzeichnis, jedes Kapitel mit grosser Nummer, eigenem Text von Dario und darunter dem passenden Spiel
+- Neues Spiel: Golf über sechs Löcher (Par 23) von oben, mit Abschlag, Fairway, Rough, Bunkern, Wasser, Bäumen und geneigten Greens. Sechs Schläger von Driver bis Putter mit Vorschlag passend zur Distanz, Flugkurve mit Höhe und Ausrollen je nach Boden, Streuung je nach Lage, Strafschläge bei Wasser und Out of Bounds. Scorekarte als Tabelle, beste Runde in localStorage. Steuerung per Tippen/Ziehen aufs Ziel oder per Tastatur
+- Fix: Buttons mit `hidden`-Attribut wurden wegen `display: inline-flex` trotzdem angezeigt
+
+**Konzepte für die Prüfung**
+- **Boden bestimmen mit Geometrie:** Punkt in Ellipse (Bunker, Wasser), Abstand zu einer Strecke (Fairway als «Kapsel»), Abstand zum Kreismittelpunkt (Green). Die Reihenfolge der Prüfungen ist die Priorität
+- **Flugkurve:** Position linear vom Start zum Ziel, Höhe als Parabel `4 · h · t · (1 − t)`; Schatten am Boden, Ball darüber gezeichnet
+- **Rollen mit Vektoren:** Geschwindigkeit als (vx, vy); Reibung bremst entgegen der Bewegung, das Gefälle des Greens beschleunigt seitlich
+- **Zufall für Realismus:** Streuung von Richtung und Weite, grösser aus Rough und Bunker
+- **Mehrere kleine Physik-Schritte pro Bild:** verhindert, dass ein schneller Ball übers Loch oder durch einen Baum «springt»
+- **Feste Spielwelt, skaliert gezeichnet:** Die Physik rechnet in 800 × 480 Einheiten, `setTransform` skaliert auf die echte Canvas-Grösse. Zeiger-Koordinaten werden zurückgerechnet
+- **Spezifität:** `[hidden]` und `.button` haben die gleiche Spezifität, darum gewinnt die spätere Regel. Lösung: `.button[hidden]`
+
 ## 2026-12-12 – Dark Mode, Open Graph, Accessibility-Pass
 
 **Was**

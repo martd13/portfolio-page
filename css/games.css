@@ -346,3 +346,156 @@
 .piano-game__best {
     color: var(--c-taupe-ink);
 }
+
+/* ---------- Golf ---------- */
+.golf {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.golf__main {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.golf__stage {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.golf__canvas {
+    width: 100%;
+    aspect-ratio: 800 / 480;
+    touch-action: none; /* Ziehen zum Zielen soll nicht scrollen */
+    cursor: crosshair;
+}
+
+/* Schläger-Auswahl: eine Reihe Pillen, der aktive Schläger in Babyblau */
+.club-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.club {
+    padding: 0.45rem 0.9rem;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    background: transparent;
+    color: var(--c-espresso);
+    border: 1px solid var(--c-taupe);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.club:hover:not(:disabled) {
+    border-color: var(--c-espresso);
+}
+
+.club[aria-pressed="true"] {
+    background: var(--c-blue);
+    border-color: var(--c-blue);
+    color: var(--c-on-blue);
+}
+
+.club:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.golf__side {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+}
+
+.led-board--golf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.led-board--golf .led-board__cell:nth-child(3) {
+    border-left: 0;
+}
+
+.led-board--golf .led-board__cell:nth-child(n + 3) {
+    border-top: 1px solid rgb(250 246 240 / 0.12);
+}
+
+.led-board--golf dd {
+    font-size: clamp(1.15rem, 0.9rem + 1.2vw, 1.7rem);
+}
+
+.golf__status {
+    min-height: 3.2em;
+    font-weight: 700;
+}
+
+.golf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* Scorekarte */
+.golf__card {
+    overflow-x: auto;
+}
+
+.scorecard {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.scorecard th,
+.scorecard td {
+    padding: 0.35rem 0.3rem;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.scorecard th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--c-taupe-ink);
+}
+
+.scorecard tr:last-child td {
+    font-weight: 800;
+}
+
+.scorecard__current {
+    background: var(--c-blue);
+    color: var(--c-on-blue);
+    border-radius: 4px;
+}
+
+/* unter Par mit Kreis, über Par mit Quadrat, wie auf einer echten Scorekarte */
+.scorecard__under,
+.scorecard__over {
+    position: relative;
+}
+
+.scorecard__under::after,
+.scorecard__over::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 1.6em;
+    height: 1.6em;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid currentColor;
+}
+
+.scorecard__under::after {
+    border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+    .golf {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
