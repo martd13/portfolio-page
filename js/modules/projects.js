@@ -110,6 +110,7 @@ function createEmbed(project) {
 function createProject(project) {
     const article = el('article', 'project');
     if (project.featured) article.classList.add('project--featured');
+    if (project.scrollable) article.classList.add('project--wide');
 
     const body = el('div', 'project__body');
     const tags = el('ul', 'tag-list');

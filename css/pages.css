@@ -640,7 +640,8 @@
 }
 
 .project__scroller {
-    aspect-ratio: 16 / 10;
+    /* hoch genug, damit man etwas sieht, aber nie höher als der Bildschirm */
+    max-height: min(70svh, 34rem);
     overflow-y: auto;
     overscroll-behavior: contain; /* am Ende nicht die ganze Seite mitscrollen */
     scrollbar-width: thin;
@@ -861,3 +862,42 @@
     }
 }
 
+
+/* Projekt mit grosser Vorschau: Fenster über die ganze Breite, Text darunter */
+@media (min-width: 900px) {
+    .project--wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        row-gap: var(--space-xl);
+    }
+
+    .project--wide .project__media,
+    .project:nth-child(even).project--wide .project__media {
+        grid-column: 1 / -1;
+        order: 0;
+    }
+
+    .project--wide .project__scroller {
+        max-height: min(78svh, 46rem);
+    }
+
+    .project--wide .project__body {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: var(--space-2xl);
+        align-items: start;
+    }
+
+    .project--wide .project__body > * {
+        grid-column: 1;
+    }
+
+    .project--wide .project__summary,
+    .project--wide .project__details,
+    .project--wide .tag-list {
+        grid-column: 2;
+    }
+
+    .project--wide .project__summary {
+        grid-row: 1 / span 2;
+    }
+}
