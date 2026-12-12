@@ -634,6 +634,45 @@
     transform: scale(1.03);
 }
 
+/* Scrollbare Seitenvorschau (SkillSwap) */
+.project__media--scroll {
+    position: relative;
+}
+
+.project__scroller {
+    aspect-ratio: 16 / 10;
+    overflow-y: auto;
+    overscroll-behavior: contain; /* am Ende nicht die ganze Seite mitscrollen */
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-taupe) transparent;
+}
+
+.project__media--scroll .project__image,
+.project:hover .project__media--scroll .project__image {
+    aspect-ratio: auto;
+    object-fit: initial;
+    transform: none;
+}
+
+.project__scroll-hint {
+    position: absolute;
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    padding: 0.3rem 0.8rem;
+    background: rgb(44 30 22 / 0.82);
+    color: var(--c-cream);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    transition: opacity var(--t-base);
+}
+
+.project__media--scroll:focus-within .project__scroll-hint,
+.project__media--scroll:hover .project__scroll-hint {
+    opacity: 0;
+}
+
 .project__body {
     display: grid;
     gap: var(--space-sm);

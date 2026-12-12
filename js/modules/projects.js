@@ -54,11 +54,28 @@ function createImage(project) {
     image.className = 'project__image';
     image.src = project.image;
     image.alt = project.imageAlt || '';
-    image.width = 1600;
-    image.height = 1000;
     image.loading = 'lazy';
     image.decoding = 'async';
-    figure.append(image);
+
+    if (!project.scrollable) {
+        image.width = 1600;
+        image.height = 1000;
+        figure.append(image);
+        return figure;
+    }
+
+    /*
+     * Scrollbare Vorschau: ein ganzer Seiten-Screenshot in einem Fenster mit
+     * fester Höhe. Man kann darin scrollen, aber nichts anklicken, weil es ein Bild ist.
+     * tabindex="0" macht den Bereich auch per Tastatur (Pfeiltasten) scrollbar.
+     */
+    figure.classList.add('project__media--scroll');
+    const scroller = el('div', 'project__scroller');
+    scroller.tabIndex = 0;
+    scroller.setAttribute('role', 'region');
+    scroller.setAttribute('aria-label', `Startseite von ${project.title}, zum Ansehen scrollen`);
+    scroller.append(image);
+    figure.append(scroller, el('figcaption', 'project__scroll-hint', 'Scrollen zum Ansehen'));
     return figure;
 }
 
