@@ -3,7 +3,7 @@
     {
       "id": "chargefit",
       "title": "ChargeFit",
-      "module": "WPR2",
+      "module": "Business Case Studies",
       "area": "App-Konzept",
       "featured": true,
       "image": "assets/img/projects/chargefit.webp",
@@ -30,12 +30,12 @@
     {
       "id": "skillswap",
       "title": "SkillSwap",
-      "module": "WSEG – Software Engineering",
+      "module": "Software Engineering",
       "area": "Entwicklung",
       "featured": false,
       "role": "Frontend und Backend",
       "image": "assets/img/projects/skillswap.webp",
-      "imageAlt": "Titelfolie der SkillSwap-Präsentation: Tausche Fähigkeiten, nicht Geld",
+      "imageAlt": "Startseite der SkillSwap-Webapp: «Tausche Fähigkeiten, nicht Geld» mit Live-Vorschau des Skill-Boards",
       "summary": "Plattform zum Tauschen von Fähigkeiten, ohne Geld und ohne Mittelsleute: Skills anbieten, ein passendes Gegenüber finden und direkt tauschen.",
       "deliverables": [
         "REST-API mit Strapi: Skills, Kategorien, Skill-Anfragen, Verknüpfung von Usern und Skills",
@@ -78,28 +78,6 @@
         "Figma",
         "Business Model",
         "Pitching"
-      ]
-    },
-    {
-      "id": "egit-uber",
-      "title": "Fallstudie Uber",
-      "module": "EGIT – Enterprise Governance of IT",
-      "area": "IT-Governance",
-      "featured": false,
-      "role": "Mein Kapitel: Governance, Risk & Compliance",
-      "image": "assets/img/projects/egit-uber.svg",
-      "imageAlt": "Illustration: Schutzschild mit Haken, Organigramme, Waage und Checkliste",
-      "summary": "IT-Governance am Beispiel Uber, eingeordnet mit dem COBIT-Framework.",
-      "deliverables": [
-        "Analyse des Fallbeispiels Uber",
-        "Einordnung mit dem COBIT-Framework",
-        "Eigenes Kapitel zu Governance, Risk & Compliance"
-      ],
-      "tags": [
-        "IT Governance",
-        "COBIT",
-        "Risk Management",
-        "Compliance"
       ]
     }
   ]
