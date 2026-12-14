@@ -228,7 +228,6 @@ export function initGolf() {
         lie: root.querySelector('[data-golf-lie]'),
     };
     const card = root.querySelector('[data-golf-card]');
-    const nextButton = root.querySelector('[data-golf-next]');
     const resetButton = root.querySelector('[data-golf-reset]');
     const pad = root.querySelector('[data-golf-pad]');
 
@@ -245,6 +244,7 @@ export function initGolf() {
         flight: null,
         roll: null,
         dragging: false,
+        result: null,          // Ergebnis nach dem Einlochen, z. B. { strokes: 2, par: 3, label: 'Birdie!' }
     };
 
     let scale = 1;
@@ -256,6 +256,8 @@ export function initGolf() {
     let frameId = null;
     let lastTime = 0;
     let best = readJSON(BEST_KEY, null);
+    let nextHoleTimer = null;
+    const NEXT_HOLE_DELAY = 2400; // so lange bleibt das Ergebnis stehen (ms)
 
     const hole = () => COURSE[state.holeIndex];
     const lie = () => surfaceAt(hole(), state.ball);
@@ -364,7 +366,8 @@ export function initGolf() {
         const h = hole();
         Object.assign(state.ball, { x: h.tee.x, y: h.tee.y, h: 0 });
         state.strokes = 0;
-        nextButton.hidden = true;
+        window.clearTimeout(nextHoleTimer);
+        state.result = null;
         status.textContent = `${h.name}, Par ${h.par}, ${toMeters(distanceToHole())} m. Tippe aufs Ziel oder ziehe dorthin.`;
         renderCard();
         prepareShot();
@@ -477,10 +480,12 @@ export function initGolf() {
         const label = describeScore(state.strokes, h.par);
         const word = state.strokes === 1 ? 'Schlag' : 'Schläge';
 
-        if (state.holeIndex < COURSE.length - 1) {
-            status.textContent = `${label} ${state.strokes} ${word} auf ${h.name}.`;
-            nextButton.hidden = false;
-            nextButton.focus();
+        state.result = { strokes: state.strokes, par: h.par, label, last: state.holeIndex === COURSE.length - 1 };
+
+        if (!state.result.last) {
+            status.textContent = `${label} ${state.strokes} ${word} auf ${h.name}. Gleich geht es weiter.`;
+            // Ergebnis kurz zeigen, dann automatisch zum nächsten Loch
+            nextHoleTimer = window.setTimeout(() => loadHole(state.holeIndex + 1), NEXT_HOLE_DELAY);
         } else {
             const total = state.scores.reduce((s, n) => s + n, 0);
             const par = COURSE.reduce((s, x) => s + x.par, 0);
@@ -760,6 +765,38 @@ export function initGolf() {
         ctx.restore();
     }
 
+    /**
+     * Ergebnis nach dem Einlochen gross in der Mitte, z. B. «2 / 3» und «Birdie!».
+     * In Bildschirm-Pixeln gezeichnet, damit es auch bei gedrehter Welt waagrecht steht.
+     */
+    function drawResult() {
+        if (state.phase !== 'holed' || !state.result) return;
+        const { strokes, par, label, last } = state.result;
+        const cx = screen.width / 2;
+        const cy = screen.height / 2;
+        const boxWidth = Math.min(260, screen.width - 32);
+
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = 'rgba(44,30,22,0.88)';
+        ctx.beginPath();
+        ctx.roundRect(cx - boxWidth / 2, cy - 70, boxWidth, 140, 22);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#faf6f0';
+        ctx.font = '600 52px "Bodoni Moda", serif';
+        ctx.fillText(`${strokes} / ${par}`, cx, cy - 22);
+        ctx.fillStyle = '#a2cffe';
+        ctx.font = '800 18px Manrope, sans-serif';
+        ctx.fillText(label, cx, cy + 22);
+        ctx.fillStyle = 'rgba(250,246,240,0.7)';
+        ctx.font = '600 13px Manrope, sans-serif';
+        ctx.fillText(last ? 'Runde fertig' : 'Nächstes Loch …', cx, cy + 48);
+        ctx.restore();
+    }
+
     function drawBall() {
         if (state.phase === 'holed') return;
         const { x, y, h } = state.ball;
@@ -796,6 +833,7 @@ export function initGolf() {
         drawHole();
         drawAim();
         drawBall();
+        drawResult();
     }
 
     const moving = () => state.phase === 'flying' || state.phase === 'rolling';
@@ -935,7 +973,6 @@ export function initGolf() {
         }
     });
 
-    nextButton.addEventListener('click', () => loadHole(state.holeIndex + 1));
     resetButton.addEventListener('click', () => {
         state.scores = [];
         loadHole(0);
