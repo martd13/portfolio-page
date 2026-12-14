@@ -399,7 +399,13 @@
     gap: var(--space-sm);
 }
 
+/*
+ * Handy (mobile first): Platz im Hochformat, die Welt wird in golf.js um 90° gedreht.
+ * Breite so begrenzt, dass der Platz nie höher als 70 % des Bildschirms wird.
+ */
 .golf__stage {
+    width: min(100%, calc(70svh * 480 / 800));
+    margin-inline: auto;
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-soft);
@@ -407,9 +413,55 @@
 
 .golf__canvas {
     width: 100%;
-    aspect-ratio: 800 / 480;
-    touch-action: none; /* Ziehen zum Zielen soll nicht scrollen */
+    aspect-ratio: 480 / 800;
+    /* senkrecht wischen scrollt die Seite weiter, tippen und seitlich ziehen zielen */
+    touch-action: pan-y;
     cursor: crosshair;
+}
+
+@media (min-width: 600px) {
+    .golf__stage {
+        width: 100%;
+    }
+
+    .golf__canvas {
+        aspect-ratio: 800 / 480;
+    }
+}
+
+/* Steuerfeld: Richtung, Stärke und der Schlag-Button, gross genug für Finger */
+.golf-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr;
+    gap: var(--space-xs);
+    max-width: 30rem;
+}
+
+.golf-pad__button {
+    min-height: 3rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--c-cream);
+    color: var(--c-espresso);
+    border: 1px solid var(--c-taupe);
+    border-radius: var(--radius-md);
+    touch-action: manipulation; /* kein Doppeltipp-Zoom bei schnellem Tippen */
+}
+
+.golf-pad__button:hover:not(:disabled) {
+    border-color: var(--c-espresso);
+}
+
+.golf-pad__shoot {
+    min-height: 3rem;
+    touch-action: manipulation;
+}
+
+.golf-pad__button:disabled,
+.golf-pad__shoot:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
 /* Schläger-Auswahl: eine Reihe Pillen, der aktive Schläger in Babyblau */

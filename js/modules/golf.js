@@ -228,6 +228,7 @@ export function initGolf() {
     const card = root.querySelector('[data-golf-card]');
     const nextButton = root.querySelector('[data-golf-next]');
     const resetButton = root.querySelector('[data-golf-reset]');
+    const pad = root.querySelector('[data-golf-pad]');
 
     const state = {
         holeIndex: 0,
@@ -246,6 +247,10 @@ export function initGolf() {
 
     let scale = 1;
     let dpr = 1;
+    // Hochformat (Handy): Die Spielwelt wird um 90° gedreht gezeichnet, damit sie den Platz ausnutzt.
+    // Die Physik bleibt unverändert in 800 × 480 Einheiten.
+    let rotated = false;
+    let screen = { width: 0, height: 0 };
     let frameId = null;
     let lastTime = 0;
     let best = readJSON(BEST_KEY, null);
@@ -253,6 +258,13 @@ export function initGolf() {
     const hole = () => COURSE[state.holeIndex];
     const lie = () => surfaceAt(hole(), state.ball);
     const distanceToHole = () => Math.hypot(hole().hole.x - state.ball.x, hole().hole.y - state.ball.y);
+
+    /**
+     * «Oben» und «rechts» auf dem Bildschirm, ausgedrückt in Weltkoordinaten.
+     * Fahne und Ballhöhe sollen immer nach oben zeigen, auch wenn die Welt gedreht ist.
+     */
+    const screenUp = () => (rotated ? { x: 1, y: 0 } : { x: 0, y: -1 });
+    const screenRight = () => (rotated ? { x: 0, y: 1 } : { x: 1, y: 0 });
 
     /* ---------- Anzeige ---------- */
 
@@ -274,6 +286,9 @@ export function initGolf() {
         clubBar.querySelectorAll('[data-club]').forEach((button) => {
             const active = Number(button.dataset.club) === state.club;
             button.setAttribute('aria-pressed', String(active));
+            button.disabled = state.phase !== 'aim';
+        });
+        pad.querySelectorAll('button').forEach((button) => {
             button.disabled = state.phase !== 'aim';
         });
     }
@@ -635,15 +650,22 @@ export function initGolf() {
         if (state.phase !== 'holed') {
             ctx.strokeStyle = COLORS.pole;
             ctx.lineWidth = 2.5;
+            // Punkt = Loch + a × oben + b × rechts (so steht die Fahne auch gedreht aufrecht)
+            const up = screenUp();
+            const right = screenRight();
+            const at = (a, b) => ({ x: h.hole.x + up.x * a + right.x * b, y: h.hole.y + up.y * a + right.y * b });
+            const top = at(44, 0);
+            const tip = at(36, 26);
+            const foot = at(28, 0);
             ctx.beginPath();
             ctx.moveTo(h.hole.x, h.hole.y);
-            ctx.lineTo(h.hole.x, h.hole.y - 44);
+            ctx.lineTo(top.x, top.y);
             ctx.stroke();
             ctx.fillStyle = COLORS.flag;
             ctx.beginPath();
-            ctx.moveTo(h.hole.x, h.hole.y - 44);
-            ctx.lineTo(h.hole.x + 26, h.hole.y - 36);
-            ctx.lineTo(h.hole.x, h.hole.y - 28);
+            ctx.moveTo(top.x, top.y);
+            ctx.lineTo(tip.x, tip.y);
+            ctx.lineTo(foot.x, foot.y);
             ctx.closePath();
             ctx.fill();
         }
@@ -701,43 +723,68 @@ export function initGolf() {
             ctx.stroke();
         }
         ctx.globalAlpha = 1;
+        drawPowerHud(club, length);
+    }
 
-        // Kraftanzeige mit Schläger und geplanter Weite unten links
-        ctx.fillStyle = 'rgba(44,30,22,0.55)';
+    /**
+     * Kraftanzeige unten links. Gezeichnet in Bildschirm-Pixeln (nicht in der Spielwelt),
+     * damit die Schrift auch bei gedrehter Welt waagrecht bleibt und auf dem Handy lesbar ist.
+     */
+    function drawPowerHud(club, length) {
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const x = 8;
+        const y = screen.height - 36;
+        ctx.fillStyle = 'rgba(44,30,22,0.6)';
         ctx.beginPath();
-        ctx.roundRect(12, WORLD.height - 40, 300, 30, 15);
+        ctx.roundRect(x, y, 228, 28, 14);
         ctx.fill();
         ctx.fillStyle = 'rgba(250,246,240,0.3)';
         ctx.beginPath();
-        ctx.roundRect(24, WORLD.height - 30, 110, 10, 5);
+        ctx.roundRect(x + 12, y + 10, 80, 8, 4);
         ctx.fill();
         ctx.fillStyle = COLORS.pole;
         ctx.beginPath();
-        ctx.roundRect(24, WORLD.height - 30, 110 * state.power, 10, 5);
+        ctx.roundRect(x + 12, y + 10, 80 * state.power, 8, 4);
         ctx.fill();
-        ctx.font = '700 14px Manrope, sans-serif';
-        ctx.fillText(`${club.name}, ${toMeters(length)} m`, 146, WORLD.height - 20);
+        ctx.font = '700 13px Manrope, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${club.name}, ${toMeters(length)} m`, x + 102, y + 14);
+        ctx.restore();
     }
 
     function drawBall() {
         if (state.phase === 'holed') return;
         const { x, y, h } = state.ball;
-        // Schatten am Boden, Ball darüber in der Höhe (etwas grösser, je höher er fliegt)
+        const up = screenUp();
+        const right = screenRight();
+        // Schatten am Boden (leicht nach rechts unten), Ball darüber in der Höhe (etwas grösser, je höher er fliegt)
         ctx.fillStyle = 'rgba(44,30,22,0.3)';
         ctx.beginPath();
-        ctx.ellipse(x + h * 0.25, y + 2 + h * 0.1, BALL_RADIUS, BALL_RADIUS * 0.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(
+            x + right.x * h * 0.25 - up.x * (2 + h * 0.1),
+            y + right.y * h * 0.25 - up.y * (2 + h * 0.1),
+            BALL_RADIUS, BALL_RADIUS * 0.6, rotated ? Math.PI / 2 : 0, 0, Math.PI * 2,
+        );
         ctx.fill();
         ctx.fillStyle = COLORS.ball;
         ctx.strokeStyle = 'rgba(44,30,22,0.5)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(x, y - h * 0.6, BALL_RADIUS * (1 + h / 90), 0, Math.PI * 2);
+        ctx.arc(x + up.x * h * 0.6, y + up.y * h * 0.6, BALL_RADIUS * (1 + h / 90), 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
     }
 
     function draw() {
-        ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+        const k = dpr * scale;
+        if (rotated) {
+            // 90° gegen den Uhrzeigersinn: Welt-x zeigt nach oben, Welt-y nach rechts.
+            // Bildschirm = (y · k, (800 − x) · k), so liegt der Abschlag meist unten.
+            ctx.setTransform(0, -k, k, 0, 0, WORLD.width * k);
+        } else {
+            ctx.setTransform(k, 0, 0, k, 0, 0);
+        }
         ctx.clearRect(0, 0, WORLD.width, WORLD.height);
         drawHole();
         drawAim();
@@ -770,10 +817,11 @@ export function initGolf() {
 
     function toWorld(event) {
         const rect = canvas.getBoundingClientRect();
-        return {
-            x: ((event.clientX - rect.left) / rect.width) * WORLD.width,
-            y: ((event.clientY - rect.top) / rect.height) * WORLD.height,
-        };
+        const sx = event.clientX - rect.left;
+        const sy = event.clientY - rect.top;
+        // Umkehrung der Transformation aus draw()
+        if (rotated) return { x: WORLD.width - sy / scale, y: sx / scale };
+        return { x: sx / scale, y: sy / scale };
     }
 
     /** Zielen auf einen Punkt: Richtung dorthin, Kraft so, dass der Ball etwa dort landet. */
@@ -786,9 +834,17 @@ export function initGolf() {
         state.power = clamp(Math.hypot(dx, dy) / reach, 0.05, 1);
     }
 
+    /*
+     * Maus: ziehen und loslassen = Schlag (schnell und präzise).
+     * Finger: tippen oder ziehen setzt nur das Ziel, geschlagen wird mit dem Button.
+     * So verdeckt der Finger beim Schlag nichts und man kann vorher korrigieren.
+     */
+    let pointerType = 'mouse';
+
     canvas.addEventListener('pointerdown', (event) => {
         if (state.phase !== 'aim') return;
-        event.preventDefault();
+        pointerType = event.pointerType;
+        if (pointerType === 'mouse') event.preventDefault();
         canvas.setPointerCapture(event.pointerId);
         state.dragging = true;
         aimAt(toWorld(event));
@@ -804,7 +860,11 @@ export function initGolf() {
     canvas.addEventListener('pointerup', () => {
         if (!state.dragging) return;
         state.dragging = false;
-        shoot();
+        if (pointerType === 'mouse') {
+            shoot();
+        } else {
+            status.textContent = 'Ziel gesetzt. Fein einstellen mit den Pfeilen, dann «Schlagen».';
+        }
     });
 
     canvas.addEventListener('pointercancel', () => {
@@ -846,6 +906,28 @@ export function initGolf() {
         draw();
     });
 
+    // Steuerfeld unter dem Platz: Feineinstellung und Schlag (Event Delegation)
+    const NUDGES = {
+        left: () => { state.aimAngle -= 0.02; },
+        right: () => { state.aimAngle += 0.02; },
+        shorter: () => { state.power = clamp(state.power - 0.03, 0.05, 1); },
+        longer: () => { state.power = clamp(state.power + 0.03, 0.05, 1); },
+    };
+
+    pad.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button || state.phase !== 'aim') return;
+        if (button.hasAttribute('data-golf-shoot')) {
+            shoot();
+            return;
+        }
+        const nudge = NUDGES[button.dataset.golfNudge];
+        if (nudge) {
+            nudge();
+            draw();
+        }
+    });
+
     nextButton.addEventListener('click', () => loadHole(state.holeIndex + 1));
     resetButton.addEventListener('click', () => {
         state.scores = [];
@@ -855,7 +937,10 @@ export function initGolf() {
     function resize() {
         const rect = canvas.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        scale = rect.width / WORLD.width;
+        // Das CSS entscheidet über das Format, JavaScript folgt: höher als breit = gedreht
+        rotated = rect.height > rect.width;
+        scale = rotated ? rect.width / WORLD.height : rect.width / WORLD.width;
+        screen = { width: rect.width, height: rect.height };
         canvas.width = Math.round(rect.width * dpr);
         canvas.height = Math.round(rect.height * dpr);
         draw();

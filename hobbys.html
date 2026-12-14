@@ -235,7 +235,8 @@
                 <div class="chapter__play">
                     <h3 class="chapter__play-title">Jetzt du: sechs Löcher Golf</h3>
                     <p class="chapter__play-intro">
-                        Tippe aufs Ziel oder ziehe dorthin, loslassen ist der Schlag. Den passenden
+                        Mit der Maus: aufs Ziel klicken oder dorthin ziehen, loslassen ist der Schlag. Auf dem Handy:
+                        aufs Ziel tippen, mit den Pfeilen fein einstellen und «Schlagen» drücken. Den passenden
                         Schläger schlägt das Spiel vor, du kannst ihn ändern. Aus dem Rough und dem Bunker
                         geht es weniger weit, Bäume, Wasser und Out of Bounds kosten Schläge. Die Greens sind geneigt, die kleinen Pfeile zeigen bergab.
                         Tastatur: Pfeiltasten zum Zielen und für die Stärke, 1 bis 6 für den Schläger, Leertaste zum Schlagen.
@@ -247,6 +248,13 @@
                                 <canvas class="golf__canvas" data-golf-canvas tabindex="0"
                                         role="application" aria-roledescription="Spiel"
                                         aria-label="Golf von oben. Pfeiltasten zum Zielen und für die Stärke, Zahlen 1 bis 6 für den Schläger, Leertaste zum Schlagen."></canvas>
+                            </div>
+                            <div class="golf-pad" role="group" aria-label="Schlag einstellen" data-golf-pad>
+                                <button class="golf-pad__button" type="button" data-golf-nudge="left" aria-label="Etwas nach links zielen">&#8634;</button>
+                                <button class="golf-pad__button" type="button" data-golf-nudge="shorter" aria-label="Etwas weniger weit">&minus;</button>
+                                <button class="button button--dark golf-pad__shoot" type="button" data-golf-shoot>Schlagen</button>
+                                <button class="golf-pad__button" type="button" data-golf-nudge="longer" aria-label="Etwas weiter">+</button>
+                                <button class="golf-pad__button" type="button" data-golf-nudge="right" aria-label="Etwas nach rechts zielen">&#8635;</button>
                             </div>
                             <div class="club-bar" role="group" aria-label="Schläger" data-golf-clubs></div>
                         </div>
