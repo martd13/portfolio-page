@@ -9,8 +9,8 @@
  * - Rate Limit: Bei 403/429 mit X-RateLimit-Remaining = 0 zeigen wir, wann es wieder geht,
  *   und nutzen wenn möglich den alten Cache.
  */
-import { getCache, setCache, formatTime } from './cache.js';
-import { createLanguageChart } from './language-chart.js';
+import { getCache, setCache, formatTime } from './cache.js?v=20261214';
+import { createLanguageChart } from './language-chart.js?v=20261214';
 
 const USER = 'martd13';
 const PER_PAGE = 5;

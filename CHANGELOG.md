@@ -2,6 +2,18 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Fix: Golfplatz blieb leer (Browser-Cache)
+
+**Was**
+- Nach dem letzten Update blieb der Golfplatz bei manchen leer. Ursache: GitHub Pages lässt Dateien 10 Minuten im Browser-Cache. Beim Neuladen kam die neue `hobbys.html` (ohne Button «Nächstes Loch»), aber noch das alte `golf.js`. Das alte Skript suchte den Button, bekam `null` und brach mit einem Fehler ab, bevor es zeichnete
+- Alle eigenen CSS- und JS-Dateien haben jetzt eine Versionsnummer (`?v=20261214`). Neue Nummer = neue URL = der Browser lädt sicher die neue Datei
+- `main.js` startet jedes Feature über `safeInit()`: Fehler in einem Modul werden abgefangen und geloggt, die anderen Features laufen weiter
+
+**Konzepte für die Prüfung**
+- **Cache-Busting:** Der Browser speichert Dateien pro URL. Ein Query-Parameter wie `?v=…` ändert die URL, nicht die Datei
+- **`Cache-Control: max-age=600`:** GitHub Pages erlaubt 10 Minuten Zwischenspeichern; in dieser Zeit fragt der Browser nicht nach
+- **Fehler isolieren:** `try/catch` um jeden Start, bei async-Funktionen zusätzlich `.catch()` am Promise
+
 ## 2026-12-14 – Golf: nach dem Einlochen automatisch weiter
 
 **Was**

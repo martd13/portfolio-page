@@ -26,6 +26,7 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 - Kein Build-Step, kein Framework, kein npm-Bundling. Externe Libraries nur via CDN (z. B. jsDelivr) mit fixer Version.
 - **Alle Pfade relativ** (`css/style.css`, nicht `/css/style.css`), weil die Seite unter `/portfolio-page/` läuft.
 - Dateinamen klein, mit Bindestrich: `project-card.js`, nicht `ProjectCard.js`.
+- **Cache-Busting:** Alle eigenen CSS/JS-Dateien werden mit `?v=JJJJMMTT` eingebunden (HTML-Seiten und alle `import`-Pfade). Bei jeder Änderung an CSS/JS die Version überall gleich erhöhen (Suchen/Ersetzen), sonst mischt der Browser alte und neue Dateien.
 
 ### Struktur
 ```

@@ -5,7 +5,7 @@
  * Datenfluss: state (Bereich + Suche) → filterProjects() → renderList().
  * Jede Eingabe ändert nur den state und rendert neu (einfache Datenbindung).
  */
-import { observeReveal } from './reveal.js';
+import { observeReveal } from './reveal.js?v=20261214';
 
 const DATA_URL = 'data/projects.json';
 const ALL = 'Alle';
