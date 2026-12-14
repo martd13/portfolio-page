@@ -164,6 +164,8 @@ const COURSE = [
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const toMeters = (units) => Math.round(units * METERS_PER_UNIT);
 const toUnits = (meters) => meters / METERS_PER_UNIT;
+const randomBetween = (min, max) => min + Math.random() * (max - min);
+const randomSign = () => (Math.random() < 0.5 ? -1 : 1);
 
 /* ---------- Geometrie: Auf welchem Boden liegt ein Punkt? ---------- */
 
@@ -343,11 +345,16 @@ export function initGolf() {
         state.phase = 'aim';
         state.ball.h = 0;
         const target = hole().hole;
-        state.aimAngle = Math.atan2(target.y - state.ball.y, target.x - state.ball.x);
         state.club = suggestClub(distanceToHole(), lie());
         const club = CLUBS[state.club];
         const reach = toUnits(club.meters) * (club.id === 'putter' ? 1 : SURFACES[lie()].carry);
-        state.power = clamp(distanceToHole() / reach, 0.1, 1);
+
+        // Absichtlich nicht perfekt: Richtung und Stärke starten daneben, man muss selbst zielen
+        const toHole = Math.atan2(target.y - state.ball.y, target.x - state.ball.x);
+        state.aimAngle = toHole + randomSign() * randomBetween(0.17, 0.45); // 10° bis 26° daneben
+        const ideal = distanceToHole() / reach;
+        const factor = Math.random() < 0.5 ? randomBetween(0.5, 0.8) : randomBetween(1.2, 1.45);
+        state.power = clamp(ideal * factor, 0.1, 1);
         updateLabels();
         draw();
     }
