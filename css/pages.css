@@ -774,8 +774,10 @@
         gap: var(--space-2xl);
     }
 
-    .project:nth-child(even) .project__media {
-        order: 2;
+    /* Im DOM steht der Text vor dem Bild (Handy). Bei jedem zweiten Projekt
+       holt order das Bild nach links, so wechseln sich die Seiten ab. */
+    .project:nth-child(odd) .project__media {
+        order: -1;
     }
 
     .project__embed {
