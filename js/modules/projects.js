@@ -138,8 +138,10 @@ function createProject(project) {
         body.append(link);
     }
 
-    if (project.image) article.append(createImage(project));
+    // Reihenfolge im DOM = Reihenfolge auf dem Handy: zuerst der Text, dann das Bild.
+    // Auf breiten Screens stellt das CSS das Bild abwechselnd links und rechts daneben.
     article.append(body);
+    if (project.image) article.append(createImage(project));
     if (project.embed) article.append(createEmbed(project));
     return article;
 }

@@ -2,6 +2,21 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Mobile: Projekt-Reihenfolge, Wind-Kompass, Golf im Hochformat
+
+**Was**
+- Projekte: Auf dem Handy steht jetzt zuerst der Text, dann das Bild (SkillSwap direkt nach dem ChargeFit-Prototyp, PlantBuddy Text vor Mockup). Auf breiten Screens wechseln sich Bild links/rechts weiterhin ab
+- Speerwurf: Die Wind-Anzeige liegt nicht mehr über dem Spielfeld, sondern darunter als Kompass. Norden oben ist die Wurfrichtung (wie im Stadion Lachen in Thun), der Pfeil zeigt, wohin der Wind bläst. Dazu Windstärke, Herkunft in Grad und Worten, Rücken-/Gegenwind und Seitenwind
+- Golf auf dem Handy: Platz im Hochformat (Welt um 90° gedreht), dadurch fast doppelt so gross. Tippen setzt nur das Ziel, mit ↺ ↻ − + fein einstellen, dann «Schlagen». Senkrechtes Wischen scrollt die Seite weiter. Mit der Maus bleibt «klicken = schlagen»
+
+**Konzepte für die Prüfung**
+- **DOM-Reihenfolge = Lesereihenfolge:** Text steht im HTML vor dem Bild, das ist für Screenreader und Handy richtig. Auf dem Desktop holt `order: -1` das Bild bei jedem zweiten Projekt nach links
+- **Windrichtung:** Messwert = woher der Wind kommt. Pfeil = wohin er bläst = Richtung + 180°. Anteil in Wurfrichtung `−v · cos(θ)`, Seitenwind `−v · sin(θ)`
+- **SVG drehen ohne Inline-CSS:** `setAttribute('transform', 'rotate(Winkel 50 50)')` dreht um die Mitte der viewBox
+- **Koordinaten-Transformation:** `setTransform(0, −k, k, 0, 0, 800·k)` dreht die Spielwelt um 90°. Für Zeiger wird umgekehrt gerechnet: `x = 800 − y_screen / k`, `y = x_screen / k`. Die Physik merkt davon nichts
+- **CSS entscheidet, JS folgt:** Ist die Canvas höher als breit (Media Query), zeichnet `golf.js` gedreht
+- **`pointerType`:** Maus und Finger bekommen unterschiedliches Verhalten; `touch-action: pan-y` lässt senkrechtes Scrollen zu
+
 ## 2026-12-12 – Hobbys als Geschichte in drei Kapiteln, neu mit Golf
 
 **Was**

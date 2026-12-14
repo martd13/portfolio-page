@@ -4,7 +4,9 @@
  * (Chart.js) und die lokale Bestenliste mit Formularvalidierung.
  */
 import { createJavelinGame } from './javelin-game.js';
-import { fetchThunWeather, windAlongThrow, describeWind } from './weather.js';
+import {
+    fetchThunWeather, windAlongThrow, windAcrossThrow, describeWind, compassName, formatSpeed,
+} from './weather.js';
 import { readJSON, writeJSON } from './storage.js';
 import { showToast } from './toast.js';
 import { themeColor } from './theme.js';
@@ -193,6 +195,39 @@ function initLeaderboard(form, list, getBest) {
     });
 }
 
+/* ---------- Wind-Kompass ---------- */
+
+/**
+ * Zeigt den Wind im Kompass. Die Messung sagt, WOHER der Wind kommt.
+ * Der Pfeil zeigt, WOHIN er bläst, darum + 180°. Gedreht wird per SVG-Attribut
+ * transform="rotate(Winkel Mitte-x Mitte-y)", so braucht es kein Inline-CSS.
+ */
+function renderWind(ui, weather, along) {
+    const { speed, direction, temperature } = weather;
+    const calm = speed < 0.2;
+    const towards = (direction + 180) % 360;
+
+    // SVG-Elemente kennen die Eigenschaft .hidden nicht, darum das Attribut setzen
+    ui.arrow.toggleAttribute('hidden', calm);
+    ui.calm.toggleAttribute('hidden', !calm);
+    ui.arrow.setAttribute('transform', `rotate(${towards} 50 50)`);
+
+    const from = compassName(direction);
+    ui.text.textContent = calm
+        ? `Thun jetzt: ${Math.round(temperature)} °C, praktisch windstill`
+        : `Thun jetzt: ${Math.round(temperature)} °C, Wind ${formatSpeed(speed)} m/s aus ${from} (${Math.round(direction)}°)`;
+
+    const across = windAcrossThrow(speed, direction);
+    const side = Math.abs(across) < 0.2 ? '' : `, Seitenwind von ${across > 0 ? 'links' : 'rechts'} ${formatSpeed(across)} m/s`;
+    ui.detail.textContent = calm
+        ? 'Geworfen wird nach Norden, wie im Stadion Lachen in Thun.'
+        : `Wurf nach Norden: ${describeWind(along)}${side}. Ins Spiel fliesst der Anteil in Wurfrichtung.`;
+
+    ui.compass.setAttribute('aria-label', calm
+        ? 'Kompass: kein Wind'
+        : `Kompass: Wind bläst Richtung ${compassName(towards)}, Wurfrichtung ist Norden`);
+}
+
 /* ---------- Initialisierung ---------- */
 
 export function initJavelin() {
@@ -201,7 +236,14 @@ export function initJavelin() {
 
     const canvas = root.querySelector('[data-javelin-canvas]');
     const button = root.querySelector('[data-javelin-button]');
-    const windChip = root.querySelector('[data-wind]');
+    const windText = root.querySelector('[data-wind]');
+    const windUi = {
+        text: windText,
+        detail: root.querySelector('[data-wind-detail]'),
+        compass: root.querySelector('[data-wind-compass]'),
+        arrow: root.querySelector('[data-wind-arrow]'),
+        calm: root.querySelector('[data-wind-calm]'),
+    };
     const message = root.querySelector('[data-javelin-message]');
     const stats = {
         last: root.querySelector('[data-stat-last]'),
@@ -257,18 +299,15 @@ export function initJavelin() {
     initLeaderboard(root.querySelector('[data-leaderboard-form]'), root.querySelector('[data-leaderboard-list]'), () => best);
     renderStats();
 
-    // Live-Wind laden und an die Physik übergeben
+    // Live-Wind laden, an die Physik übergeben und im Kompass anzeigen
     fetchThunWeather().then((weather) => {
         if (!weather) {
-            windChip.textContent = 'Windmessung nicht erreichbar, das Spiel rechnet mit Windstille.';
+            windText.textContent = 'Windmessung nicht erreichbar, das Spiel rechnet mit Windstille.';
             game.setWind(0);
             return;
         }
         const along = windAlongThrow(weather.speed, weather.direction);
         game.setWind(along);
-        const temperature = Math.round(weather.temperature);
-        windChip.textContent = `Thun jetzt: ${temperature} °C, ${describeWind(along)}`;
-        windChip.classList.toggle('wind-chip--tail', along > 0.2);
-        windChip.classList.toggle('wind-chip--head', along < -0.2);
+        renderWind(windUi, weather, along);
     });
 }
