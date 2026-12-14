@@ -17,7 +17,7 @@
  * Masse: Die Spielwelt ist 800 × 480 Einheiten gross, 1 Einheit = 0.5 Meter.
  * Erst beim Zeichnen wird auf die Canvas-Grösse skaliert.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261214b';
+import { readJSON, writeJSON } from './storage.js?v=20261214c';
 
 const WORLD = { width: 800, height: 480 };
 const METERS_PER_UNIT = 0.5;
@@ -322,8 +322,9 @@ export function initGolf() {
                 cell.textContent = text;
                 if (rowIndex === 2 && cellIndex > 0 && cellIndex <= COURSE.length && text) {
                     const diff = Number(text) - COURSE[cellIndex - 1].par;
-                    if (diff < 0) cell.className = 'scorecard__under';
-                    if (diff > 0) cell.className = 'scorecard__over';
+                    // Kreis = unter Par, Quadrat = über Par; ab 2 Schlägen Unterschied doppelt (Eagle, Doppel-Bogey)
+                    if (diff < 0) cell.className = diff <= -2 ? 'scorecard__under scorecard__under--double' : 'scorecard__under';
+                    if (diff > 0) cell.className = diff >= 2 ? 'scorecard__over scorecard__over--double' : 'scorecard__over';
                 }
                 if (rowIndex === 0 && cellIndex === state.holeIndex + 1) cell.className = 'scorecard__current';
                 tr.append(cell);

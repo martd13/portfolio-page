@@ -2,6 +2,16 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Golf-Scorekarte: doppelte Markierung für Eagle und Doppel-Bogey
+
+**Was**
+- Wie auf einer echten Scorekarte: Birdie = ein Kreis, Eagle oder besser = zwei Kreise, Bogey = ein Quadrat, Doppel-Bogey oder schlechter = zwei Quadrate
+- Version der Dateien auf `?v=20261214c` erhöht (Cache-Busting)
+
+**Konzepte für die Prüfung**
+- **Zwei Pseudo-Elemente:** `::after` zeichnet die innere, `::before` die äussere Form. Beide sind absolut positioniert und mit `translate(-50%, -50%)` in der Zelle zentriert
+- **Modifier-Klasse (BEM):** `scorecard__under--double` ergänzt `scorecard__under`, statt sie zu ersetzen
+
 ## 2026-12-14 – Wind-Kompass auf dem Laptop wie auf dem Handy
 
 **Was**

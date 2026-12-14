@@ -4,7 +4,7 @@
  * Ist er älter als die TTL, gilt er als abgelaufen (stale), bleibt aber lesbar,
  * z. B. als Fallback, wenn die API nicht erreichbar ist.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261214b';
+import { readJSON, writeJSON } from './storage.js?v=20261214c';
 
 const PREFIX = 'dm-cache:';
 
