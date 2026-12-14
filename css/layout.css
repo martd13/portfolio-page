@@ -135,11 +135,13 @@
     gap: var(--space-xs) var(--space-lg);
 }
 
+.site-footer__brand a,
 .site-footer__nav a {
     color: var(--c-on-deep);
     text-decoration: none;
 }
 
+.site-footer__brand a:hover,
 .site-footer__nav a:hover {
     text-decoration: underline;
     text-decoration-color: var(--c-blue);

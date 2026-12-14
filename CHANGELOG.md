@@ -2,6 +2,13 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Fusszeile: Name verlinkt auf Start, kürzerer Hinweis
+
+**Was**
+- «Dario Martig» in der Fusszeile führt jetzt auf die Startseite (auf allen vier Seiten)
+- Satz «Von Hand gebaut mit HTML, CSS und JavaScript, gehostet auf GitHub Pages.» entfernt; es bleibt «© 2026 Dario Martig.»
+- Version der Dateien auf `?v=20261214d` erhöht (Cache-Busting)
+
 ## 2026-12-14 – Golf-Scorekarte: doppelte Markierung für Eagle und Doppel-Bogey
 
 **Was**
