@@ -60,3 +60,25 @@ export function describeWind(along) {
     if (Math.abs(along) < 0.2) return 'praktisch windstill';
     return along > 0 ? `Rückenwind ${value} m/s` : `Gegenwind ${value} m/s`;
 }
+
+const COMPASS = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
+
+/** Himmelsrichtung in Worten, z. B. 225° → «Südwesten» (8 Sektoren à 45°). */
+export function compassName(direction) {
+    const index = Math.round((((direction % 360) + 360) % 360) / 45) % 8;
+    return COMPASS[index];
+}
+
+/**
+ * Seitenwind beim Wurf nach Norden: positiv = Wind bläst von links nach rechts
+ * (kommt aus Westen), negativ = von rechts nach links.
+ */
+export function windAcrossThrow(speed, direction) {
+    const radians = (direction * Math.PI) / 180;
+    return -speed * Math.sin(radians);
+}
+
+/** Zahl mit einer Nachkommastelle im Schweizer Format, z. B. «2,3». */
+export function formatSpeed(value) {
+    return Math.abs(value).toLocaleString('de-CH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}

@@ -106,7 +106,29 @@
                             <canvas class="arena__canvas" data-javelin-canvas tabindex="0"
                                     role="application" aria-roledescription="Spiel"
                                     aria-label="Speerwurf-Spiel. Leertaste halten zum Anlaufen, loslassen, dann nochmals drücken zum Abwurf."></canvas>
-                            <p class="wind-chip" data-wind aria-live="polite">Wind wird gemessen …</p>
+                        </div>
+
+                        <!-- Wind-Kompass: Norden oben = Wurfrichtung (wie im Stadion Lachen in Thun) -->
+                        <div class="wind-panel">
+                            <svg class="wind-compass" viewBox="0 0 100 100" role="img" aria-labelledby="wind-compass-label" data-wind-compass>
+                                <title id="wind-compass-label">Kompass mit Windrichtung, Norden oben ist die Wurfrichtung</title>
+                                <circle class="wind-compass__ring" cx="50" cy="50" r="38"/>
+                                <path class="wind-compass__ticks" d="M50 12v6M50 82v6M12 50h6M82 50h6"/>
+                                <path class="wind-compass__throw" d="M50 3 l6 9h-12z"/>
+                                <text class="wind-compass__label wind-compass__label--n" x="50" y="29">N</text>
+                                <text class="wind-compass__label" x="50" y="78">S</text>
+                                <text class="wind-compass__label" x="76" y="54">O</text>
+                                <text class="wind-compass__label" x="24" y="54">W</text>
+                                <g class="wind-compass__arrow" data-wind-arrow hidden>
+                                    <path d="M50 70V36"/>
+                                    <path class="wind-compass__head" d="M50 28l-7 11h14z"/>
+                                </g>
+                                <circle class="wind-compass__calm" cx="50" cy="50" r="3.5" data-wind-calm hidden/>
+                            </svg>
+                            <div class="wind-panel__text">
+                                <p class="wind-panel__title" data-wind aria-live="polite">Wind wird gemessen …</p>
+                                <p class="wind-panel__detail" data-wind-detail>Geworfen wird nach Norden, wie im Stadion Lachen in Thun. Der Pfeil zeigt, wohin der Wind bläst.</p>
+                            </div>
                         </div>
 
                         <div class="arena__controls">

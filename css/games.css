@@ -33,40 +33,81 @@
     }
 }
 
-.wind-chip {
-    position: absolute;
-    right: var(--space-sm);
-    top: var(--space-sm);
-    max-width: calc(100% - 1.5rem);
-    padding: 0.3rem 0.65rem;
-    background: rgb(250 246 240 / 0.92);
-    color: #2c1e16; /* liegt auf dem hellen Himmel des Spiels, darum fix */
-    font-size: var(--fs-xs);
+/* Wind-Kompass unter dem Spielfeld: Norden oben = Wurfrichtung */
+.wind-panel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.wind-compass {
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+}
+
+/* SVG kennt das hidden-Attribut nicht von sich aus */
+.wind-compass [hidden] {
+    display: none;
+}
+
+.wind-compass__ring {
+    fill: var(--c-cream);
+    stroke: var(--c-line);
+    stroke-width: 1.5;
+}
+
+.wind-compass__ticks {
+    stroke: var(--c-taupe);
+    stroke-width: 1.5;
+}
+
+/* kleines Dreieck über dem N: dorthin fliegt der Speer */
+.wind-compass__throw {
+    fill: var(--c-blue);
+}
+
+.wind-compass__label {
+    fill: var(--c-taupe-ink);
+    font-family: var(--font-text);
+    font-size: 10px;
     font-weight: 700;
-    border-radius: var(--radius-pill);
-    pointer-events: none;
+    text-anchor: middle;
 }
 
-/* Pfeil zeigt die Windrichtung in Bezug auf den Wurf */
-.wind-chip--tail::after,
-.wind-chip--head::after {
-    display: inline-block;
-    margin-left: 0.35rem;
+.wind-compass__label--n {
+    fill: var(--c-espresso);
+}
+
+.wind-compass__arrow {
+    stroke: var(--c-espresso);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.wind-compass__head {
+    fill: var(--c-espresso);
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.wind-compass__calm {
+    fill: var(--c-espresso);
+}
+
+.wind-panel__text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.wind-panel__title {
+    font-weight: 700;
+}
+
+.wind-panel__detail {
+    font-size: var(--fs-sm);
     color: var(--c-taupe-ink);
-}
-
-.wind-chip--tail::after {
-    content: "»";
-}
-
-.wind-chip--head::after {
-    content: "«";
-}
-
-@media (min-width: 768px) {
-    .wind-chip {
-        font-size: var(--fs-sm);
-    }
 }
 
 .arena__controls {
