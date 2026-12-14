@@ -2,6 +2,28 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Golf: nach dem Einlochen automatisch weiter
+
+**Was**
+- Nach dem Einlochen erscheint im Platz gross das Ergebnis, z. B. «2 / 3» mit «Birdie!», und nach 2,4 Sekunden startet automatisch das nächste Loch. Der Button «Nächstes Loch» fällt weg
+- Nach dem letzten Loch bleibt das Ergebnis stehen («Runde fertig»), darunter die Gesamtwertung
+
+**Konzepte für die Prüfung**
+- **`setTimeout` / `clearTimeout`:** Der Wechsel wird zeitverzögert geplant. Startet man die Runde in dieser Zeit neu, löscht `loadHole()` den geplanten Wechsel, sonst würde ein Loch übersprungen
+- **Zustand statt DOM:** Das Ergebnis liegt in `state.result`; `draw()` zeichnet es, solange die Phase `holed` ist
+- **Overlay in Bildschirm-Pixeln:** wie die Kraftanzeige mit `setTransform(dpr, 0, 0, dpr, 0, 0)`, damit die Schrift auch im Hochformat waagrecht steht
+
+## 2026-12-14 – Golf: Schlag startet nicht mehr perfekt eingestellt
+
+**Was**
+- Vor jedem Schlag zeigte die Ziellinie bisher genau aufs Loch, mit genau passender Stärke. Man musste nie selbst zielen
+- Neu startet die Richtung zufällig 10° bis 26° links oder rechts daneben, die Stärke zufällig zu kurz (50–80 %) oder zu lang (120–145 %). Der Schläger wird weiterhin vorgeschlagen
+
+**Konzepte für die Prüfung**
+- **Zufall in einem Bereich:** `min + Math.random() * (max − min)`; das Vorzeichen per `Math.random() < 0.5 ? −1 : 1`
+- **Winkel in Radiant:** 0,17 rad ≈ 10°, 0,45 rad ≈ 26° (Grad = rad · 180 / π)
+- **Lücke um den Idealwert:** Die Stärke wird nie zufällig «fast richtig», weil der Bereich 80–120 % ausgespart ist
+
 ## 2026-12-14 – Mobile: Projekt-Reihenfolge, Wind-Kompass, Golf im Hochformat
 
 **Was**
