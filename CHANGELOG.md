@@ -2,6 +2,17 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Golf: nach dem Einlochen automatisch weiter
+
+**Was**
+- Nach dem Einlochen erscheint im Platz gross das Ergebnis, z. B. «2 / 3» mit «Birdie!», und nach 2,4 Sekunden startet automatisch das nächste Loch. Der Button «Nächstes Loch» fällt weg
+- Nach dem letzten Loch bleibt das Ergebnis stehen («Runde fertig»), darunter die Gesamtwertung
+
+**Konzepte für die Prüfung**
+- **`setTimeout` / `clearTimeout`:** Der Wechsel wird zeitverzögert geplant. Startet man die Runde in dieser Zeit neu, löscht `loadHole()` den geplanten Wechsel, sonst würde ein Loch übersprungen
+- **Zustand statt DOM:** Das Ergebnis liegt in `state.result`; `draw()` zeichnet es, solange die Phase `holed` ist
+- **Overlay in Bildschirm-Pixeln:** wie die Kraftanzeige mit `setTransform(dpr, 0, 0, dpr, 0, 0)`, damit die Schrift auch im Hochformat waagrecht steht
+
 ## 2026-12-14 – Golf: Schlag startet nicht mehr perfekt eingestellt
 
 **Was**
