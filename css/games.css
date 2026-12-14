@@ -588,6 +588,30 @@
     border-radius: 50%;
 }
 
+/* Eagle oder besser: zwei Kreise, Doppel-Bogey oder schlechter: zwei Quadrate.
+   ::before zeichnet die zweite, grössere Form um die erste herum. */
+.scorecard__under--double::before,
+.scorecard__over--double::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 1.95em;
+    height: 1.95em;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid currentColor;
+}
+
+.scorecard__under--double::before {
+    border-radius: 50%;
+}
+
+/* innere Form bei doppelter Markierung etwas kleiner, damit beide in die Zelle passen */
+.scorecard__under--double::after,
+.scorecard__over--double::after {
+    width: 1.45em;
+    height: 1.45em;
+}
+
 @media (min-width: 1024px) {
     .golf {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

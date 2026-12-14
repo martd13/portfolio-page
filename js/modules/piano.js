@@ -4,7 +4,7 @@
  * Die Tasten werden aus einem Daten-Array erzeugt. Der Ton entsteht im Browser:
  * Oszillator (Schwingung) → Gain (Lautstärke-Hüllkurve) → Lautsprecher.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261214b';
+import { readJSON, writeJSON } from './storage.js?v=20261214c';
 
 // event.code beschreibt die physische Taste. Auf einer Schweizer Tastatur
 // liegt auf «KeyY» das Z, darum zeigen wir die Beschriftung separat an.
