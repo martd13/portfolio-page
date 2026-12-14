@@ -2,6 +2,15 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-14 – Wind-Kompass auf dem Laptop wie auf dem Handy
+
+**Was**
+- Ab 900 px stand der Wind-Kompass bisher in der linken Spalte neben dem Button und war eng. Jetzt geht er wie auf dem Handy über die ganze Breite direkt unter dem Spielfeld
+- Version der Dateien auf `?v=20261214b` erhöht (Cache-Busting)
+
+**Konzept für die Prüfung**
+- **`grid-column: 1 / -1`:** Das Element spannt von der ersten bis zur letzten Grid-Linie, also über alle Spalten
+
 ## 2026-12-14 – Fix: Golfplatz blieb leer (Browser-Cache)
 
 **Was**

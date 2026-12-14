@@ -3,16 +3,16 @@
  * Jedes Modul sucht seine Elemente über data-Attribute und tut nichts,
  * wenn es sie auf der aktuellen Seite nicht gibt. So reicht ein einziges Skript.
  */
-import { setCurrentYear } from './modules/current-year.js?v=20261214';
-import { initReveal } from './modules/reveal.js?v=20261214';
-import { initNav } from './modules/nav.js?v=20261214';
-import { initTheme } from './modules/theme.js?v=20261214';
-import { initTimeline } from './modules/timeline.js?v=20261214';
-import { initProjects } from './modules/projects.js?v=20261214';
-import { initGithub } from './modules/github.js?v=20261214';
-import { initJavelin } from './modules/javelin.js?v=20261214';
-import { initPiano } from './modules/piano.js?v=20261214';
-import { initGolf } from './modules/golf.js?v=20261214';
+import { setCurrentYear } from './modules/current-year.js?v=20261214b';
+import { initReveal } from './modules/reveal.js?v=20261214b';
+import { initNav } from './modules/nav.js?v=20261214b';
+import { initTheme } from './modules/theme.js?v=20261214b';
+import { initTimeline } from './modules/timeline.js?v=20261214b';
+import { initProjects } from './modules/projects.js?v=20261214b';
+import { initGithub } from './modules/github.js?v=20261214b';
+import { initJavelin } from './modules/javelin.js?v=20261214b';
+import { initPiano } from './modules/piano.js?v=20261214b';
+import { initGolf } from './modules/golf.js?v=20261214b';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');

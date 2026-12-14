@@ -208,7 +208,9 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .arena__stage {
+    /* Spielfeld und Wind-Kompass über die ganze Breite, gleich wie auf dem Handy */
+    .arena__stage,
+    .wind-panel {
         grid-column: 1 / -1;
     }
 
