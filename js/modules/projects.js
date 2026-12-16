@@ -5,7 +5,7 @@
  * Datenfluss: state (Bereich + Suche) → filterProjects() → renderList().
  * Jede Eingabe ändert nur den state und rendert neu (einfache Datenbindung).
  */
-import { observeReveal } from './reveal.js?v=20261214d';
+import { observeReveal } from './reveal.js?v=20261216';
 
 const DATA_URL = 'data/projects.json';
 const ALL = 'Alle';
@@ -31,9 +31,10 @@ function el(tag, className, text) {
     return element;
 }
 
-/** Text, in dem gesucht wird: Titel, Modul, Zusammenfassung, Tags und Ergebnisse. */
+/** Text, in dem gesucht wird: Titel, Modul, Auszeichnung, Zusammenfassung, Tags und Ergebnisse. */
 function searchableText(project) {
-    return [project.title, project.module, project.role || '', project.summary, ...project.tags, ...project.deliverables]
+    const award = project.award ? `${project.award.rank} ${project.award.context}` : '';
+    return [project.title, project.module, project.role || '', award, project.summary, ...project.tags, ...project.deliverables]
         .join(' ')
         .toLowerCase();
 }
@@ -107,6 +108,26 @@ function createEmbed(project) {
     return wrap;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Auszeichnung, z. B. «1. Platz von 14 Gruppen im Modul». Das Pokal-Icon ist ein
+ * SVG, das per createElementNS gebaut wird (SVG braucht den eigenen Namespace).
+ */
+function createAward(award) {
+    const badge = el('p', 'project__award');
+    const icon = document.createElementNS(SVG_NS, 'svg');
+    icon.setAttribute('class', 'project__award-icon');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M7 4h10v4a5 5 0 0 1-10 0V4ZM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7M10 17h4');
+    icon.append(path);
+    badge.append(icon, el('strong', 'project__award-rank', award.rank), ` ${award.context}`);
+    return badge;
+}
+
 function createProject(project) {
     const article = el('article', 'project');
     if (project.featured) article.classList.add('project--featured');
@@ -126,6 +147,7 @@ function createProject(project) {
     details.append(list);
 
     body.append(el('p', 'project__module', project.module), el('h2', 'project__title', project.title));
+    if (project.award) body.append(createAward(project.award));
     if (project.role) body.append(el('p', 'project__role', project.role));
     body.append(el('p', 'project__summary', project.summary), details, tags);
 

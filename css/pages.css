@@ -655,6 +655,35 @@
     font-size: var(--fs-md);
 }
 
+/* Auszeichnung: Pille in Textfarbe (Farben drehen im Dark Mode mit), hebt sich vom babyblauen Rollen-Badge ab */
+.project__award {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.3rem 0.9rem 0.3rem 0.7rem;
+    font-size: var(--fs-sm);
+    background: var(--c-espresso);
+    color: var(--c-cream);
+    border-radius: var(--radius-pill);
+}
+
+.project__award-icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project__award-rank {
+    font-weight: 800;
+}
+
 .project__link {
     width: fit-content;
     margin-top: var(--space-xs);
