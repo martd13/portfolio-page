@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datenleck-Check für E-Mail-Adressen und Passwort-Check mit k-Anonymität: zwei Live-APIs zum Thema Cybersecurity.">
+    <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
+    <title>Security – Dario Martig</title>
+    <link rel="canonical" href="https://martd13.github.io/portfolio-page/security.html">
+
+    <!-- Open Graph: Vorschau beim Teilen (LinkedIn, WhatsApp, Teams). Hier sind absolute URLs nötig. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:site_name" content="Dario Martig">
+    <meta property="og:title" content="Security – Dario Martig">
+    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen und Passwort-Check mit k-Anonymität: zwei Live-APIs zum Thema Cybersecurity.">
+    <meta property="og:url" content="https://martd13.github.io/portfolio-page/security.html">
+    <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dario Martig: Porträt im Bogen und Name in grosser Schrift">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="js/theme-init.js"></script>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="css/base.css?v=20261217">
+    <link rel="stylesheet" href="css/layout.css?v=20261217">
+    <link rel="stylesheet" href="css/components.css?v=20261217">
+    <link rel="stylesheet" href="css/pages.css?v=20261217">
+    <link rel="stylesheet" href="css/animations.css?v=20261217">
+</head>
+<body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">Dario Martig</a>
+
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design" data-theme-toggle>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__label">Menü</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-nav>
+                <ul class="site-nav__list" role="list">
+                    <li><a class="site-nav__link" href="index.html">Start</a></li>
+                    <li><a class="site-nav__link" href="weg.html">Mein Weg</a></li>
+                    <li><a class="site-nav__link" href="projekte.html">Projekte</a></li>
+                    <li><a class="site-nav__link" href="hobbys.html">Hobbys</a></li>
+                    <li><a class="site-nav__link" href="security.html" aria-current="page">Security</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head container">
+            <h1 class="page-head__title">Security</h1>
+            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du zwei Dinge selbst prüfen: ob eine E-Mail-Adresse in bekannten Datenlecks steckt und ob ein Passwort schon geleakt wurde.</p>
+            <nav class="chapter-index" aria-label="Kapitel">
+                <ol class="chapter-index__list" role="list">
+                    <li><a class="chapter-index__link" href="#email-check"><span class="chapter-index__number">01</span> E-Mail-Check</a></li>
+                    <li><a class="chapter-index__link" href="#passwort-check"><span class="chapter-index__number">02</span> Passwort-Check</a></li>
+                </ol>
+            </nav>
+        </header>
+
+        <section class="section section--sand chapter" id="email-check" aria-labelledby="email-check-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">01</p>
+                    <h2 class="chapter__title" id="email-check-title">Ist deine <span class="no-break">E-Mail</span> geleakt?</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Bei Datenlecks landen oft Millionen von E-Mail-Adressen im Netz, häufig zusammen
+                            mit Namen, Telefonnummern oder Passwörtern. Hier siehst du, in welchen bekannten
+                            Lecks eine Adresse vorkommt und was dabei alles betroffen war.
+                        </p>
+                        <p>Die Adresse geht nur an den Prüfdienst. Diese Seite speichert sie nicht.</p>
+                    </div>
+                </div>
+
+                <div class="chapter__play security-tool" data-breach>
+                    <form class="security-form" data-breach-form novalidate>
+                        <div class="field security-form__field">
+                            <label class="field__label" for="breach-email">E-Mail-Adresse</label>
+                            <input class="input" id="breach-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="breach-error" data-breach-email>
+                            <p class="field__error" id="breach-error" data-breach-error></p>
+                        </div>
+                        <div class="security-form__actions">
+                            <button class="button button--dark" type="submit" data-breach-submit>Prüfen</button>
+                            <button class="button button--outline" type="button" data-breach-example>Beispiel: test@example.com</button>
+                        </div>
+                    </form>
+
+                    <p class="security-tool__status" aria-live="polite" data-breach-status></p>
+
+                    <div class="breach-result" data-breach-result hidden>
+                        <div class="breach-summary" data-breach-summary></div>
+
+                        <figure class="breach-chart" data-breach-chart-wrap>
+                            <figcaption class="breach-chart__title">Lecks pro Jahr</figcaption>
+                            <div class="breach-chart__canvas">
+                                <canvas role="img" aria-label="Balkendiagramm der Datenlecks pro Jahr" data-breach-chart></canvas>
+                            </div>
+                            <p class="breach-chart__caption" data-breach-caption></p>
+                        </figure>
+
+                        <ul class="breach-list" role="list" data-breach-list></ul>
+                        <button class="button button--outline breach-result__more" type="button" data-breach-more hidden>Weitere anzeigen</button>
+                        <p class="security-tool__source" data-breach-source></p>
+                    </div>
+
+                    <p class="security-tool__credit">Daten: <a href="https://xposedornot.com" target="_blank" rel="noopener">XposedOrNot</a>, ein freier Dienst für die Suche in Datenlecks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section chapter" id="passwort-check" aria-labelledby="passwort-check-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">02</p>
+                    <h2 class="chapter__title" id="passwort-check-title">Ist dein Passwort bekannt?</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Ein Passwort gibt man nicht einfach auf einer fremden Seite ein. Darum ist dieser
+                            Check so gebaut, dass das Passwort den Browser nie verlässt. Das Verfahren heisst
+                            k-Anonymität: Der Dienst bekommt nur einen kleinen Teil eines Hashs und kann daraus
+                            nicht ablesen, was geprüft wurde.
+                        </p>
+                        <p>Gesendet werden nur fünf Zeichen.</p>
+                    </div>
+                </div>
+
+                <div class="chapter__play security-tool" data-pwned>
+                    <form class="security-form" data-pwned-form novalidate>
+                        <div class="field security-form__field">
+                            <label class="field__label" for="pwned-password">Passwort</label>
+                            <div class="security-form__secret">
+                                <input class="input" id="pwned-password" type="password" name="password" autocomplete="off" spellcheck="false" aria-describedby="pwned-error" data-pwned-input>
+                                <button class="button button--outline security-form__toggle" type="button" aria-pressed="false" aria-controls="pwned-password" data-pwned-toggle>Anzeigen</button>
+                            </div>
+                            <p class="field__error" id="pwned-error" data-pwned-error></p>
+                        </div>
+                        <div class="security-form__actions">
+                            <button class="button button--dark" type="submit" data-pwned-submit>Prüfen</button>
+                        </div>
+                    </form>
+
+                    <p class="security-tool__status" aria-live="polite" data-pwned-status></p>
+
+                    <ol class="kanon" role="list" data-pwned-steps hidden>
+                        <li class="kanon__step">
+                            <span class="kanon__number" aria-hidden="true">1</span>
+                            <p class="kanon__label">SHA-1-Hash, im Browser berechnet</p>
+                            <p class="kanon__hash"><mark class="kanon__sent" data-pwned-sent></mark><span class="kanon__kept" data-pwned-kept></span></p>
+                        </li>
+                        <li class="kanon__step">
+                            <span class="kanon__number" aria-hidden="true">2</span>
+                            <p class="kanon__label">An Have I Been Pwned gesendet</p>
+                            <p class="kanon__text">Nur der markierte Anfang. Der Rest bleibt hier.</p>
+                        </li>
+                        <li class="kanon__step">
+                            <span class="kanon__number" aria-hidden="true">3</span>
+                            <p class="kanon__label">Antwort</p>
+                            <p class="kanon__text" data-pwned-candidates></p>
+                        </li>
+                        <li class="kanon__step">
+                            <span class="kanon__number" aria-hidden="true">4</span>
+                            <p class="kanon__label">Im Browser verglichen</p>
+                            <p class="pwned-verdict" data-pwned-verdict hidden></p>
+                        </li>
+                    </ol>
+
+                    <p class="security-tool__credit">Daten: <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Pwned Passwords von Have I Been Pwned</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__brand"><a href="index.html">Dario Martig</a></p>
+            <nav class="site-footer__nav" aria-label="Fussnavigation">
+                <a href="index.html">Start</a>
+                <a href="weg.html">Mein Weg</a>
+                <a href="projekte.html">Projekte</a>
+                <a href="hobbys.html">Hobbys</a>
+                <a href="security.html">Security</a>
+                <a href="index.html#kontakt">Kontakt</a>
+                <a href="https://www.linkedin.com/in/dariomartig" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+            <p class="site-footer__meta">&copy; <span data-current-year>2026</span> Dario Martig.</p>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="js/main.js?v=20261217"></script>
+</body>
+</html>

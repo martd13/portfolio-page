@@ -30,6 +30,7 @@
     /* Typografie: Bodoni Moda für Anzeigen, Manrope für Text und Bedienung */
     --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
     --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     --fs-xs: 0.8125rem;
     --fs-sm: 0.9375rem;
@@ -249,4 +250,9 @@ a:hover {
 /* Sanfte Übergänge zwischen den Seiten (View Transitions API, wo unterstützt) */
 @view-transition {
     navigation: auto;
+}
+
+/* Hält Wörter mit Bindestrich zusammen, z. B. «E-Mail» in grossen Titeln */
+.no-break {
+    white-space: nowrap;
 }
