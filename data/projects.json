@@ -6,6 +6,10 @@
       "module": "Business Case Studies",
       "area": "App-Konzept",
       "featured": true,
+      "award": {
+        "rank": "1. Platz",
+        "context": "von 14 Gruppen im Modul"
+      },
       "image": "assets/img/projects/chargefit.webp",
       "imageAlt": "Drei Screens der ChargeFit-App: Karte mit den drei günstigsten Ladepunkten am Ziel, Startbildschirm und Kostendetail mit Gesamtkosten",
       "summary": "App für E-Auto-Fahrende in der Schweiz, die zeigt, wo sich Laden lohnt: Ladepunkte mit Gesamtkosten inklusive Parkieren am Ziel, die drei besten Optionen und Routen mit Ladestopp.",

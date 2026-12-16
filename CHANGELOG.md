@@ -2,6 +2,19 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-16 – ChargeFit: 1. Platz von 14 Gruppen
+
+**Was**
+- Neues optionales Feld `award` in `projects.json`. Bei ChargeFit steht jetzt unter dem Titel eine Auszeichnung: «1. Platz von 14 Gruppen im Modul» mit kleinem Pokal-Icon
+- Die Pille ist in Textfarbe (Espresso auf Creme, im Dark Mode umgekehrt) und hebt sich so vom babyblauen Rollen-Badge bei SkillSwap ab
+- Die Suche findet die Auszeichnung auch (z. B. «Platz» oder «14 Gruppen»)
+- Version der Dateien auf `?v=20261216` erhöht (Cache-Busting)
+
+**Konzepte für die Prüfung**
+- **Optionales Datenfeld:** Das Rendering prüft `if (project.award)`. Projekte ohne Auszeichnung bleiben unverändert, es braucht keinen Sonderfall im HTML
+- **`createElementNS`:** SVG-Elemente gehören zu einem eigenen XML-Namespace. Mit `createElement('svg')` entsteht ein unbekanntes HTML-Element, das nichts zeichnet
+- **Dekoratives Icon:** `aria-hidden="true"`, weil der Text «1. Platz» schon alles sagt
+
 ## 2026-12-14 – Fusszeile: Name verlinkt auf Start, kürzerer Hinweis
 
 **Was**
