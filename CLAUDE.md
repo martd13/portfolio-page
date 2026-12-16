@@ -35,6 +35,7 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 ├── weg.html             # Kurz-Lebenslauf
 ├── projekte.html        # Projekte (aus projects.json)
 ├── hobbys.html          # Speerwurf-Spiel, Klavier
+├── security.html        # E-Mail-Check (XposedOrNot), Passwort-Check (HIBP)
 ├── css/
 │   ├── base.css         # Reset, CSS-Variablen, Typografie
 │   ├── layout.css       # Grid/Flexbox, Header, Footer, Sections
