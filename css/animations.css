@@ -75,3 +75,21 @@
     .reveal--delay-1 { transition-delay: 90ms; }
     .reveal--delay-2 { transition-delay: 180ms; }
 }
+
+/* Security-Seite: Schritte der k-Anonymität erscheinen nacheinander */
+@media (prefers-reduced-motion: no-preference) {
+    .kanon:not([hidden]) .kanon__step {
+        animation: kanon-in 400ms ease-out both;
+    }
+
+    .kanon__step:nth-child(2) { animation-delay: 120ms; }
+    .kanon__step:nth-child(3) { animation-delay: 240ms; }
+    .kanon__step:nth-child(4) { animation-delay: 360ms; }
+}
+
+@keyframes kanon-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+}

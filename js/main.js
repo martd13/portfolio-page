@@ -14,6 +14,7 @@ import { initJavelin } from './modules/javelin.js?v=20261217';
 import { initPiano } from './modules/piano.js?v=20261217';
 import { initGolf } from './modules/golf.js?v=20261217';
 import { initBreachCheck } from './modules/breach-check.js?v=20261217';
+import { initPasswordCheck } from './modules/password-check.js?v=20261217';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -45,3 +46,4 @@ safeInit('Speerwurf', initJavelin);
 safeInit('Klavier', initPiano);
 safeInit('Golf', initGolf);
 safeInit('E-Mail-Check', initBreachCheck);
+safeInit('Passwort-Check', initPasswordCheck);
