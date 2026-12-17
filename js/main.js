@@ -3,18 +3,17 @@
  * Jedes Modul sucht seine Elemente über data-Attribute und tut nichts,
  * wenn es sie auf der aktuellen Seite nicht gibt. So reicht ein einziges Skript.
  */
-import { setCurrentYear } from './modules/current-year.js?v=20261217';
-import { initReveal } from './modules/reveal.js?v=20261217';
-import { initNav } from './modules/nav.js?v=20261217';
-import { initTheme } from './modules/theme.js?v=20261217';
-import { initTimeline } from './modules/timeline.js?v=20261217';
-import { initProjects } from './modules/projects.js?v=20261217';
-import { initGithub } from './modules/github.js?v=20261217';
-import { initJavelin } from './modules/javelin.js?v=20261217';
-import { initPiano } from './modules/piano.js?v=20261217';
-import { initGolf } from './modules/golf.js?v=20261217';
-import { initBreachCheck } from './modules/breach-check.js?v=20261217';
-import { initPasswordCheck } from './modules/password-check.js?v=20261217';
+import { setCurrentYear } from './modules/current-year.js?v=20261217b';
+import { initReveal } from './modules/reveal.js?v=20261217b';
+import { initNav } from './modules/nav.js?v=20261217b';
+import { initTheme } from './modules/theme.js?v=20261217b';
+import { initTimeline } from './modules/timeline.js?v=20261217b';
+import { initProjects } from './modules/projects.js?v=20261217b';
+import { initGithub } from './modules/github.js?v=20261217b';
+import { initJavelin } from './modules/javelin.js?v=20261217b';
+import { initPiano } from './modules/piano.js?v=20261217b';
+import { initGolf } from './modules/golf.js?v=20261217b';
+import { initBreachCheck } from './modules/breach-check.js?v=20261217b';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -46,4 +45,3 @@ safeInit('Speerwurf', initJavelin);
 safeInit('Klavier', initPiano);
 safeInit('Golf', initGolf);
 safeInit('E-Mail-Check', initBreachCheck);
-safeInit('Passwort-Check', initPasswordCheck);

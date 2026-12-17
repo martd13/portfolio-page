@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Datenleck-Check für E-Mail-Adressen und Passwort-Check mit k-Anonymität: zwei Live-APIs zum Thema Cybersecurity.">
+    <meta name="description" content="Datenleck-Check für E-Mail-Adressen: Live-Daten aus bekannten Datenlecks, mit Diagramm und Liste der betroffenen Daten.">
     <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
     <title>Security – Dario Martig</title>
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="de_CH">
     <meta property="og:site_name" content="Dario Martig">
     <meta property="og:title" content="Security – Dario Martig">
-    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen und Passwort-Check mit k-Anonymität: zwei Live-APIs zum Thema Cybersecurity.">
+    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen: Live-Daten aus bekannten Datenlecks, mit Diagramm und Liste der betroffenen Daten.">
     <meta property="og:url" content="https://martd13.github.io/portfolio-page/security.html">
     <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -30,11 +30,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
 
-    <link rel="stylesheet" href="css/base.css?v=20261217">
-    <link rel="stylesheet" href="css/layout.css?v=20261217">
-    <link rel="stylesheet" href="css/components.css?v=20261217">
-    <link rel="stylesheet" href="css/pages.css?v=20261217">
-    <link rel="stylesheet" href="css/animations.css?v=20261217">
+    <link rel="stylesheet" href="css/base.css?v=20261217b">
+    <link rel="stylesheet" href="css/layout.css?v=20261217b">
+    <link rel="stylesheet" href="css/components.css?v=20261217b">
+    <link rel="stylesheet" href="css/pages.css?v=20261217b">
+    <link rel="stylesheet" href="css/animations.css?v=20261217b">
 </head>
 <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -68,13 +68,7 @@
     <main id="main">
         <header class="page-head container">
             <h1 class="page-head__title">Security</h1>
-            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du zwei Dinge selbst prüfen: ob eine E-Mail-Adresse in bekannten Datenlecks steckt und ob ein Passwort schon geleakt wurde.</p>
-            <nav class="chapter-index" aria-label="Kapitel">
-                <ol class="chapter-index__list" role="list">
-                    <li><a class="chapter-index__link" href="#email-check"><span class="chapter-index__number">01</span> E-Mail-Check</a></li>
-                    <li><a class="chapter-index__link" href="#passwort-check"><span class="chapter-index__number">02</span> Passwort-Check</a></li>
-                </ol>
-            </nav>
+            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du selbst prüfen, ob eine E-Mail-Adresse in bekannten Datenlecks steckt.</p>
         </header>
 
         <section class="section section--sand chapter" id="email-check" aria-labelledby="email-check-title">
@@ -128,66 +122,6 @@
             </div>
         </section>
 
-        <section class="section chapter" id="passwort-check" aria-labelledby="passwort-check-title">
-            <div class="container">
-                <div class="chapter__head">
-                    <p class="chapter__number" aria-hidden="true">02</p>
-                    <h2 class="chapter__title" id="passwort-check-title">Ist dein Passwort bekannt?</h2>
-                    <div class="chapter__text">
-                        <p>
-                            Ein Passwort gibt man nicht einfach auf einer fremden Seite ein. Darum ist dieser
-                            Check so gebaut, dass das Passwort den Browser nie verlässt. Das Verfahren heisst
-                            k-Anonymität: Der Dienst bekommt nur einen kleinen Teil eines Hashs und kann daraus
-                            nicht ablesen, was geprüft wurde.
-                        </p>
-                        <p>Gesendet werden nur fünf Zeichen.</p>
-                    </div>
-                </div>
-
-                <div class="chapter__play security-tool" data-pwned>
-                    <form class="security-form" data-pwned-form novalidate>
-                        <div class="field security-form__field">
-                            <label class="field__label" for="pwned-password">Passwort</label>
-                            <div class="security-form__secret">
-                                <input class="input" id="pwned-password" type="password" name="password" autocomplete="off" spellcheck="false" aria-describedby="pwned-error" data-pwned-input>
-                                <button class="button button--outline security-form__toggle" type="button" aria-pressed="false" aria-controls="pwned-password" data-pwned-toggle>Anzeigen</button>
-                            </div>
-                            <p class="field__error" id="pwned-error" data-pwned-error></p>
-                        </div>
-                        <div class="security-form__actions">
-                            <button class="button button--dark" type="submit" data-pwned-submit>Prüfen</button>
-                        </div>
-                    </form>
-
-                    <p class="security-tool__status" aria-live="polite" data-pwned-status></p>
-
-                    <ol class="kanon" role="list" data-pwned-steps hidden>
-                        <li class="kanon__step">
-                            <span class="kanon__number" aria-hidden="true">1</span>
-                            <p class="kanon__label">SHA-1-Hash, im Browser berechnet</p>
-                            <p class="kanon__hash"><mark class="kanon__sent" data-pwned-sent></mark><span class="kanon__kept" data-pwned-kept></span></p>
-                        </li>
-                        <li class="kanon__step">
-                            <span class="kanon__number" aria-hidden="true">2</span>
-                            <p class="kanon__label">An Have I Been Pwned gesendet</p>
-                            <p class="kanon__text">Nur der markierte Anfang. Der Rest bleibt hier.</p>
-                        </li>
-                        <li class="kanon__step">
-                            <span class="kanon__number" aria-hidden="true">3</span>
-                            <p class="kanon__label">Antwort</p>
-                            <p class="kanon__text" data-pwned-candidates></p>
-                        </li>
-                        <li class="kanon__step">
-                            <span class="kanon__number" aria-hidden="true">4</span>
-                            <p class="kanon__label">Im Browser verglichen</p>
-                            <p class="pwned-verdict" data-pwned-verdict hidden></p>
-                        </li>
-                    </ol>
-
-                    <p class="security-tool__credit">Daten: <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Pwned Passwords von Have I Been Pwned</a>.</p>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
@@ -208,6 +142,6 @@
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <script type="module" src="js/main.js?v=20261217"></script>
+    <script type="module" src="js/main.js?v=20261217b"></script>
 </body>
 </html>

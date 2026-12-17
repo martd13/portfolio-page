@@ -30,7 +30,6 @@
     /* Typografie: Bodoni Moda für Anzeigen, Manrope für Text und Bedienung */
     --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
     --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     --fs-xs: 0.8125rem;
     --fs-sm: 0.9375rem;
