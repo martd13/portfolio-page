@@ -3,18 +3,19 @@
  * Jedes Modul sucht seine Elemente über data-Attribute und tut nichts,
  * wenn es sie auf der aktuellen Seite nicht gibt. So reicht ein einziges Skript.
  */
-import { setCurrentYear } from './modules/current-year.js?v=20261217c';
-import { initReveal } from './modules/reveal.js?v=20261217c';
-import { initNav } from './modules/nav.js?v=20261217c';
-import { initTheme } from './modules/theme.js?v=20261217c';
-import { initTimeline } from './modules/timeline.js?v=20261217c';
-import { initProjects } from './modules/projects.js?v=20261217c';
-import { initGithub } from './modules/github.js?v=20261217c';
-import { initJavelin } from './modules/javelin.js?v=20261217c';
-import { initPiano } from './modules/piano.js?v=20261217c';
-import { initGolf } from './modules/golf.js?v=20261217c';
-import { initBreachCheck } from './modules/breach-check.js?v=20261217c';
-import { initExposureCheck } from './modules/exposure-check.js?v=20261217c';
+import { initI18n } from './modules/i18n.js?v=20261217d';
+import { setCurrentYear } from './modules/current-year.js?v=20261217d';
+import { initReveal } from './modules/reveal.js?v=20261217d';
+import { initNav } from './modules/nav.js?v=20261217d';
+import { initTheme } from './modules/theme.js?v=20261217d';
+import { initTimeline } from './modules/timeline.js?v=20261217d';
+import { initProjects } from './modules/projects.js?v=20261217d';
+import { initGithub } from './modules/github.js?v=20261217d';
+import { initJavelin } from './modules/javelin.js?v=20261217d';
+import { initPiano } from './modules/piano.js?v=20261217d';
+import { initGolf } from './modules/golf.js?v=20261217d';
+import { initBreachCheck } from './modules/breach-check.js?v=20261217d';
+import { initExposureCheck } from './modules/exposure-check.js?v=20261217d';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');
@@ -35,6 +36,8 @@ function safeInit(name, init) {
     }
 }
 
+// Zuerst: Der Übersetzer beobachtet ab jetzt alles, was die anderen Module einfügen
+safeInit('Sprache', initI18n);
 safeInit('Jahr', setCurrentYear);
 safeInit('Einblenden', initReveal); // vor initProjects, damit dynamische Elemente den Observer nutzen können
 safeInit('Navigation', initNav);

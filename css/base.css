@@ -255,3 +255,8 @@ a:hover {
 .no-break {
     white-space: nowrap;
 }
+
+/* Bis die gewählte Sprache geladen ist (siehe theme-init.js und i18n.js) */
+.i18n-pending body {
+    visibility: hidden;
+}

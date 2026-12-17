@@ -24,12 +24,26 @@
 .site-header__inner {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-xs);
     min-height: var(--header-height);
+}
+
+/* Knöpfe im Kopf behalten ihre Grösse, statt gestaucht zu werden */
+.site-header__inner > .lang-select,
+.site-header__inner > .theme-toggle,
+.site-header__inner > .nav-toggle {
+    flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+    .site-header__inner {
+        gap: var(--space-md);
+    }
 }
 
 .brand {
     margin-right: auto;
+    white-space: nowrap;
     font-family: var(--font-display);
     font-size: 1.4rem;
     font-style: italic;

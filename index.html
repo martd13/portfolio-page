@@ -30,11 +30,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
 
-    <link rel="stylesheet" href="css/base.css?v=20261217c">
-    <link rel="stylesheet" href="css/layout.css?v=20261217c">
-    <link rel="stylesheet" href="css/components.css?v=20261217c">
-    <link rel="stylesheet" href="css/pages.css?v=20261217c">
-    <link rel="stylesheet" href="css/animations.css?v=20261217c">
+    <link rel="stylesheet" href="css/base.css?v=20261217d">
+    <link rel="stylesheet" href="css/layout.css?v=20261217d">
+    <link rel="stylesheet" href="css/components.css?v=20261217d">
+    <link rel="stylesheet" href="css/pages.css?v=20261217d">
+    <link rel="stylesheet" href="css/animations.css?v=20261217d">
 </head>
 <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -42,6 +42,13 @@
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="brand" href="index.html">Dario Martig</a>
+
+            <label class="visually-hidden" for="lang-select">Sprache</label>
+            <select class="lang-select" id="lang-select" data-lang-select>
+                <option value="de" lang="de">DE</option>
+                <option value="en" lang="en">EN</option>
+                <option value="fr" lang="fr">FR</option>
+            </select>
 
             <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design" data-theme-toggle>
                 <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -248,6 +255,6 @@
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <script type="module" src="js/main.js?v=20261217c"></script>
+    <script type="module" src="js/main.js?v=20261217d"></script>
 </body>
 </html>

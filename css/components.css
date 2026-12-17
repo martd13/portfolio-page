@@ -357,6 +357,56 @@
     transition: transform var(--t-base), visibility 0s;
 }
 
+/* Sehr schmale Screens: «Menü» nur für Screenreader, sichtbar bleibt das Symbol */
+@media (max-width: 419px) {
+    .nav-toggle {
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .nav-toggle__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Sprachwahl (DE, EN, FR), gleich gross wie der Dark-Mode-Schalter ---------- */
+.lang-select {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-align: center;
+    text-align-last: center;
+    color: var(--c-espresso);
+    background: transparent;
+    border: 1px solid var(--c-taupe);
+    border-radius: 50%;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.lang-select:hover {
+    background: var(--c-sand);
+    border-color: var(--c-espresso);
+}
+
+/* Die aufgeklappte Liste zeichnet das Betriebssystem: lesbare Farben erzwingen */
+.lang-select option {
+    color: var(--c-espresso);
+    background: var(--c-cream);
+}
+
 /* ---------- Dark-Mode-Schalter ---------- */
 .theme-toggle {
     display: inline-grid;
@@ -393,8 +443,12 @@
 
 /* Ab Desktop sitzt der Schalter ganz rechts, nach der Navigation */
 @media (min-width: 860px) {
-    .theme-toggle {
+    .lang-select {
         order: 3;
+    }
+
+    .theme-toggle {
+        order: 4;
     }
 
     .site-nav {
