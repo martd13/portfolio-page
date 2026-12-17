@@ -3,7 +3,7 @@
  * Der Wind fliesst direkt in die Physik des Speerwurf-Spiels ein.
  * Cache: 10 Minuten in localStorage, damit nicht jeder Seitenaufruf eine Anfrage auslöst.
  */
-import { getCache, setCache } from './cache.js?v=20261217b';
+import { getCache, setCache } from './cache.js?v=20261217c';
 
 // Stadion Lachen in Thun (gerundet)
 const THUN = { latitude: 46.75, longitude: 7.63 };

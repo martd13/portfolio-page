@@ -2,6 +2,26 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-17 – Security-Seite: Kapitel «Was jede Website über dich weiss»
+
+**Was**
+- Neues Kapitel 02 auf `security.html`. Auf Knopfdruck zeigt es, was eine Website ohne jede Eingabe über einen erfährt:
+  - **Netzwerk** über die API ipwho.is: IP-Adresse, ungefährer Ort, Provider, Zeitzone der IP
+  - **Gerät** direkt aus dem Browser: Browser, Betriebssystem, Sprachen, Zeitzone, Bildschirm, Fenster, Prozessorkerne, Arbeitsspeicher, Touchscreen, Farbschema, Verbindung
+  - **Browser-Fingerabdruck:** SHA-256-Hash aus den stabilen Geräte-Merkmalen
+  - Hinweis, wenn die Zeitzone der IP nicht zur Zeitzone des Geräts passt (typisch bei VPN oder Firmennetz)
+- Version der Dateien auf `?v=20261217c` erhöht
+
+**Konzepte für die Prüfung**
+- **Browser-APIs:** `navigator` (userAgent, languages, hardwareConcurrency, deviceMemory, maxTouchPoints, connection), `screen`, `devicePixelRatio`, `Intl.DateTimeFormat().resolvedOptions().timeZone`, `matchMedia('(prefers-color-scheme: dark)')`. Nicht jeder Browser liefert alles; fehlende Werte zeigt die Seite als «Gibt dein Browser nicht preis»
+- **Fingerprinting:** Viele harmlose Merkmale zusammen machen einen Browser fast eindeutig. Darum fliessen nur stabile Merkmale in den Hash ein (Fenstergrösse, Farbschema und Verbindung nicht, Liste `UNSTABLE`)
+- **Privacy by Design:** Die IP-Abfrage startet erst auf Knopfdruck, nichts wird gespeichert (bewusst kein Cache)
+- **Fehlerfall:** Ist der IP-Dienst blockiert (z. B. durch einen Werbeblocker), erscheinen die Geräte-Daten trotzdem
+
+**Test**
+- 360, 768, 1024, 1920 px, hell und dunkel: keine horizontale Scrollleiste, keine Konsolenfehler
+- axe-core auf der Security-Seite mit Ergebnissen: 0 Verstösse
+
 ## 2026-12-17 – Passwort-Check wieder entfernt
 
 **Was**
