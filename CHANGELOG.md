@@ -2,6 +2,15 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-17 – Passwort-Check wieder entfernt
+
+**Was**
+- Kapitel «Passwort-Check» von der Security-Seite entfernt (HTML, `password-check.js`, zugehöriges CSS und die Animation)
+- Version der Dateien auf `?v=20261217b` erhöht
+
+**Warum**
+Auch wenn das Passwort dank k-Anonymität den Browser nie verlässt: Ein Passwort gibt man nicht auf einer fremden Seite ein, und eine Seite sollte niemanden dazu auffordern. Der E-Mail-Check bleibt.
+
 ## 2026-12-17 – Neue Seite «Security»: E-Mail-Check und Passwort-Check
 
 **Was**
