@@ -48,7 +48,8 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 │   ├── theme-init.js    # setzt Dark/Light vor dem ersten Zeichnen (klassisches Skript im <head>)
 │   └── modules/         # je ein Feature pro Datei (ES Modules)
 ├── data/
-│   └── projects.json    # Projektdaten, per fetch() geladen
+│   ├── projects.json    # Projektdaten, per fetch() geladen
+│   └── i18n/            # Wörterbücher en.json, fr.json (Schlüssel = deutscher Text)
 ├── assets/
 │   └── img/
 ├── CHANGELOG.md
@@ -82,7 +83,7 @@ Frameworks bringen keine Zusatzpunkte → **reines HTML, CSS und JavaScript (Van
 
 ## Inhalt & Vertraulichkeit
 
-- Sprache der Seite: **Deutsch**.
+- Sprache der Seite: **Deutsch** (Original im HTML). Umschalter DE/EN/FR im Kopf; Übersetzungen in `data/i18n/en.json` und `fr.json`, Schlüssel = deutscher Text. **Jeder neue oder geänderte sichtbare Text braucht einen Eintrag in beiden Wörterbüchern**, sonst bleibt er auf Englisch/Französisch deutsch. Texte mit Zahlen als Muster mit `{n}` erfassen.
 - Ton: sachlich, direkt, nicht übertrieben werblich, keine KI-Floskeln.
 - **Arbeitgeber-Projekte nur generisch beschreiben:** keine internen Daten, keine Kundennamen, keine Screenshots aus internen Systemen, keine Mitarbeitenden-Namen. Fokus auf Problem → Lösung → Technologie. Im Zweifel nachfragen, bevor etwas veröffentlicht wird.
 - Keine erfundenen Projekte, Zahlen oder Skills. Fehlt Inhalt, Platzhalter mit `TODO:` setzen und mich darauf hinweisen.
@@ -152,7 +153,7 @@ Jede Woche eine Session. Ablauf:
 | KW 49 | Formular & Qualität | Kontaktformular mit Client-Validierung (ohne Backend, z. B. `mailto:`), Accessibility-Pass, Lighthouse-Audit, Fixes |
 | KW 50 | Feinschliff | SEO-Meta, Open-Graph-Tags, Favicon, Performance (Bildgrössen, `loading="lazy"`), Cross-Browser-Test, README finalisieren |
 
-**Stand 2026-12-11:** Das Redesign hat KW 46 (Filter, Suche, Burger-Menü, aktiver Link), KW 47 (GitHub-API mit Cache, ETag, Pagination, Rate Limit) und KW 48 (Chart.js) vorgezogen. Am 2026-12-12 dazu: Dark Mode, Open-Graph-Tags und Accessibility-Pass (axe-core, 0 Verstösse). Offen: Lighthouse-Audit, Cross-Browser-Test (Safari, Firefox), evtl. Offline-Fähigkeit (Service Worker). Design: keine dekorativen Punkte, keine Pfeile an Links, keine Eyebrow-Labels. Design-Sprache: siehe «Aktueller Stand» oben. Kopf und Fuss sind auf allen vier HTML-Seiten identisch, Änderungen dort immer in allen Seiten nachziehen.
+**Stand 2026-12-11:** Das Redesign hat KW 46 (Filter, Suche, Burger-Menü, aktiver Link), KW 47 (GitHub-API mit Cache, ETag, Pagination, Rate Limit) und KW 48 (Chart.js) vorgezogen. Am 2026-12-12 dazu: Dark Mode, Open-Graph-Tags und Accessibility-Pass (axe-core, 0 Verstösse). Offen: Lighthouse-Audit, Cross-Browser-Test (Safari, Firefox), evtl. Offline-Fähigkeit (Service Worker). Design: keine dekorativen Punkte, keine Pfeile an Links, keine Eyebrow-Labels. Design-Sprache: siehe «Aktueller Stand» oben. Kopf und Fuss sind auf allen HTML-Seiten identisch, Änderungen dort immer in allen Seiten nachziehen.
 
 Danach: Pflege (Projekte ergänzen, kleine Verbesserungen), weiterhin regelmässige Commits bis zur Abgabe.
 
