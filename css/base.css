@@ -250,3 +250,8 @@ a:hover {
 @view-transition {
     navigation: auto;
 }
+
+/* Hält Wörter mit Bindestrich zusammen, z. B. «E-Mail» in grossen Titeln */
+.no-break {
+    white-space: nowrap;
+}

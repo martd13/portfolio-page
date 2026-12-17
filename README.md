@@ -9,7 +9,8 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 - HTML5 (semantisch, barrierearm)
 - CSS3 (Custom Properties, Flexbox, Grid, clip-path, View Transitions, mobile-first Media Queries)
 - JavaScript (ES Modules, ohne Framework): Canvas, Web Audio API, Fetch, localStorage
-- APIs: GitHub REST API, Open-Meteo (Wetter Thun)
+- APIs: GitHub REST API, Open-Meteo (Wetter Thun), XposedOrNot (Datenlecks), ipwho.is (IP-Informationen)
+- Web Crypto API (SHA-256 im Browser)
 - Chart.js 4 (per CDN)
 - Hosting über GitHub Pages
 
@@ -20,6 +21,7 @@ index.html          Start: Porträt, Kurzprofil, Skills, GitHub, Kontakt
 weg.html            Kurz-Lebenslauf als Zeitstrahl
 projekte.html       Projekte mit Filter, Suche und Figma-Einbettung
 hobbys.html         Speerwurf-Spiel und Klavier
+security.html       E-Mail-Check (Datenlecks), Was jede Website über dich weiss
 css/base.css        Design-Tokens, Reset, Typografie
 css/layout.css      Container, Header, Seitenkopf, Sections, Footer
 css/components.css  Navigation, Buttons, Tags, Formulare

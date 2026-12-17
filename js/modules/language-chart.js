@@ -2,7 +2,7 @@
  * Donut-Diagramm der Programmiersprachen mit Chart.js (Third-Party-Bibliothek, per CDN).
  * update() wird nach jeder geladenen Seite aufgerufen: Das Diagramm wächst mit.
  */
-import { themeColor } from './theme.js?v=20261216';
+import { themeColor } from './theme.js?v=20261217c';
 
 /** Segmentfarben aus den Design-Variablen, damit sie auch im Dark Mode passen. */
 function palette() {

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datenleck-Check für E-Mail-Adressen und was jede Website über dich weiss: zwei Live-Experimente zum Thema Cybersecurity.">
+    <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
+    <title>Security – Dario Martig</title>
+    <link rel="canonical" href="https://martd13.github.io/portfolio-page/security.html">
+
+    <!-- Open Graph: Vorschau beim Teilen (LinkedIn, WhatsApp, Teams). Hier sind absolute URLs nötig. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_CH">
+    <meta property="og:site_name" content="Dario Martig">
+    <meta property="og:title" content="Security – Dario Martig">
+    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen und was jede Website über dich weiss: zwei Live-Experimente zum Thema Cybersecurity.">
+    <meta property="og:url" content="https://martd13.github.io/portfolio-page/security.html">
+    <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dario Martig: Porträt im Bogen und Name in grosser Schrift">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="js/theme-init.js"></script>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="css/base.css?v=20261217c">
+    <link rel="stylesheet" href="css/layout.css?v=20261217c">
+    <link rel="stylesheet" href="css/components.css?v=20261217c">
+    <link rel="stylesheet" href="css/pages.css?v=20261217c">
+    <link rel="stylesheet" href="css/animations.css?v=20261217c">
+</head>
+<body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">Dario Martig</a>
+
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dunkles Design" data-theme-toggle>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__label">Menü</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-nav>
+                <ul class="site-nav__list" role="list">
+                    <li><a class="site-nav__link" href="index.html">Start</a></li>
+                    <li><a class="site-nav__link" href="weg.html">Mein Weg</a></li>
+                    <li><a class="site-nav__link" href="projekte.html">Projekte</a></li>
+                    <li><a class="site-nav__link" href="hobbys.html">Hobbys</a></li>
+                    <li><a class="site-nav__link" href="security.html" aria-current="page">Security</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head container">
+            <h1 class="page-head__title">Security</h1>
+            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du zwei Dinge selbst ausprobieren: ob eine E-Mail-Adresse in bekannten Datenlecks steckt und was jede Website über dich erfährt, ohne dass du etwas eingibst.</p>
+            <nav class="chapter-index" aria-label="Kapitel">
+                <ol class="chapter-index__list" role="list">
+                    <li><a class="chapter-index__link" href="#email-check"><span class="chapter-index__number">01</span> E-Mail-Check</a></li>
+                    <li><a class="chapter-index__link" href="#spuren"><span class="chapter-index__number">02</span> Deine Spuren</a></li>
+                </ol>
+            </nav>
+        </header>
+
+        <section class="section section--sand chapter" id="email-check" aria-labelledby="email-check-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">01</p>
+                    <h2 class="chapter__title" id="email-check-title">Ist deine <span class="no-break">E-Mail</span> geleakt?</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Bei Datenlecks landen oft Millionen von E-Mail-Adressen im Netz, häufig zusammen
+                            mit Namen, Telefonnummern oder Passwörtern. Hier siehst du, in welchen bekannten
+                            Lecks eine Adresse vorkommt und was dabei alles betroffen war.
+                        </p>
+                        <p>Die Adresse geht nur an den Prüfdienst. Diese Seite speichert sie nicht.</p>
+                    </div>
+                </div>
+
+                <div class="chapter__play security-tool" data-breach>
+                    <form class="security-form" data-breach-form novalidate>
+                        <div class="field security-form__field">
+                            <label class="field__label" for="breach-email">E-Mail-Adresse</label>
+                            <input class="input" id="breach-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="breach-error" data-breach-email>
+                            <p class="field__error" id="breach-error" data-breach-error></p>
+                        </div>
+                        <div class="security-form__actions">
+                            <button class="button button--dark" type="submit" data-breach-submit>Prüfen</button>
+                            <button class="button button--outline" type="button" data-breach-example>Beispiel: test@example.com</button>
+                        </div>
+                    </form>
+
+                    <p class="security-tool__status" aria-live="polite" data-breach-status></p>
+
+                    <div class="breach-result" data-breach-result hidden>
+                        <div class="breach-summary" data-breach-summary></div>
+
+                        <figure class="breach-chart" data-breach-chart-wrap>
+                            <figcaption class="breach-chart__title">Lecks pro Jahr</figcaption>
+                            <div class="breach-chart__canvas">
+                                <canvas role="img" aria-label="Balkendiagramm der Datenlecks pro Jahr" data-breach-chart></canvas>
+                            </div>
+                            <p class="breach-chart__caption" data-breach-caption></p>
+                        </figure>
+
+                        <ul class="breach-list" role="list" data-breach-list></ul>
+                        <button class="button button--outline breach-result__more" type="button" data-breach-more hidden>Weitere anzeigen</button>
+                        <p class="security-tool__source" data-breach-source></p>
+                    </div>
+
+                    <p class="security-tool__credit">Daten: <a href="https://xposedornot.com" target="_blank" rel="noopener">XposedOrNot</a>, ein freier Dienst für die Suche in Datenlecks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section chapter" id="spuren" aria-labelledby="spuren-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">02</p>
+                    <h2 class="chapter__title" id="spuren-title">Was jede Website über dich weiss</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Du musst nichts eingeben: Schon beim Öffnen einer Seite sieht der Server deine
+                            IP-Adresse, und der Browser verrät viel über dein Gerät. Kombiniert ergibt das
+                            einen Fingerabdruck, mit dem dich Werbenetzwerke oft auch ohne Cookies wiedererkennen.
+                        </p>
+                        <p>Nichts davon wird gespeichert.</p>
+                    </div>
+                </div>
+
+                <div class="chapter__play security-tool" data-exposure>
+                    <button class="button button--dark exposure__start" type="button" data-exposure-start>Zeig mir, was du siehst</button>
+                    <p class="security-tool__status" aria-live="polite" data-exposure-status></p>
+
+                    <div class="exposure" data-exposure-result hidden>
+                        <article class="exposure__group" aria-labelledby="exposure-network-title">
+                            <h3 class="exposure__title" id="exposure-network-title">Dein Netzwerk</h3>
+                            <p class="exposure__source">Aus deiner IP-Adresse, abgefragt bei ipwho.is</p>
+                            <dl class="exposure__facts" data-exposure-network></dl>
+                            <p class="exposure__note" data-exposure-network-note></p>
+                        </article>
+
+                        <article class="exposure__group" aria-labelledby="exposure-device-title">
+                            <h3 class="exposure__title" id="exposure-device-title">Dein Gerät</h3>
+                            <p class="exposure__source">Direkt aus deinem Browser, ohne Netzwerk</p>
+                            <dl class="exposure__facts" data-exposure-device></dl>
+                        </article>
+
+                        <article class="exposure__fingerprint" aria-labelledby="exposure-fp-title">
+                            <h3 class="exposure__title" id="exposure-fp-title">Dein Browser-Fingerabdruck</h3>
+                            <p class="exposure__hash" data-exposure-fingerprint></p>
+                            <p class="exposure__note">
+                                Ein SHA-256-Hash aus den Geräte-Daten oben (ohne Fenstergrösse, Farbschema und Verbindung,
+                                weil sich diese ändern). Öffnest du die Seite morgen mit demselben Gerät und Browser,
+                                ergibt sich derselbe Wert, auch in einem privaten Fenster.
+                                Was dagegen hilft: ein Browser mit Schutz vor Fingerprinting (z. B. Firefox
+                                oder Brave) und ein VPN für die IP-Adresse.
+                            </p>
+                        </article>
+                    </div>
+
+                    <p class="security-tool__credit">Daten zur IP: <a href="https://ipwhois.io" target="_blank" rel="noopener">ipwho.is</a>. Alles andere liest dein eigener Browser aus.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__brand"><a href="index.html">Dario Martig</a></p>
+            <nav class="site-footer__nav" aria-label="Fussnavigation">
+                <a href="index.html">Start</a>
+                <a href="weg.html">Mein Weg</a>
+                <a href="projekte.html">Projekte</a>
+                <a href="hobbys.html">Hobbys</a>
+                <a href="security.html">Security</a>
+                <a href="index.html#kontakt">Kontakt</a>
+                <a href="https://www.linkedin.com/in/dariomartig" target="_blank" rel="noopener">LinkedIn</a>
+            </nav>
+            <p class="site-footer__meta">&copy; <span data-current-year>2026</span> Dario Martig.</p>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="js/main.js?v=20261217c"></script>
+</body>
+</html>

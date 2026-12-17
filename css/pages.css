@@ -930,3 +930,302 @@
         padding-top: 0.6rem;
     }
 }
+
+
+/* =========================================================
+   Security-Seite: E-Mail-Check und Passwort-Check
+   ========================================================= */
+.security-tool {
+    max-width: 52rem;
+}
+
+.security-form {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.security-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* Passwortfeld mit Button daneben; auf schmalen Screens untereinander */
+.security-form__secret {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+@media (min-width: 480px) {
+    .security-form__secret {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
+.security-tool__status:empty {
+    display: none;
+}
+
+.security-tool__status {
+    font-weight: 600;
+}
+
+.security-tool__source,
+.security-tool__credit {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.security-tool__credit {
+    margin-top: var(--space-md);
+}
+
+/* ---------- Ergebnis E-Mail-Check ---------- */
+.breach-result {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+}
+
+.breach-summary {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.breach-summary__headline {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: 1.2;
+}
+
+.breach-summary__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-sm);
+}
+
+.breach-summary__stat {
+    padding: var(--space-md);
+    background: var(--c-cream);
+    border-radius: var(--radius-md);
+}
+
+.breach-summary__stat dt {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.breach-summary__stat dd {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.breach-summary__advice {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--c-blue-soft);
+    border-radius: var(--radius-sm);
+}
+
+.breach-chart {
+    padding: var(--space-md);
+    background: var(--c-cream);
+    border-radius: var(--radius-md);
+}
+
+.breach-chart__title {
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+}
+
+.breach-chart__canvas {
+    position: relative;
+    height: 14rem;
+}
+
+.breach-chart__caption:empty {
+    display: none;
+}
+
+.breach-list {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+    .breach-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.breach {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    padding: var(--space-md);
+    background: var(--c-cream);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-md);
+}
+
+.breach__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.breach__name {
+    font-family: var(--font-text);
+    font-size: var(--fs-md);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.breach__year {
+    flex: none;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--c-taupe-ink);
+}
+
+.breach__meta {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+    overflow-wrap: anywhere;
+}
+
+.breach__data {
+    flex-wrap: wrap;
+}
+
+.breach__data .tag {
+    white-space: normal;
+}
+
+.breach__details summary {
+    cursor: pointer;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.breach__details p {
+    margin-top: var(--space-xs);
+    font-size: var(--fs-sm);
+}
+
+.breach-result__more {
+    justify-self: start;
+}
+
+
+/* ---------- Kapitel 2: Was jede Website über dich weiss ---------- */
+.exposure {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+@media (min-width: 768px) {
+    .exposure {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .exposure__fingerprint {
+        grid-column: 1 / -1;
+    }
+}
+
+.exposure__group,
+.exposure__fingerprint {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    padding: var(--space-md);
+    background: var(--c-sand);
+    border-radius: var(--radius-md);
+}
+
+.exposure__fingerprint {
+    background: var(--c-espresso);
+    color: var(--c-cream);
+}
+
+.exposure__title {
+    font-family: var(--font-text);
+    font-size: var(--fs-md);
+    font-weight: 800;
+}
+
+.exposure__source {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.exposure__facts {
+    display: grid;
+    margin-top: var(--space-xs);
+}
+
+.exposure-fact {
+    display: grid;
+    gap: 0.1rem;
+    padding: var(--space-xs) 0;
+    border-top: 1px solid var(--c-line);
+}
+
+@media (min-width: 480px) {
+    .exposure-fact {
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        gap: var(--space-sm);
+    }
+}
+
+.exposure-fact__label {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.exposure-fact__value {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.exposure-fact--hidden .exposure-fact__value {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--c-taupe-ink);
+}
+
+.exposure__note:empty {
+    display: none;
+}
+
+.exposure__note {
+    font-size: var(--fs-sm);
+}
+
+.exposure__group .exposure__note {
+    padding: var(--space-sm);
+    background: var(--c-blue-soft);
+    border-radius: var(--radius-sm);
+}
+
+.exposure__hash {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    justify-self: start;
+    max-width: 100%;
+    padding: 0.2rem 0.7rem;
+    /* Babyblau mit Espresso-Schrift: lesbar in Hell und Dunkel */
+    background: var(--c-blue);
+    color: var(--c-on-blue);
+    border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
+}
+
+.exposure__start {
+    justify-self: start;
+}

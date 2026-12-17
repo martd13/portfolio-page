@@ -2,6 +2,60 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-17 – Security-Seite: Kapitel «Was jede Website über dich weiss»
+
+**Was**
+- Neues Kapitel 02 auf `security.html`. Auf Knopfdruck zeigt es, was eine Website ohne jede Eingabe über einen erfährt:
+  - **Netzwerk** über die API ipwho.is: IP-Adresse, ungefährer Ort, Provider, Zeitzone der IP
+  - **Gerät** direkt aus dem Browser: Browser, Betriebssystem, Sprachen, Zeitzone, Bildschirm, Fenster, Prozessorkerne, Arbeitsspeicher, Touchscreen, Farbschema, Verbindung
+  - **Browser-Fingerabdruck:** SHA-256-Hash aus den stabilen Geräte-Merkmalen
+  - Hinweis, wenn die Zeitzone der IP nicht zur Zeitzone des Geräts passt (typisch bei VPN oder Firmennetz)
+- Version der Dateien auf `?v=20261217c` erhöht
+
+**Konzepte für die Prüfung**
+- **Browser-APIs:** `navigator` (userAgent, languages, hardwareConcurrency, deviceMemory, maxTouchPoints, connection), `screen`, `devicePixelRatio`, `Intl.DateTimeFormat().resolvedOptions().timeZone`, `matchMedia('(prefers-color-scheme: dark)')`. Nicht jeder Browser liefert alles; fehlende Werte zeigt die Seite als «Gibt dein Browser nicht preis»
+- **Fingerprinting:** Viele harmlose Merkmale zusammen machen einen Browser fast eindeutig. Darum fliessen nur stabile Merkmale in den Hash ein (Fenstergrösse, Farbschema und Verbindung nicht, Liste `UNSTABLE`)
+- **Privacy by Design:** Die IP-Abfrage startet erst auf Knopfdruck, nichts wird gespeichert (bewusst kein Cache)
+- **Fehlerfall:** Ist der IP-Dienst blockiert (z. B. durch einen Werbeblocker), erscheinen die Geräte-Daten trotzdem
+
+**Test**
+- 360, 768, 1024, 1920 px, hell und dunkel: keine horizontale Scrollleiste, keine Konsolenfehler
+- axe-core auf der Security-Seite mit Ergebnissen: 0 Verstösse
+
+## 2026-12-17 – Passwort-Check wieder entfernt
+
+**Was**
+- Kapitel «Passwort-Check» von der Security-Seite entfernt (HTML, `password-check.js`, zugehöriges CSS und die Animation)
+- Version der Dateien auf `?v=20261217b` erhöht
+
+**Warum**
+Auch wenn das Passwort dank k-Anonymität den Browser nie verlässt: Ein Passwort gibt man nicht auf einer fremden Seite ein, und eine Seite sollte niemanden dazu auffordern. Der E-Mail-Check bleibt.
+
+## 2026-12-17 – Neue Seite «Security»: E-Mail-Check und Passwort-Check
+
+**Was**
+- Neue Seite `security.html`, in Navigation und Fusszeile aller Seiten verlinkt
+- **E-Mail-Check:** zeigt, in welchen bekannten Datenlecks eine Adresse steckt. Zusammenfassung, Balkendiagramm «Lecks pro Jahr» (Chart.js) und Liste mit «Weitere anzeigen». Knopf mit Beispieladresse `test@example.com` zum Ausprobieren
+- **Passwort-Check:** prüft ein Passwort gegen «Pwned Passwords» von Have I Been Pwned und zeigt die vier Schritte der k-Anonymität sichtbar an
+- Version der Dateien auf `?v=20261217` erhöht
+
+**Warum XposedOrNot statt Have I Been Pwned für die E-Mail?**
+Die E-Mail-Suche von HIBP braucht einen kostenpflichtigen API-Key. Ein Key gehört nicht in ein öffentliches Repo und bräuchte ein eigenes Backend. XposedOrNot ist frei, braucht keinen Key und erlaubt CORS. Die Passwort-Suche von HIBP ist dagegen frei.
+
+**Konzepte für die Prüfung**
+- **k-Anonymität:** Im Browser wird der SHA-1-Hash berechnet, nur die ersten 5 Zeichen gehen an die API. Zurück kommen rund 2000 Hashes mit diesem Anfang, verglichen wird lokal. Der Dienst erfährt nie, welches Passwort geprüft wurde
+- **Header `Add-Padding`:** Die Antwort wird mit Fülleinträgen (Anzahl 0) aufgefüllt, damit nicht einmal ihre Grösse etwas verrät. Diese Zeilen filtert `parseRange()` heraus. Ein eigener Header löst einen CORS-Preflight (OPTIONS) aus, HIBP erlaubt ihn
+- **Web Crypto API:** `crypto.subtle.digest()` ist asynchron und funktioniert nur in einem sicheren Kontext (HTTPS oder localhost)
+- **Cache mit Hash als Schlüssel:** Das Ergebnis des E-Mail-Checks wird eine Stunde im localStorage gehalten. Der Schlüssel ist der SHA-256-Hash der Adresse, die Adresse selbst wird nie gespeichert. Passwort-Ergebnisse werden bewusst gar nicht gespeichert
+- **Pagination im Browser:** Die API liefert alle Lecks auf einmal (bei der Beispieladresse über 200). Angezeigt werden je 6, «Weitere anzeigen» hängt die nächsten an
+- **Formularvalidierung:** `novalidate` schaltet die Browser-Meldungen ab, eigene Meldungen mit `aria-invalid` und `aria-describedby`; Status über `aria-live`
+- **Rate Limit:** HTTP 429 bekommt eine eigene, verständliche Meldung
+
+**Test**
+- 360, 768, 1024, 1920 px, hell und dunkel: keine horizontale Scrollleiste, keine Konsolenfehler, auch auf den anderen vier Seiten (neuer Nav-Punkt)
+- axe-core auf der Security-Seite mit Ergebnissen: 0 Verstösse
+- Beispieladresse: 218 Lecks, Pagination 6 → 12; Passwort «password»: über 52 Mio. Treffer
+
 ## 2026-12-16 – ChargeFit: 1. Platz von 14 Gruppen
 
 **Was**
