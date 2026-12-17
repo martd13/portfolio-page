@@ -5,7 +5,7 @@
  * Datenfluss: state (Bereich + Suche) → filterProjects() → renderList().
  * Jede Eingabe ändert nur den state und rendert neu (einfache Datenbindung).
  */
-import { observeReveal } from './reveal.js?v=20261217c';
+import { observeReveal } from './reveal.js?v=20261217d';
 
 const DATA_URL = 'data/projects.json';
 const ALL = 'Alle';
@@ -192,7 +192,7 @@ function renderList(container, counter) {
     const visible = filterProjects(state.projects, state.area, state.query);
 
     if (visible.length === 0) {
-        const label = state.query ? `«${state.query.trim()}»` : 'diesen Bereich';
+        const label = state.query ? `«${state.query.trim()}»` : 'diesem Bereich';
         container.replaceChildren(el('p', 'status', `Kein Projekt passt zu ${label}. Versuch es mit einem anderen Begriff.`));
     } else {
         const list = el('div', 'project-list');

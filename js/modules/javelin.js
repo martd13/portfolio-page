@@ -3,13 +3,14 @@
  * Steuerung (Maus, Touch, Tastatur), Live-Wind, Statistik, Verlaufsdiagramm
  * (Chart.js) und die lokale Bestenliste mit Formularvalidierung.
  */
-import { createJavelinGame } from './javelin-game.js?v=20261217c';
+import { createJavelinGame } from './javelin-game.js?v=20261217d';
 import {
     fetchThunWeather, windAlongThrow, windAcrossThrow, describeWind, compassName, formatSpeed,
-} from './weather.js?v=20261217c';
-import { readJSON, writeJSON } from './storage.js?v=20261217c';
-import { showToast } from './toast.js?v=20261217c';
-import { themeColor } from './theme.js?v=20261217c';
+} from './weather.js?v=20261217d';
+import { readJSON, writeJSON } from './storage.js?v=20261217d';
+import { showToast } from './toast.js?v=20261217d';
+import { themeColor } from './theme.js?v=20261217d';
+import { t } from './i18n.js?v=20261217d';
 
 const KEYS = {
     attempts: 'javelin:attempts',
@@ -90,14 +91,21 @@ function createAttemptChart(canvas) {
         options: {
             maintainAspectRatio: false,
             scales: {
-                x: { ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: 'Versuch', color: themeColor('--c-taupe-ink') } },
-                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: 'Meter', color: themeColor('--c-taupe-ink') } },
+                x: { ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: t('Versuch'), color: themeColor('--c-taupe-ink') } },
+                y: { beginAtZero: true, suggestedMax: 60, ticks: { color: themeColor('--c-taupe-ink') }, grid: { color: themeColor('--c-line') }, title: { display: true, text: t('Meter'), color: themeColor('--c-taupe-ink') } },
             },
             plugins: {
                 legend: { display: false },
-                tooltip: { callbacks: { label: (item) => (item.raw === null ? ' übergetreten' : ` ${formatMeters(item.raw)}`) } },
+                tooltip: { callbacks: { label: (item) => (item.raw === null ? ` ${t('übergetreten')}` : ` ${formatMeters(item.raw)}`) } },
             },
         },
+    });
+
+    // Achsentitel in der gewählten Sprache
+    document.addEventListener('languagechange', () => {
+        chart.options.scales.x.title.text = t('Versuch');
+        chart.options.scales.y.title.text = t('Meter');
+        chart.update();
     });
 
     // Achsen und Linie an den Dark Mode anpassen

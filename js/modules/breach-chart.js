@@ -3,7 +3,8 @@
  * Gleiches Muster wie das Sprachen-Diagramm: Farben aus den CSS-Variablen,
  * Text als Ersatz, wenn Chart.js nicht geladen werden konnte.
  */
-import { themeColor } from './theme.js?v=20261217c';
+import { themeColor } from './theme.js?v=20261217d';
+import { t } from './i18n.js?v=20261217d';
 
 /** Macht aus { y2019: 3, y2020: 5 } eine sortierte Liste ab dem ersten Jahr mit Treffern. */
 export function yearSeries(yearwise) {
@@ -43,7 +44,7 @@ export function createYearChart(canvas, caption) {
             },
             plugins: {
                 legend: { display: false },
-                tooltip: { callbacks: { label: (item) => ` ${item.raw} Leck${item.raw === 1 ? '' : 's'}` } },
+                tooltip: { callbacks: { label: (item) => ` ${t(item.raw === 1 ? '{n} Leck' : '{n} Lecks', { n: item.raw })}` } },
             },
         },
     });

@@ -10,6 +10,7 @@
  * Weltkoordinaten in Metern (x = 0 ist die Abwurflinie, y = 0 der Boden),
  * erst beim Zeichnen wird in Pixel umgerechnet.
  */
+import { t } from './i18n.js?v=20261217d';
 
 const G = 9.81;
 const RUNWAY = 22;            // Anlauf in Metern vor der Linie
@@ -338,7 +339,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         ctx.fillStyle = COLORS.navy;
         ctx.font = `800 ${Math.max(10, Math.round(height * 0.035))}px Manrope, sans-serif`;
         ctx.textAlign = 'left';
-        ctx.fillText(label, x + 5, top - poleHeight - 4);
+        ctx.fillText(t(label), x + 5, top - poleHeight - 4);
     }
 
     /** Zeichnet einen Speer an Position (x, y) in Metern, gedreht um rotation (Radiant). */
@@ -496,7 +497,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
         ctx.fillStyle = COLORS.navy;
         ctx.font = `700 ${Math.max(11, Math.round(height * 0.04))}px Manrope, sans-serif`;
         ctx.textAlign = 'left';
-        ctx.fillText('Tempo', x, y + 32);
+        ctx.fillText(t('Tempo'), x, y + 32);
     }
 
     /** Grosse Weite oben in der Mitte, während der Speer fliegt und danach. */
@@ -507,7 +508,7 @@ export function createJavelinGame(canvas, { onPhaseChange, onResult, onFlight } 
             text = formatMeters(Math.max(0, state.javelin.x));
         } else if (state.phase === 'done' && state.result) {
             if (state.result.foul) {
-                text = 'Übergetreten!';
+                text = t('Übergetreten!');
                 color = COLORS.foul;
             } else {
                 text = formatMeters(state.result.distance);
