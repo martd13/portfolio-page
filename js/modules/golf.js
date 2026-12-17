@@ -17,7 +17,8 @@
  * Masse: Die Spielwelt ist 800 × 480 Einheiten gross, 1 Einheit = 0.5 Meter.
  * Erst beim Zeichnen wird auf die Canvas-Grösse skaliert.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261217c';
+import { readJSON, writeJSON } from './storage.js?v=20261217d';
+import { t } from './i18n.js?v=20261217d';
 
 const WORLD = { width: 800, height: 480 };
 const METERS_PER_UNIT = 0.5;
@@ -762,7 +763,7 @@ export function initGolf() {
         ctx.fill();
         ctx.font = '700 13px Manrope, sans-serif';
         ctx.textBaseline = 'middle';
-        ctx.fillText(`${club.name}, ${toMeters(length)} m`, x + 102, y + 14);
+        ctx.fillText(`${t(club.name)}, ${toMeters(length)} m`, x + 102, y + 14);
         ctx.restore();
     }
 
@@ -791,10 +792,10 @@ export function initGolf() {
         ctx.fillText(`${strokes} / ${par}`, cx, cy - 22);
         ctx.fillStyle = '#a2cffe';
         ctx.font = '800 18px Manrope, sans-serif';
-        ctx.fillText(label, cx, cy + 22);
+        ctx.fillText(t(label), cx, cy + 22);
         ctx.fillStyle = 'rgba(250,246,240,0.7)';
         ctx.font = '600 13px Manrope, sans-serif';
-        ctx.fillText(last ? 'Runde fertig' : 'Nächstes Loch …', cx, cy + 48);
+        ctx.fillText(t(last ? 'Runde fertig' : 'Nächstes Loch …'), cx, cy + 48);
         ctx.restore();
     }
 

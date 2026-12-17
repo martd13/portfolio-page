@@ -11,6 +11,7 @@ Persönliche Portfolio-Seite, entstanden im Modul **Web Engineering** an der Ber
 - JavaScript (ES Modules, ohne Framework): Canvas, Web Audio API, Fetch, localStorage
 - APIs: GitHub REST API, Open-Meteo (Wetter Thun), XposedOrNot (Datenlecks), ipwho.is (IP-Informationen)
 - Web Crypto API (SHA-256 im Browser)
+- Mehrsprachig: Deutsch, Englisch, Französisch (eigenes i18n-Modul mit TreeWalker und MutationObserver)
 - Chart.js 4 (per CDN)
 - Hosting über GitHub Pages
 
@@ -31,6 +32,7 @@ css/animations.css  Hero-Auftritt und Einblenden beim Scrollen
 js/main.js          Ein Einstiegspunkt für alle Seiten
 js/modules/         Ein Feature pro Datei
 data/projects.json  Projektdaten
+data/i18n/          Wörterbücher en.json und fr.json (Schlüssel = deutscher Text)
 assets/img/         Porträt, Projektbilder, Favicon
 ```
 

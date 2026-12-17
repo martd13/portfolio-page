@@ -2,6 +2,34 @@
 
 Wöchentliche Updates der Portfolio-Seite. Neueste Einträge oben.
 
+## 2026-12-17 – Sprachwahl: Deutsch, Englisch, Französisch
+
+**Was**
+- Neuer Umschalter **DE · EN · FR** im Kopf aller Seiten, direkt neben dem Dark-Mode-Schalter. Die Wahl wird gespeichert und gilt auf allen Seiten. Ohne eigene Wahl ist die Seite immer deutsch
+- Übersetzt wird die ganze Seite: statische Texte, Seitentitel, Meta-Beschreibung, Bildbeschreibungen (`alt`), `aria-label`, Platzhalter, die Projekte aus `projects.json`, die GitHub-Liste, die Security-Checks, alle Spieltexte und die Beschriftungen in Canvas und Chart.js
+- Wörterbücher `data/i18n/en.json` und `data/i18n/fr.json` (je 375 Einträge)
+- Auf schmalen Handys (unter 420 px) zeigt der Menü-Knopf nur noch das Symbol, damit alle drei runden Knöpfe in den Kopf passen. «Menü» bleibt für Screenreader lesbar
+- Tippfehler im Code korrigiert: «Kein Projekt passt zu diesem Bereich» (vorher «diesen»)
+- Version der Dateien auf `?v=20261217d` erhöht
+
+**Wie es funktioniert (Konzepte für die Prüfung)**
+- **Deutsch als Schlüssel:** Der deutsche Text im HTML ist gleichzeitig der Schlüssel im Wörterbuch, z. B. `"Projekte ansehen": "View projects"`. Das HTML bleibt dadurch lesbar und funktioniert auch ohne JavaScript (auf Deutsch)
+- **Wörterbuch per `fetch()`:** Erst wenn jemand Englisch oder Französisch wählt, wird die JSON-Datei geladen. Ein Wechsel zurück braucht keine neue Anfrage
+- **TreeWalker:** `document.createTreeWalker(…, NodeFilter.SHOW_TEXT)` geht alle Textknoten durch und ersetzt sie. Das Original merkt sich eine `WeakMap` (Textknoten → deutscher Text), damit man jederzeit zurück auf Deutsch kann. Eine WeakMap hält Elemente nicht künstlich im Speicher, wenn sie aus dem DOM verschwinden
+- **MutationObserver:** Alles, was JavaScript später einfügt (Projektkarten, GitHub-Repos, Ergebnisse, Spielmeldungen), wird automatisch übersetzt. Die anderen Module mussten dafür nicht umgebaut werden
+- **Platzhalter mit regulären Ausdrücken:** Texte mit Zahlen wie `"Gefunden in {n} Datenlecks."` werden zu einem RegExp. `{n}` passt nur auf Zahlen, andere Platzhalter auf beliebigen Text. Was im Platzhalter steht, wird selbst wieder übersetzt (z. B. «3 über Par» in «Bogey. Runde fertig: 27 Schläge, 3 über Par.»)
+- **`t()` für Canvas und Chart.js:** Text, der gezeichnet und nicht ins DOM geschrieben wird, holt sich die Übersetzung über `t('Runde fertig')`. Das Event `languagechange` aktualisiert die Achsentitel der Diagramme
+- **Kein Aufblitzen:** `theme-init.js` versteckt die Seite kurz (`.i18n-pending`), bis übersetzt ist; nach spätestens 1,5 Sekunden wird sie in jedem Fall angezeigt
+- **Barrierefreiheit:** `<html lang>` wechselt mit (wichtig für Screenreader und Silbentrennung), die Sprachwahl ist ein echtes `<select>` mit Label
+- **Französische Typografie:** geschützte Leerzeichen vor `: ? !` und in `« »`
+
+**Test**
+- Alle Texte auf Englisch und Französisch automatisch geprüft (Durchklicken inkl. Projekte, Security-Checks, Klavier, Speerwurf): 0 deutsche Texte übrig. Bewusst nicht übersetzt: Namen, Fachbegriffe (z. B. Figma, Vue 3) und die englischen Beschreibungen der Datenlecks aus der API
+- Alle Textvorlagen mit Zahlen gezielt getestet (Golf-Ergebnisse, Wind, Klaviernoten, GitHub-Status)
+- 360, 768, 1024, 1920 px × 5 Seiten × EN und FR: keine horizontale Scrollleiste, Kopf passt, keine Konsolenfehler
+- axe-core (Start, Hobbys, Security auf EN und FR): 0 Verstösse
+- Wechsel DE → EN → FR → DE stellt den deutschen Originaltext exakt wieder her
+
 ## 2026-12-17 – Security-Seite: Kapitel «Was jede Website über dich weiss»
 
 **Was**
