@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Datenleck-Check für E-Mail-Adressen: Live-Daten aus bekannten Datenlecks, mit Diagramm und Liste der betroffenen Daten.">
+    <meta name="description" content="Datenleck-Check für E-Mail-Adressen und was jede Website über dich weiss: zwei Live-Experimente zum Thema Cybersecurity.">
     <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1b1410" media="(prefers-color-scheme: dark)">
     <title>Security – Dario Martig</title>
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="de_CH">
     <meta property="og:site_name" content="Dario Martig">
     <meta property="og:title" content="Security – Dario Martig">
-    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen: Live-Daten aus bekannten Datenlecks, mit Diagramm und Liste der betroffenen Daten.">
+    <meta property="og:description" content="Datenleck-Check für E-Mail-Adressen und was jede Website über dich weiss: zwei Live-Experimente zum Thema Cybersecurity.">
     <meta property="og:url" content="https://martd13.github.io/portfolio-page/security.html">
     <meta property="og:image" content="https://martd13.github.io/portfolio-page/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -30,11 +30,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
 
-    <link rel="stylesheet" href="css/base.css?v=20261217b">
-    <link rel="stylesheet" href="css/layout.css?v=20261217b">
-    <link rel="stylesheet" href="css/components.css?v=20261217b">
-    <link rel="stylesheet" href="css/pages.css?v=20261217b">
-    <link rel="stylesheet" href="css/animations.css?v=20261217b">
+    <link rel="stylesheet" href="css/base.css?v=20261217c">
+    <link rel="stylesheet" href="css/layout.css?v=20261217c">
+    <link rel="stylesheet" href="css/components.css?v=20261217c">
+    <link rel="stylesheet" href="css/pages.css?v=20261217c">
+    <link rel="stylesheet" href="css/animations.css?v=20261217c">
 </head>
 <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -68,7 +68,13 @@
     <main id="main">
         <header class="page-head container">
             <h1 class="page-head__title">Security</h1>
-            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du selbst prüfen, ob eine E-Mail-Adresse in bekannten Datenlecks steckt.</p>
+            <p class="page-head__lead">Cybersecurity ist einer meiner Schwerpunkte. Hier kannst du zwei Dinge selbst ausprobieren: ob eine E-Mail-Adresse in bekannten Datenlecks steckt und was jede Website über dich erfährt, ohne dass du etwas eingibst.</p>
+            <nav class="chapter-index" aria-label="Kapitel">
+                <ol class="chapter-index__list" role="list">
+                    <li><a class="chapter-index__link" href="#email-check"><span class="chapter-index__number">01</span> E-Mail-Check</a></li>
+                    <li><a class="chapter-index__link" href="#spuren"><span class="chapter-index__number">02</span> Deine Spuren</a></li>
+                </ol>
+            </nav>
         </header>
 
         <section class="section section--sand chapter" id="email-check" aria-labelledby="email-check-title">
@@ -122,6 +128,56 @@
             </div>
         </section>
 
+        <section class="section chapter" id="spuren" aria-labelledby="spuren-title">
+            <div class="container">
+                <div class="chapter__head">
+                    <p class="chapter__number" aria-hidden="true">02</p>
+                    <h2 class="chapter__title" id="spuren-title">Was jede Website über dich weiss</h2>
+                    <div class="chapter__text">
+                        <p>
+                            Du musst nichts eingeben: Schon beim Öffnen einer Seite sieht der Server deine
+                            IP-Adresse, und der Browser verrät viel über dein Gerät. Kombiniert ergibt das
+                            einen Fingerabdruck, mit dem dich Werbenetzwerke oft auch ohne Cookies wiedererkennen.
+                        </p>
+                        <p>Nichts davon wird gespeichert.</p>
+                    </div>
+                </div>
+
+                <div class="chapter__play security-tool" data-exposure>
+                    <button class="button button--dark exposure__start" type="button" data-exposure-start>Zeig mir, was du siehst</button>
+                    <p class="security-tool__status" aria-live="polite" data-exposure-status></p>
+
+                    <div class="exposure" data-exposure-result hidden>
+                        <article class="exposure__group" aria-labelledby="exposure-network-title">
+                            <h3 class="exposure__title" id="exposure-network-title">Dein Netzwerk</h3>
+                            <p class="exposure__source">Aus deiner IP-Adresse, abgefragt bei ipwho.is</p>
+                            <dl class="exposure__facts" data-exposure-network></dl>
+                            <p class="exposure__note" data-exposure-network-note></p>
+                        </article>
+
+                        <article class="exposure__group" aria-labelledby="exposure-device-title">
+                            <h3 class="exposure__title" id="exposure-device-title">Dein Gerät</h3>
+                            <p class="exposure__source">Direkt aus deinem Browser, ohne Netzwerk</p>
+                            <dl class="exposure__facts" data-exposure-device></dl>
+                        </article>
+
+                        <article class="exposure__fingerprint" aria-labelledby="exposure-fp-title">
+                            <h3 class="exposure__title" id="exposure-fp-title">Dein Browser-Fingerabdruck</h3>
+                            <p class="exposure__hash" data-exposure-fingerprint></p>
+                            <p class="exposure__note">
+                                Ein SHA-256-Hash aus den Geräte-Daten oben (ohne Fenstergrösse, Farbschema und Verbindung,
+                                weil sich diese ändern). Öffnest du die Seite morgen mit demselben Gerät und Browser,
+                                ergibt sich derselbe Wert, auch in einem privaten Fenster.
+                                Was dagegen hilft: ein Browser mit Schutz vor Fingerprinting (z. B. Firefox
+                                oder Brave) und ein VPN für die IP-Adresse.
+                            </p>
+                        </article>
+                    </div>
+
+                    <p class="security-tool__credit">Daten zur IP: <a href="https://ipwhois.io" target="_blank" rel="noopener">ipwho.is</a>. Alles andere liest dein eigener Browser aus.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -142,6 +198,6 @@
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-    <script type="module" src="js/main.js?v=20261217b"></script>
+    <script type="module" src="js/main.js?v=20261217c"></script>
 </body>
 </html>

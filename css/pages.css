@@ -1117,3 +1117,115 @@
 .breach-result__more {
     justify-self: start;
 }
+
+
+/* ---------- Kapitel 2: Was jede Website über dich weiss ---------- */
+.exposure {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+@media (min-width: 768px) {
+    .exposure {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .exposure__fingerprint {
+        grid-column: 1 / -1;
+    }
+}
+
+.exposure__group,
+.exposure__fingerprint {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    padding: var(--space-md);
+    background: var(--c-sand);
+    border-radius: var(--radius-md);
+}
+
+.exposure__fingerprint {
+    background: var(--c-espresso);
+    color: var(--c-cream);
+}
+
+.exposure__title {
+    font-family: var(--font-text);
+    font-size: var(--fs-md);
+    font-weight: 800;
+}
+
+.exposure__source {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.exposure__facts {
+    display: grid;
+    margin-top: var(--space-xs);
+}
+
+.exposure-fact {
+    display: grid;
+    gap: 0.1rem;
+    padding: var(--space-xs) 0;
+    border-top: 1px solid var(--c-line);
+}
+
+@media (min-width: 480px) {
+    .exposure-fact {
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        gap: var(--space-sm);
+    }
+}
+
+.exposure-fact__label {
+    font-size: var(--fs-sm);
+    color: var(--c-taupe-ink);
+}
+
+.exposure-fact__value {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.exposure-fact--hidden .exposure-fact__value {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--c-taupe-ink);
+}
+
+.exposure__note:empty {
+    display: none;
+}
+
+.exposure__note {
+    font-size: var(--fs-sm);
+}
+
+.exposure__group .exposure__note {
+    padding: var(--space-sm);
+    background: var(--c-blue-soft);
+    border-radius: var(--radius-sm);
+}
+
+.exposure__hash {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    justify-self: start;
+    max-width: 100%;
+    padding: 0.2rem 0.7rem;
+    /* Babyblau mit Espresso-Schrift: lesbar in Hell und Dunkel */
+    background: var(--c-blue);
+    color: var(--c-on-blue);
+    border-radius: var(--radius-sm);
+    overflow-wrap: anywhere;
+}
+
+.exposure__start {
+    justify-self: start;
+}
