@@ -8,9 +8,11 @@
  *   nicht gegen das Rate Limit (60 Anfragen pro Stunde ohne Login).
  * - Rate Limit: Bei 403/429 mit X-RateLimit-Remaining = 0 zeigen wir, wann es wieder geht,
  *   und nutzen wenn möglich den alten Cache.
+ * - Sprachen: Pro Repo laden wir /languages (Bytes pro Sprache), ebenfalls mit Cache und ETag.
+ *   Daraus entsteht das Diagramm, mit denselben Anteilen wie die Sprachleiste auf GitHub.
  */
-import { getCache, setCache, formatTime } from './cache.js?v=20261217d';
-import { createLanguageChart } from './language-chart.js?v=20261217d';
+import { getCache, setCache, formatTime } from './cache.js?v=20261218a';
+import { createLanguageChart } from './language-chart.js?v=20261218a';
 
 const USER = 'martd13';
 const PER_PAGE = 5;
@@ -86,6 +88,46 @@ async function loadPage(page) {
     return { ...data, source: 'live', savedAt: Date.now() };
 }
 
+/**
+ * Lädt die Bytes pro Sprache eines Repositories, z. B. { JavaScript: 51234, HTML: 22000 }.
+ * Gleiche Strategie wie bei den Repos: Cache mit TTL, ETag, bei Fehlern alter Cache.
+ * Klappt gar nichts, gibt es ein leeres Objekt: Das Diagramm zeigt dann einfach weniger.
+ */
+async function loadLanguages(repo) {
+    const key = `github:${USER}:lang:${repo.name}`;
+    const cached = getCache(key, TTL_MS);
+    if (cached && cached.fresh) return cached.data;
+
+    const headers = { Accept: 'application/vnd.github+json' };
+    if (cached && cached.etag) headers['If-None-Match'] = cached.etag;
+
+    try {
+        const response = await fetch(`${API}/repos/${USER}/${encodeURIComponent(repo.name)}/languages`, { headers });
+        if (response.status === 304 && cached) {
+            setCache(key, cached.data, cached.etag);
+            return cached.data;
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        setCache(key, data, response.headers.get('ETag') || undefined);
+        return data;
+    } catch (error) {
+        console.warn(`Sprachen von ${repo.name} nicht geladen:`, error);
+        return cached ? cached.data : {};
+    }
+}
+
+/** Zählt die Bytes aller Repos pro Sprache zusammen: [[Sprache, Bytes], …] */
+function sumLanguages(perRepo) {
+    const totals = {};
+    perRepo.forEach((languages) => {
+        Object.entries(languages).forEach(([language, bytes]) => {
+            totals[language] = (totals[language] || 0) + bytes;
+        });
+    });
+    return Object.entries(totals);
+}
+
 /** Erstellt einen Listeneintrag für ein Repository. */
 function createRepoItem(repo) {
     const item = document.createElement('li');
@@ -138,6 +180,7 @@ export function initGithub() {
     const chart = createLanguageChart(root.querySelector('[data-github-chart]'), root.querySelector('[data-github-caption]'));
 
     const loaded = [];
+    const languagesPerRepo = [];
     let page = 1;
 
     async function loadNext() {
@@ -155,7 +198,8 @@ export function initGithub() {
 
             result.repos.forEach((repo) => list.append(createRepoItem(repo)));
             loaded.push(...result.repos);
-            chart.update(loaded);
+            languagesPerRepo.push(...await Promise.all(result.repos.map(loadLanguages)));
+            chart.update(sumLanguages(languagesPerRepo));
 
             meta.textContent = `${loaded.length} Repositories von github.com/${USER}. ${describeSource(result.source, result.savedAt)}`;
             more.hidden = !result.hasNext;

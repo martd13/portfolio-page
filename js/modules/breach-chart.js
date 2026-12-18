@@ -3,8 +3,8 @@
  * Gleiches Muster wie das Sprachen-Diagramm: Farben aus den CSS-Variablen,
  * Text als Ersatz, wenn Chart.js nicht geladen werden konnte.
  */
-import { themeColor } from './theme.js?v=20261217d';
-import { t } from './i18n.js?v=20261217d';
+import { themeColor } from './theme.js?v=20261218a';
+import { t } from './i18n.js?v=20261218a';
 
 /** Macht aus { y2019: 3, y2020: 5 } eine sortierte Liste ab dem ersten Jahr mit Treffern. */
 export function yearSeries(yearwise) {

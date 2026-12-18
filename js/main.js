@@ -3,19 +3,19 @@
  * Jedes Modul sucht seine Elemente über data-Attribute und tut nichts,
  * wenn es sie auf der aktuellen Seite nicht gibt. So reicht ein einziges Skript.
  */
-import { initI18n } from './modules/i18n.js?v=20261217d';
-import { setCurrentYear } from './modules/current-year.js?v=20261217d';
-import { initReveal } from './modules/reveal.js?v=20261217d';
-import { initNav } from './modules/nav.js?v=20261217d';
-import { initTheme } from './modules/theme.js?v=20261217d';
-import { initTimeline } from './modules/timeline.js?v=20261217d';
-import { initProjects } from './modules/projects.js?v=20261217d';
-import { initGithub } from './modules/github.js?v=20261217d';
-import { initJavelin } from './modules/javelin.js?v=20261217d';
-import { initPiano } from './modules/piano.js?v=20261217d';
-import { initGolf } from './modules/golf.js?v=20261217d';
-import { initBreachCheck } from './modules/breach-check.js?v=20261217d';
-import { initExposureCheck } from './modules/exposure-check.js?v=20261217d';
+import { initI18n } from './modules/i18n.js?v=20261218a';
+import { setCurrentYear } from './modules/current-year.js?v=20261218a';
+import { initReveal } from './modules/reveal.js?v=20261218a';
+import { initNav } from './modules/nav.js?v=20261218a';
+import { initTheme } from './modules/theme.js?v=20261218a';
+import { initTimeline } from './modules/timeline.js?v=20261218a';
+import { initProjects } from './modules/projects.js?v=20261218a';
+import { initGithub } from './modules/github.js?v=20261218a';
+import { initJavelin } from './modules/javelin.js?v=20261218a';
+import { initPiano } from './modules/piano.js?v=20261218a';
+import { initGolf } from './modules/golf.js?v=20261218a';
+import { initBreachCheck } from './modules/breach-check.js?v=20261218a';
+import { initExposureCheck } from './modules/exposure-check.js?v=20261218a';
 
 // Klasse für CSS: «JavaScript läuft», z. B. um das Menü einzuklappen
 document.documentElement.classList.add('js');

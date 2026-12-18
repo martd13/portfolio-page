@@ -10,7 +10,7 @@
  * Aus den Geräte-Merkmalen wird ein Fingerabdruck berechnet (SHA-256, Web Crypto).
  * Bewusst kein Cache: Diese Daten werden nirgends gespeichert.
  */
-import { hashText } from './hash.js?v=20261217d';
+import { hashText } from './hash.js?v=20261218a';
 
 const API = 'https://ipwho.is/';
 // Ändern sich je nach Situation und gehören darum nicht in den Fingerabdruck

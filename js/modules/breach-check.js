@@ -7,9 +7,9 @@
  * Ablauf: Formular prüfen → Cache fragen → fetch() → Zusammenfassung,
  * Diagramm (Chart.js) und Liste mit «Mehr anzeigen» (Pagination im Browser).
  */
-import { getCache, setCache, formatTime } from './cache.js?v=20261217d';
-import { hashText } from './hash.js?v=20261217d';
-import { createYearChart, yearSeries } from './breach-chart.js?v=20261217d';
+import { getCache, setCache, formatTime } from './cache.js?v=20261218a';
+import { hashText } from './hash.js?v=20261218a';
+import { createYearChart, yearSeries } from './breach-chart.js?v=20261218a';
 
 const API = 'https://api.xposedornot.com/v1/breach-analytics';
 const TTL_MS = 60 * 60 * 1000; // 1 Stunde
