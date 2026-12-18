@@ -3,14 +3,14 @@
  * Steuerung (Maus, Touch, Tastatur), Live-Wind, Statistik, Verlaufsdiagramm
  * (Chart.js) und die lokale Bestenliste mit Formularvalidierung.
  */
-import { createJavelinGame } from './javelin-game.js?v=20261217d';
+import { createJavelinGame } from './javelin-game.js?v=20261218a';
 import {
     fetchThunWeather, windAlongThrow, windAcrossThrow, describeWind, compassName, formatSpeed,
-} from './weather.js?v=20261217d';
-import { readJSON, writeJSON } from './storage.js?v=20261217d';
-import { showToast } from './toast.js?v=20261217d';
-import { themeColor } from './theme.js?v=20261217d';
-import { t } from './i18n.js?v=20261217d';
+} from './weather.js?v=20261218a';
+import { readJSON, writeJSON } from './storage.js?v=20261218a';
+import { showToast } from './toast.js?v=20261218a';
+import { themeColor } from './theme.js?v=20261218a';
+import { t } from './i18n.js?v=20261218a';
 
 const KEYS = {
     attempts: 'javelin:attempts',

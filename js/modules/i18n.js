@@ -20,11 +20,11 @@
  * Für Text in Canvas und Chart.js gibt es t(); diese Stellen zeichnen beim
  * Event «languagechange» neu.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261217d';
+import { readJSON, writeJSON } from './storage.js?v=20261218a';
 
 export const LANGUAGES = ['de', 'en', 'fr'];
 const STORAGE_KEY = 'lang';
-const DICT_URL = (lang) => `data/i18n/${lang}.json?v=20261217d`;
+const DICT_URL = (lang) => `data/i18n/${lang}.json?v=20261218a`;
 const ATTRIBUTES = ['alt', 'aria-label', 'placeholder', 'title'];
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'SVG', 'OPTION']);
 

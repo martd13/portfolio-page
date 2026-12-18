@@ -10,7 +10,7 @@
  * Weltkoordinaten in Metern (x = 0 ist die Abwurflinie, y = 0 der Boden),
  * erst beim Zeichnen wird in Pixel umgerechnet.
  */
-import { t } from './i18n.js?v=20261217d';
+import { t } from './i18n.js?v=20261218a';
 
 const G = 9.81;
 const RUNWAY = 22;            // Anlauf in Metern vor der Linie

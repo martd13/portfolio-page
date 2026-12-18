@@ -17,8 +17,8 @@
  * Masse: Die Spielwelt ist 800 × 480 Einheiten gross, 1 Einheit = 0.5 Meter.
  * Erst beim Zeichnen wird auf die Canvas-Grösse skaliert.
  */
-import { readJSON, writeJSON } from './storage.js?v=20261217d';
-import { t } from './i18n.js?v=20261217d';
+import { readJSON, writeJSON } from './storage.js?v=20261218a';
+import { t } from './i18n.js?v=20261218a';
 
 const WORLD = { width: 800, height: 480 };
 const METERS_PER_UNIT = 0.5;
